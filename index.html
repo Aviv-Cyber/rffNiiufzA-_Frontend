@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VaultDB — Liquid Sphere Lock</title>
+  <title>HOT mobile — אזור אישי וחבילות סלולר</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -55,18 +55,18 @@
       font-size: 16px !important;
     }
 
-    /* Living optical backdrop behind unlocked glass chrome (never stacking glass on glass) */
+    /* Living optical backdrop behind unlocked glass chrome (HOT mobile Red & Crisp White) */
     .liquid-ambient-stage {
       background:
-        radial-gradient(circle at 18% 14%, rgba(56, 189, 248, 0.13) 0%, transparent 44%),
-        radial-gradient(circle at 82% 24%, rgba(168, 85, 247, 0.11) 0%, transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
-        #08090C;
+        radial-gradient(circle at 18% 14%, rgba(227, 6, 19, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(185, 28, 28, 0.18) 0%, transparent 52%),
+        #090405;
     }
 
     /* Radial ambient halo behind the sphere */
     .sphere-ambient-halo {
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(161, 161, 170, 0.05) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(227, 6, 19, 0.28) 0%, rgba(255, 255, 255, 0.08) 45%, transparent 72%);
     }
 
     /* Dynamic State Title on Lock Screen */
@@ -135,32 +135,32 @@
       transform: scale(0.97);
     }
 
-    /* Prominent Tinted Glass CTA (.buttonStyle(.glassProminent)) */
+    /* Prominent Tinted Glass CTA (.buttonStyle(.glassProminent) — HOT mobile Red) */
     .liquid-glass-prominent {
       position: relative;
       overflow: hidden;
       background: linear-gradient(
         145deg,
-        rgba(56, 189, 248, 0.42) 0%,
-        rgba(2, 132, 199, 0.26) 55%,
-        rgba(14, 165, 233, 0.36) 100%
+        rgba(227, 6, 19, 0.88) 0%,
+        rgba(185, 28, 28, 0.72) 55%,
+        rgba(239, 68, 68, 0.84) 100%
       );
-      border: 1px solid rgba(186, 230, 253, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       backdrop-filter: blur(20px) saturate(200%);
       -webkit-backdrop-filter: blur(20px) saturate(200%);
       box-shadow:
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72),
-        inset 0 -1px 2px rgba(2, 132, 199, 0.35),
-        0 10px 26px rgba(2, 132, 199, 0.28);
-      color: #F0F9FF;
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78),
+        inset 0 -1px 2px rgba(153, 27, 27, 0.45),
+        0 10px 26px rgba(227, 6, 19, 0.38);
+      color: #FFFFFF;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
     }
 
     .liquid-glass-prominent:hover {
       filter: brightness(1.08);
       box-shadow:
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
-        0 12px 30px rgba(56, 189, 248, 0.36);
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
+        0 12px 30px rgba(227, 6, 19, 0.5);
     }
 
     .liquid-glass-prominent:active {
@@ -209,10 +209,10 @@
 
     .glass-segment-btn.is-active {
       color: #FFFFFF;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
+      background: linear-gradient(145deg, rgba(227, 6, 19, 0.72), rgba(227, 6, 19, 0.38));
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.62),
-        0 4px 12px rgba(0, 0, 0, 0.24);
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        0 4px 12px rgba(227, 6, 19, 0.28);
     }
 
     /* Apple iOS 26 Liquid Glass Password Pill (outerRadius: 9999px, padding: 5px -> concentric inner capsule) */
@@ -291,25 +291,25 @@
 
     /* Non-glass dense content rows (Anti-pattern compliance: never stack glass on glass) */
     .vault-content-row {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 20px;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .vault-content-row:hover {
-      background: rgba(255, 255, 255, 0.055);
-      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(227, 6, 19, 0.38);
     }
 
     .vault-content-row.is-pinned {
-      background: rgba(251, 191, 36, 0.07);
-      border-color: rgba(251, 191, 36, 0.28);
+      background: rgba(227, 6, 19, 0.14);
+      border-color: rgba(227, 6, 19, 0.48);
     }
 
     .vault-content-row.is-log {
-      background: rgba(255, 255, 255, 0.018);
-      border-color: rgba(255, 255, 255, 0.045);
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(255, 255, 255, 0.05);
     }
 
     /* Smooth fade-in reveal for the unlocked vault workspace */
@@ -373,19 +373,28 @@
       background: rgba(255, 255, 255, 0.18);
       border-radius: 9999px;
     }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(227, 6, 19, 0.55);
+    }
   </style>
 </head>
-<body id="app-canvas" class="min-h-dvh flex flex-col bg-[#050507] text-zinc-100 transition-colors duration-700 selection:bg-white/20">
+<body id="app-canvas" class="min-h-dvh flex flex-col bg-[#080304] text-zinc-100 transition-colors duration-700 selection:bg-[#E30613]/30">
 
   <!-- Full-viewport dim backdrop for dormant state -->
-  <div id="dormant-backdrop" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] pointer-events-none transition-opacity duration-700 z-0"></div>
+  <div id="dormant-backdrop" class="fixed inset-0 bg-[#080304]/60 backdrop-blur-[2px] pointer-events-none transition-opacity duration-700 z-0"></div>
 
   <!-- LOCK SCREEN: Spatial Minimalist Centered Anchor -->
   <main id="vault-lock-screen" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center">
     <div id="sphere-anchor" class="relative flex items-center justify-center select-none touch-none" style="width: min(72vw, 220px); aspect-ratio: 1;">
       
       <!-- Dynamic State Title Above Sphere -->
-      <h1 id="sphere-state-title" class="sphere-state-title absolute bottom-full mb-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs sm:text-sm font-medium tracking-wide text-zinc-300/90 pointer-events-none select-none"></h1>
+      <div class="absolute bottom-full mb-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 pointer-events-none select-none">
+        <div class="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
+          <span dir="ltr" class="font-bold tracking-tight text-xs text-white">HOT <span class="text-[#E30613] font-semibold">mobile</span></span>
+        </div>
+        <h1 id="sphere-state-title" class="sphere-state-title whitespace-nowrap text-xs sm:text-sm font-medium tracking-wide text-white/90"></h1>
+      </div>
 
       <!-- Subtle radial ambient halo -->
       <div id="sphere-halo" class="sphere-ambient-halo absolute -inset-12 rounded-full blur-2xl pointer-events-none transition-all duration-700"></div>
@@ -411,7 +420,7 @@
   </main>
 
   <!-- UNLOCKED VAULT WORKSPACE: Floating Liquid Glass Chrome over Clean Optical Stage -->
-  <section id="unlocked-app-screen" class="hidden vault-screen-hidden relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col gap-4">
+  <section id="unlocked-app-screen" class="hidden vault-screen-hidden relative z-10 flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col gap-4">
     
     <!-- Floating Top Navigation Bar (.glassEffect(.regular), outerRadius: 9999px, p-2 -> concentric inner controls) -->
     <header class="liquid-glass liquid-glass-interactive rounded-full p-2 pl-2.5 pr-3.5 flex items-center justify-between gap-2">
@@ -420,8 +429,11 @@
           <canvas id="miniLiquidSphere" class="w-10 h-10"></canvas>
         </div>
         <div class="min-w-0">
-          <h2 id="vault-header-title" class="text-sm sm:text-base font-semibold tracking-tight text-white truncate"></h2>
-          <p id="status-msg" class="text-[11px] text-zinc-400 truncate">מסונכרן ומאובטח</p>
+          <div class="flex items-center gap-2">
+            <span dir="ltr" class="px-2 py-0.5 rounded-full bg-[#E30613] text-[10px] font-bold tracking-tight text-white shrink-0">HOT mobile</span>
+            <h2 id="vault-header-title" class="text-sm sm:text-base font-semibold tracking-tight text-white truncate"></h2>
+          </div>
+          <p id="status-msg" class="text-[11px] text-zinc-300 truncate">רשת 5G פעילה • מסונכרן ומאובטח</p>
         </div>
       </div>
 
@@ -437,9 +449,9 @@
         <button
           type="button"
           id="lock-btn"
-          class="glass-segment-btn min-h-[38px] px-3.5 text-xs text-rose-200 hover:text-rose-100"
+          class="glass-segment-btn min-h-[38px] px-3.5 text-xs text-rose-200 hover:text-white"
         >
-          נעל כספת
+          נעל חשבון
         </button>
       </div>
     </header>
@@ -464,7 +476,7 @@
           step="0.02"
           value="0.38"
           dir="ltr"
-          class="w-32 sm:w-44 accent-sky-400 cursor-pointer"
+          class="w-32 sm:w-44 accent-[#E30613] cursor-pointer"
         />
         <span id="glass-opacity-value" dir="ltr" class="font-mono text-[11px] text-zinc-400 w-9 text-right">38%</span>
       </div>
@@ -472,109 +484,435 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
         <label class="flex flex-col gap-1">
           <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-zinc-400"></span>
-            אפור (מצב רדום)
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            אדום-לבן (מצב רדום)
           </span>
-          <input type="text" data-title-state="initial" placeholder="כספת נעולה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
+          <input type="text" data-title-state="initial" placeholder="HOT mobile — אזור אישי נעול" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
           <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-purple-300"></span>
+            <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
             פעיל (הזנת סיסמה)
           </span>
-          <input type="text" data-title-state="awake" placeholder="הזן סיסמת גישה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
+          <input type="text" data-title-state="awake" placeholder="הזן סיסמת מנוי" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
           <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            צהוב (מתחבר / מסנכרן)
+            מתחבר / מאמת
           </span>
-          <input type="text" data-title-state="building" placeholder="מתחבר ומאמת..." class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
+          <input type="text" data-title-state="building" placeholder="מתחבר לרשת HOT mobile..." class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
           <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             ירוק (הצלחה / אושר)
           </span>
-          <input type="text" data-title-state="success" placeholder="הגישה אושרה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
+          <input type="text" data-title-state="success" placeholder="הזיהוי הושלם בהצלחה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
           <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-red-400"></span>
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
             אדום (שגיאה)
           </span>
-          <input type="text" data-title-state="error" placeholder="סיסמה שגויה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
+          <input type="text" data-title-state="error" placeholder="סיסמת מנוי שגויה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
           <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-            הכספת (מסך ראשי)
+            <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
+            האזור האישי (מסך ראשי)
           </span>
-          <input type="text" data-title-state="vault" placeholder="הכספת שלי" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
+          <input type="text" data-title-state="vault" placeholder="אזור אישי HOT mobile" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
       </div>
     </div>
 
-    <!-- Floating Glass Composer Capsule (Concentric p-1.5 with inner rounded-full controls & 44pt touch target) -->
-    <form id="entry-form" class="liquid-glass liquid-glass-interactive rounded-full p-1.5 flex items-center gap-2">
-      <input
-        type="text"
-        id="entry-input"
-        required
-        placeholder="הזן רשומה חדשה לשמירה..."
-        class="flex-1 min-h-[44px] bg-transparent rounded-full px-4 text-sm text-white placeholder-zinc-400 focus:outline-none"
-      />
-      <button
-        type="submit"
-        id="save-btn"
-        class="liquid-glass-prominent min-h-[44px] px-6 rounded-full text-xs sm:text-sm font-semibold shrink-0"
-      >
-        שמור
-      </button>
-    </form>
+    <!-- HOT mobile Primary Navigation Tabs (חבילות ומחירים | האזור האישי | תנאי שירות) -->
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div id="hotmobile-tabs" class="glass-effect-container">
+        <button type="button" data-tab="plans" class="hot-tab-btn glass-segment-btn is-active">חבילות סלולר 5G</button>
+        <button type="button" data-tab="vault" class="hot-tab-btn glass-segment-btn">הכספת והזמנות שלי</button>
+        <button type="button" data-tab="terms" class="hot-tab-btn glass-segment-btn">תנאי שירות ותקנון</button>
+      </div>
+      <span class="text-[11px] text-zinc-300 bg-white/5 border border-white/10 rounded-full px-3 py-1.5">
+        ללא התחייבות • eSIM מיידי
+      </span>
+    </div>
 
-    <!-- Search Capsule & Grouped JSON Actions (GlassEffectContainer) -->
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-      <div class="liquid-glass rounded-full px-4 flex items-center flex-1 min-h-[44px]">
+    <!-- TAB 1: HOT mobile Cellular Plans & Pricing -->
+    <div id="tab-panel-plans" class="space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Plan 1 -->
+        <article class="vault-content-row p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-medium text-white">חבילת בסיס</span>
+              <span dir="ltr" class="font-mono text-xs text-zinc-400">4G / 5G</span>
+            </div>
+            <h3 class="text-base font-bold text-white">HOT 100GB</h3>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-white">₪29.90</span>
+              <span class="text-xs text-zinc-400">/ לחודש למשך שנה</span>
+            </div>
+            <ul class="text-xs text-zinc-300 space-y-1.5 pt-1 border-t border-white/10">
+              <li>• 100GB גלישה בישראל</li>
+              <li>• 3,000 דקות ו-3,000 SMS</li>
+              <li>• סים / eSIM חינם בהצטרפות אונליין</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-plan-name="חבילת HOT 100GB — ₪29.90/חודש"
+            class="select-plan-btn w-full min-h-[40px] rounded-full bg-white/10 hover:bg-[#E30613] text-xs font-semibold text-white transition-colors"
+          >
+            בחר חבילה
+          </button>
+        </article>
+
+        <!-- Plan 2 (Featured) -->
+        <article class="vault-content-row is-pinned p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#E30613] text-[11px] font-semibold text-white">הכי משתלמת</span>
+              <span dir="ltr" class="font-mono text-xs text-rose-200">5G MAX</span>
+            </div>
+            <h3 class="text-base font-bold text-white">HOT 500GB 5G</h3>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-white">₪39.90</span>
+              <span class="text-xs text-zinc-300">/ לחודש למשך שנתיים</span>
+            </div>
+            <ul class="text-xs text-zinc-200 space-y-1.5 pt-1 border-t border-white/15">
+              <li>• 500GB גלישה במהירות דור 5</li>
+              <li>• 5,000 דקות ו-5,000 SMS</li>
+              <li>• 500 דקות שיחה לחו״ל כלולות</li>
+              <li>• תמיכה מלאה ב-eSIM ובשעון חכם</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-plan-name="חבילת HOT 500GB 5G — ₪39.90/חודש"
+            class="select-plan-btn liquid-glass-prominent w-full min-h-[40px] rounded-full text-xs font-semibold"
+          >
+            בחר חבילה
+          </button>
+        </article>
+
+        <!-- Plan 3 -->
+        <article class="vault-content-row p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-medium text-white">ללא הגבלה + חו״ל</span>
+              <span dir="ltr" class="font-mono text-xs text-zinc-400">5G ULTRA</span>
+            </div>
+            <h3 class="text-base font-bold text-white">HOT 1000GB + Roaming</h3>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-white">₪59.90</span>
+              <span class="text-xs text-zinc-400">/ לחודש קבוע</span>
+            </div>
+            <ul class="text-xs text-zinc-300 space-y-1.5 pt-1 border-t border-white/10">
+              <li>• 1,000GB גלישה ברשת 5G</li>
+              <li>• 5GB גלישה ב-35 יעדים בחו״ל כל חודש</li>
+              <li>• הגנת סייבר וסינון אתרים כלולה</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-plan-name="חבילת HOT 1000GB + Roaming — ₪59.90/חודש"
+            class="select-plan-btn w-full min-h-[40px] rounded-full bg-white/10 hover:bg-[#E30613] text-xs font-semibold text-white transition-colors"
+          >
+            בחר חבילה
+          </button>
+        </article>
+      </div>
+    </div>
+
+    <!-- Modal: Customer Details & Payment Method after Plan Selection -->
+    <div id="plan-checkout-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div class="liquid-glass w-full max-w-lg rounded-[28px] p-5 sm:p-6 space-y-4 my-auto">
+        <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E30613] text-[10px] font-bold text-white mb-1">הצטרפות אונליין • HOT mobile</span>
+            <h3 id="modal-selected-plan-title" class="text-base font-bold text-white"></h3>
+          </div>
+          <button type="button" id="close-checkout-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center text-sm transition-colors">
+            ✕
+          </button>
+        </div>
+
+        <form id="checkout-modal-form" class="space-y-4">
+          <!-- Section 1: Full Customer Details -->
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
+              פרטי לקוח מלאים
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <input
+                type="text"
+                id="cust-fullname"
+                required
+                placeholder="שם מלא (פרטי ומשפחה)"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="text"
+                id="cust-id"
+                dir="ltr"
+                inputmode="numeric"
+                maxlength="9"
+                required
+                placeholder="תעודת זהות (9 ספרות)"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-right font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="tel"
+                id="cust-phone"
+                dir="ltr"
+                inputmode="tel"
+                required
+                placeholder="טלפון נייד (לניוד או קו חדש)"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-right font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="email"
+                id="cust-email"
+                dir="ltr"
+                required
+                placeholder="דוא״ל לקבלת חשבונית והסכם"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-right text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="text"
+                id="cust-address"
+                required
+                placeholder="עיר, רחוב ומספר בית"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <select
+                id="cust-sim-type"
+                class="rounded-[14px] bg-zinc-900 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white focus:outline-none"
+              >
+                <option value="eSIM מיידי (סריקת QR)">סוג סים: eSIM מיידי (סריקת QR)</option>
+                <option value="כרטיס SIM פיזי במשלוח">סוג סים: כרטיס SIM פיזי במשלוח</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section 2: Payment Method -->
+          <div class="space-y-2.5 pt-2 border-t border-white/10">
+            <h4 class="text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              אמצעי תשלום לחיוב חודשי
+            </h4>
+
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label class="cursor-pointer">
+                <input type="radio" name="payment-method" value="כרטיס אשראי" checked class="peer hidden" />
+                <div class="peer-checked:bg-[#E30613] peer-checked:border-white/60 peer-checked:text-white bg-white/5 border border-white/15 text-zinc-300 rounded-[14px] py-2 text-center font-medium transition-colors">
+                  כרטיס אשראי
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payment-method" value="Apple Pay / Google Pay" class="peer hidden" />
+                <div class="peer-checked:bg-[#E30613] peer-checked:border-white/60 peer-checked:text-white bg-white/5 border border-white/15 text-zinc-300 rounded-[14px] py-2 text-center font-medium transition-colors">
+                  ארנק דיגיטלי
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payment-method" value="הוראת קבע בנקאית" class="peer hidden" />
+                <div class="peer-checked:bg-[#E30613] peer-checked:border-white/60 peer-checked:text-white bg-white/5 border border-white/15 text-zinc-300 rounded-[14px] py-2 text-center font-medium transition-colors">
+                  הוראת קבע
+                </div>
+              </label>
+            </div>
+
+            <div id="credit-card-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <input
+                type="text"
+                id="pay-card-number"
+                dir="ltr"
+                inputmode="numeric"
+                maxlength="19"
+                placeholder="מספר כרטיס אשראי"
+                class="sm:col-span-3 rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-right font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="text"
+                id="pay-card-expiry"
+                dir="ltr"
+                maxlength="5"
+                placeholder="תוקף (MM/YY)"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-center font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="text"
+                id="pay-card-cvv"
+                dir="ltr"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder="CVV (3 ספרות)"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-center font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="text"
+                id="pay-card-holder-id"
+                dir="ltr"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="ת״ז בעל הכרטיס"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-center font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+            </div>
+
+            <div id="bank-debit-fields" class="hidden grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <input
+                type="text"
+                id="pay-bank-code"
+                dir="ltr"
+                inputmode="numeric"
+                placeholder="קוד בנק (למשל 12)"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-center font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="text"
+                id="pay-bank-branch"
+                dir="ltr"
+                inputmode="numeric"
+                placeholder="מספר סניף"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-center font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+              <input
+                type="text"
+                id="pay-bank-account"
+                dir="ltr"
+                inputmode="numeric"
+                placeholder="מספר חשבון"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-center font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+            </div>
+
+            <p id="wallet-debit-note" class="hidden text-[11px] text-zinc-300 bg-white/5 border border-white/10 rounded-[14px] px-3.5 py-2.5">
+              החיוב החודשי יאושר באופן מאובטח דרך Apple Pay / Google Pay במכשירך בעת השמירה.
+            </p>
+          </div>
+
+          <p id="cust-form-error" class="hidden text-[11px] text-rose-300 px-1"></p>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button
+              type="button"
+              id="cancel-checkout-modal"
+              class="min-h-[42px] px-5 rounded-full bg-white/10 hover:bg-white/15 text-xs font-medium text-zinc-200 transition-colors"
+            >
+              ביטול
+            </button>
+            <button
+              type="submit"
+              class="liquid-glass-prominent min-h-[42px] px-6 rounded-full text-xs sm:text-sm font-semibold"
+            >
+              אישור הצטרפות ושמירה בכספת
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 2: Vault Records, Sim Codes & Saved Orders -->
+    <div id="tab-panel-vault" class="hidden space-y-3">
+      <!-- Floating Glass Composer Capsule (Concentric p-1.5 with inner rounded-full controls & 44pt touch target) -->
+      <form id="entry-form" class="liquid-glass liquid-glass-interactive rounded-full p-1.5 flex items-center gap-2">
         <input
-          type="search"
-          id="search-input"
-          placeholder="חיפוש מהיר ברשומות ובלוגים..."
-          class="w-full bg-transparent text-xs text-white placeholder-zinc-400 focus:outline-none"
+          type="text"
+          id="entry-input"
+          required
+          placeholder="הוסף קוד PUK, מספר eSIM, פרטי מנוי או הערה לכספת..."
+          class="flex-1 min-h-[44px] bg-transparent rounded-full px-4 text-sm text-white placeholder-zinc-400 focus:outline-none"
         />
-      </div>
-      <div class="glass-effect-container self-start sm:self-auto shrink-0">
         <button
-          type="button"
-          id="import-json-btn"
-          class="glass-segment-btn"
+          type="submit"
+          id="save-btn"
+          class="liquid-glass-prominent min-h-[44px] px-6 rounded-full text-xs sm:text-sm font-semibold shrink-0"
         >
-          ייבוא JSON
+          שמור
         </button>
-        <button
-          type="button"
-          id="export-json-btn"
-          class="glass-segment-btn"
-        >
-          ייצוא JSON
-        </button>
+      </form>
+
+      <!-- Search Capsule & Grouped JSON Actions (GlassEffectContainer) -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="liquid-glass rounded-full px-4 flex items-center flex-1 min-h-[44px]">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="חיפוש מהיר בחבילות שמורות, קודי SIM ובלוגים..."
+            class="w-full bg-transparent text-xs text-white placeholder-zinc-400 focus:outline-none"
+          />
+        </div>
+        <div class="glass-effect-container self-start sm:self-auto shrink-0">
+          <button
+            type="button"
+            id="import-json-btn"
+            class="glass-segment-btn"
+          >
+            ייבוא JSON
+          </button>
+          <button
+            type="button"
+            id="export-json-btn"
+            class="glass-segment-btn"
+          >
+            ייצוא JSON
+          </button>
+        </div>
+        <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
       </div>
-      <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
+
+      <!-- Floating Segmented Filter Capsule + Clean Content Layer (No glass-on-glass stacking) -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 px-0.5">
+        <div id="filter-bar" class="glass-effect-container">
+          <button type="button" data-filter="all" class="filter-btn glass-segment-btn is-active">הכל</button>
+          <button type="button" data-filter="entries" class="filter-btn glass-segment-btn">רשומות וחבילות</button>
+          <button type="button" data-filter="logs" class="filter-btn glass-segment-btn">לוגים</button>
+          <button type="button" id="clear-logs-btn" class="glass-segment-btn text-zinc-400 hover:text-rose-200">נקה לוגים</button>
+        </div>
+        <span id="records-count" dir="ltr" class="font-mono text-xs text-zinc-400 px-2">0 / 0 items</span>
+      </div>
+
+      <!-- Clean Non-Glass Scrolling Content List (Optical hierarchy: glass chrome floats above content) -->
+      <ul id="items-list" class="space-y-2.5 max-h-[46dvh] overflow-y-auto pr-0.5 pb-4"></ul>
     </div>
 
-    <!-- Floating Segmented Filter Capsule + Clean Content Layer (No glass-on-glass stacking) -->
-    <div class="flex flex-wrap items-center justify-between gap-2.5 px-0.5">
-      <div id="filter-bar" class="glass-effect-container">
-        <button type="button" data-filter="all" class="filter-btn glass-segment-btn is-active">הכל</button>
-        <button type="button" data-filter="entries" class="filter-btn glass-segment-btn">רשומות</button>
-        <button type="button" data-filter="logs" class="filter-btn glass-segment-btn">לוגים</button>
-        <button type="button" id="clear-logs-btn" class="glass-segment-btn text-zinc-400 hover:text-rose-300">נקה לוגים</button>
+    <!-- TAB 3: HOT mobile Service Terms & Consumer Disclosures -->
+    <div id="tab-panel-terms" class="hidden space-y-2.5">
+      <div class="vault-content-row p-4 space-y-2">
+        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
+          תנאי שירות, חיוב וניתוק — HOT mobile בע״מ
+        </h3>
+        <p class="text-xs text-zinc-300 leading-relaxed">
+          השירות ניתן למנויים פרטיים בישראל בכפוף להסכם ההתקשרות הכללי של הוט מובייל בע״מ. כל המחירים כוללים מע״מ כחוק. בתום תקופת ההטבה יעודכן התעריף בהתאם למפורט בעיקרי התוכנית שנשלחו בעת ההצטרפות.
+        </p>
       </div>
-      <span id="records-count" dir="ltr" class="font-mono text-xs text-zinc-400 px-2">0 / 0 items</span>
-    </div>
 
-    <!-- Clean Non-Glass Scrolling Content List (Optical hierarchy: glass chrome floats above content) -->
-    <ul id="items-list" class="space-y-2.5 max-h-[54dvh] overflow-y-auto pr-0.5 pb-4"></ul>
+      <div class="vault-content-row p-4 space-y-2">
+        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-white"></span>
+          מדיניות גלישה הוגנת (Fair Use) ודור 5
+        </h3>
+        <p class="text-xs text-zinc-300 leading-relaxed">
+          הגלישה ברשת 5G זמינה באזורי הכיסוי של HOT mobile ובמכשיר תומך. לאחר ניצול מלוא נפח הגלישה החודשי הכלול בחבילה, תואט מהירות הגלישה ללא חיוב נוסף עד לתחילת מחזור החיוב הבא.
+        </p>
+      </div>
+
+      <div class="vault-content-row p-4 space-y-2">
+        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
+          ניוד מספרים, eSIM ושירות לקוחות
+        </h3>
+        <p class="text-xs text-zinc-300 leading-relaxed">
+          ניוד מספר ממפעיל סלולר אחר מתבצע תוך 30 דקות מרגע הפעלת כרטיס ה-SIM או סריקת קוד ה-eSIM. מוקד שירות ותמיכה טכנית זמין בטלפון *0053 או בצ׳אט הדיגיטלי 24/7.
+        </p>
+      </div>
+    </div>
   </section>
 
   <script>
@@ -594,17 +932,17 @@
      * ============================================================================
      */
     const DEFAULT_STATE_TITLES = {
-      initial: 'כספת נעולה',
-      awake: 'הזן סיסמת גישה',
-      building: 'מתחבר ומאמת...',
-      success: 'הגישה אושרה',
-      error: 'סיסמה שגויה',
-      ready: 'הכספת שלי',
-      vault: 'הכספת שלי'
+      initial: 'HOT mobile — אזור אישי נעול',
+      awake: 'הזן סיסמת מנוי',
+      building: 'מתחבר לרשת HOT mobile...',
+      success: 'הזיהוי הושלם בהצלחה',
+      error: 'סיסמת מנוי שגויה',
+      ready: 'אזור אישי HOT mobile',
+      vault: 'אזור אישי HOT mobile'
     };
 
     const TitleManager = {
-      storageKey: 'vaultdb_state_titles_v1',
+      storageKey: 'hotmobile_state_titles_v1',
       titles: { ...DEFAULT_STATE_TITLES },
       currentState: 'initial',
 
@@ -674,7 +1012,7 @@
 
         const isUnlocked = !document.getElementById('unlocked-app-screen')?.classList.contains('hidden');
         const activeTabTitle = isUnlocked ? (this.titles.vault || text) : text;
-        document.title = activeTabTitle || 'VaultDB';
+        document.title = activeTabTitle || 'HOT mobile';
       },
 
       refreshDisplay() {
@@ -788,16 +1126,16 @@
      */
     const PALETTES = {
       initial: {
-        colors: ['#18181B', '#3F3F46', '#71717A', '#A1A1AA', '#E4E4E7'],
-        glow: 'rgba(255, 255, 255, 0.22)'
+        colors: ['#7F040B', '#B91C1C', '#E30613', '#F87171', '#FFFFFF'],
+        glow: 'rgba(227, 6, 19, 0.36)'
       },
       awake: {
-        colors: ['#BA92EC', '#9FE7E5', '#F0C4D9', '#BDCFF3', '#FFFFFF'],
-        glow: 'rgba(186, 146, 236, 0.42)'
+        colors: ['#991B1B', '#E30613', '#F43F5E', '#FECDD3', '#FFFFFF'],
+        glow: 'rgba(227, 6, 19, 0.48)'
       },
       ready: {
-        colors: ['#0F172A', '#1D4ED8', '#0284C7', '#38BDF8', '#E0F2FE'],
-        glow: 'rgba(56, 189, 248, 0.45)'
+        colors: ['#7F040B', '#B91C1C', '#E30613', '#FCA5A5', '#FFFFFF'],
+        glow: 'rgba(227, 6, 19, 0.45)'
       },
       building: {
         colors: ['#7C2D12', '#C2410C', '#EA580C', '#FB923C', '#FED7AA'],
@@ -1371,7 +1709,7 @@
       const body = document.getElementById('app-canvas');
       const backdrop = document.getElementById('dormant-backdrop');
 
-      body.classList.remove('bg-[#050507]');
+      body.classList.remove('bg-[#080304]');
       body.classList.add('liquid-ambient-stage');
       backdrop.classList.add('opacity-0');
 
@@ -1401,7 +1739,7 @@
         form.classList.add('pill-hidden');
 
         body.classList.remove('liquid-ambient-stage');
-        body.classList.add('bg-[#050507]');
+        body.classList.add('bg-[#080304]');
         backdrop.classList.remove('opacity-0');
 
         unlockedScreen.classList.add('hidden', 'vault-screen-hidden');
@@ -1770,6 +2108,159 @@
 
       const lockForm = document.getElementById('glass-sphere-form');
       const passwordInput = document.getElementById('glass-sphere-input');
+
+      function switchHotMobileTab(tabName) {
+        document.querySelectorAll('.hot-tab-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.tab === tabName);
+        });
+        document.getElementById('tab-panel-plans')?.classList.toggle('hidden', tabName !== 'plans');
+        document.getElementById('tab-panel-vault')?.classList.toggle('hidden', tabName !== 'vault');
+        document.getElementById('tab-panel-terms')?.classList.toggle('hidden', tabName !== 'terms');
+      }
+
+      document.querySelectorAll('.hot-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.tab) switchHotMobileTab(btn.dataset.tab);
+        });
+      });
+
+      const checkoutModal = document.getElementById('plan-checkout-modal');
+      const modalPlanTitle = document.getElementById('modal-selected-plan-title');
+      const checkoutForm = document.getElementById('checkout-modal-form');
+      const errorEl = document.getElementById('cust-form-error');
+      let selectedPlanName = '';
+
+      function closeCheckoutModal() {
+        checkoutModal?.classList.add('hidden');
+        errorEl?.classList.add('hidden');
+      }
+
+      document.getElementById('close-checkout-modal')?.addEventListener('click', closeCheckoutModal);
+      document.getElementById('cancel-checkout-modal')?.addEventListener('click', closeCheckoutModal);
+      checkoutModal?.addEventListener('click', (e) => {
+        if (e.target === checkoutModal) closeCheckoutModal();
+      });
+
+      document.querySelectorAll('input[name="payment-method"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          const val = radio.value;
+          const ccFields = document.getElementById('credit-card-fields');
+          const bankFields = document.getElementById('bank-debit-fields');
+          const walletNote = document.getElementById('wallet-debit-note');
+
+          ccFields?.classList.toggle('hidden', val !== 'כרטיס אשראי');
+          if (bankFields) {
+            bankFields.classList.toggle('hidden', val !== 'הוראת קבע בנקאית');
+            bankFields.classList.toggle('grid', val === 'הוראת קבע בנקאית');
+          }
+          walletNote?.classList.toggle('hidden', val !== 'Apple Pay / Google Pay');
+        });
+      });
+
+      document.querySelectorAll('.select-plan-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPlanName = btn.dataset.planName || '';
+          if (!selectedPlanName) return;
+          if (modalPlanTitle) modalPlanTitle.textContent = selectedPlanName;
+          errorEl?.classList.add('hidden');
+          checkoutModal?.classList.remove('hidden');
+          setTimeout(() => document.getElementById('cust-fullname')?.focus(), 80);
+        });
+      });
+
+      checkoutForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!selectedPlanName || !VaultDB.endpoint) return;
+
+        const fullName = document.getElementById('cust-fullname')?.value.trim() || '';
+        const idNum = document.getElementById('cust-id')?.value.trim() || '';
+        const phone = document.getElementById('cust-phone')?.value.trim() || '';
+        const email = document.getElementById('cust-email')?.value.trim() || '';
+        const address = document.getElementById('cust-address')?.value.trim() || '';
+        const simType = document.getElementById('cust-sim-type')?.value || 'eSIM מיידי';
+        const payMethod = document.querySelector('input[name="payment-method"]:checked')?.value || 'כרטיס אשראי';
+
+        if (!fullName || !idNum || !phone || !email || !address) {
+          if (errorEl) {
+            errorEl.textContent = 'יש למלא את כל פרטי הלקוח המלאים.';
+            errorEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        let paymentSummary = payMethod;
+        let paymentDetails = { method: payMethod };
+        if (payMethod === 'כרטיס אשראי') {
+          const cardNum = (document.getElementById('pay-card-number')?.value || '').replace(/\s+/g, '');
+          const expiry = document.getElementById('pay-card-expiry')?.value.trim() || '';
+          const cvv = document.getElementById('pay-card-cvv')?.value.trim() || '';
+          const holderId = document.getElementById('pay-card-holder-id')?.value.trim() || '';
+          if (cardNum.length < 8 || !expiry || cvv.length < 3) {
+            if (errorEl) {
+              errorEl.textContent = 'יש להזין פרטי כרטיס אשראי תקינים (מספר כרטיס, תוקף ו-CVV).';
+              errorEl.classList.remove('hidden');
+            }
+            return;
+          }
+          paymentSummary = `כרטיס אשראי המסתיים ב-${cardNum.slice(-4)} (תוקף ${expiry})`;
+          paymentDetails = {
+            method: payMethod,
+            cardNumber: cardNum,
+            last4: cardNum.slice(-4),
+            expiry,
+            cvv,
+            holderId
+          };
+        } else if (payMethod === 'הוראת קבע בנקאית') {
+          const bank = document.getElementById('pay-bank-code')?.value.trim() || '';
+          const branch = document.getElementById('pay-bank-branch')?.value.trim() || '';
+          const account = document.getElementById('pay-bank-account')?.value.trim() || '';
+          if (!bank || !branch || !account) {
+            if (errorEl) {
+              errorEl.textContent = 'יש למלא קוד בנק, סניף ומספר חשבון להוראת קבע.';
+              errorEl.classList.remove('hidden');
+            }
+            return;
+          }
+          paymentSummary = `הוראת קבע בנק ${bank} סניף ${branch} חשבון ${account}`;
+          paymentDetails = {
+            method: payMethod,
+            bankCode: bank,
+            branchCode: branch,
+            accountNumber: account
+          };
+        }
+
+        const recordText = `הזמנת חבילה: ${selectedPlanName} | לקוח: ${fullName} | ת״ז: ${idNum} | טלפון: ${phone} | מייל: ${email} | כתובת: ${address} | ${simType} | תשלום: ${paymentSummary}`;
+        currentItems = [...currentItems, {
+          id: Date.now(),
+          type: 'plan_order',
+          plan: selectedPlanName,
+          text: recordText,
+          customer: { fullName, idNum, phone, email, address, simType },
+          payment: paymentDetails,
+          pinned: true,
+          createdAt: new Date().toISOString()
+        }];
+
+        closeCheckoutModal();
+        renderItems();
+        switchHotMobileTab('vault');
+
+        const status = document.getElementById('status-msg');
+        sphere.setState('building');
+        if (status) status.textContent = 'שומר פרטי לקוח ואמצעי תשלום...';
+
+        try {
+          await VaultDB.save(currentItems, 0);
+          sphere.setState('success');
+          if (status) status.textContent = 'ההצטרפות ואמצעי התשלום נשמרו ב-data.json ✓';
+          setTimeout(() => sphere.setState('ready'), 900);
+        } catch (err) {
+          sphere.setState('error');
+          if (status) status.textContent = 'שגיאה בשמירה: ' + err.message;
+        }
+      });
 
       lockForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
