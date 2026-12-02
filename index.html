@@ -53,6 +53,21 @@
       font-size: 16px !important;
     }
 
+    input[type="date"],
+    input[type="time"] {
+      min-height: 40px;
+      height: 40px;
+      line-height: normal;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) opacity(0.75);
+      cursor: pointer;
+    }
+
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -388,6 +403,240 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(227, 6, 19, 0.55);
     }
+
+    /* Premium Liquid Glass Custom Dropdown & Segmented Controls */
+    .glass-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glass-dropdown-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.28);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-dropdown-trigger:hover {
+      border-color: rgba(255, 255, 255, 0.48);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
+    }
+
+    .glass-dropdown-trigger svg {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-dropdown.is-open .glass-dropdown-trigger {
+      border-color: rgba(227, 6, 19, 0.75);
+      box-shadow: 0 0 0 2px rgba(227, 6, 19, 0.28), 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .glass-dropdown.is-open .glass-dropdown-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .glass-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      left: auto;
+      min-width: 215px;
+      max-width: calc(100vw - 2rem);
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(28, 16, 19, 0.92), rgba(14, 8, 10, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.32),
+        0 20px 44px rgba(0, 0, 0, 0.72);
+      z-index: 60;
+      opacity: 0;
+      transform: translate3d(0, -6px, 0) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-dropdown.is-open .glass-dropdown-menu {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .glass-dropdown-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      font-size: 12px;
+      color: rgba(244, 244, 245, 0.85);
+      text-align: right;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .glass-dropdown-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .glass-dropdown-option.is-selected {
+      background: linear-gradient(135deg, rgba(227, 6, 19, 0.85), rgba(185, 28, 28, 0.65));
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .glass-segmented-control {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      min-height: 40px;
+    }
+
+    .glass-segmented-item {
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(244, 244, 245, 0.68);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 8px;
+    }
+
+    .glass-segmented-item:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-segmented-item.is-active-up {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(5, 150, 105, 0.7));
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .glass-segmented-item.is-active-down {
+      background: linear-gradient(135deg, rgba(227, 6, 19, 0.9), rgba(185, 28, 28, 0.75));
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(227, 6, 19, 0.35);
+    }
+
+    .glass-segmented-item.is-active-brand {
+      background: linear-gradient(135deg, rgba(227, 6, 19, 0.9), rgba(185, 28, 28, 0.72));
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(227, 6, 19, 0.32);
+    }
+
+    /* Ambient Glow & Full-Number Legibility for Summary Cards */
+    .metric-card-glow {
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .metric-card-glow:hover {
+      transform: translateY(-2px);
+    }
+
+    .metric-glow-neutral {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.14),
+        0 10px 28px rgba(0, 0, 0, 0.38),
+        0 0 24px rgba(255, 255, 255, 0.05);
+    }
+
+    .metric-glow-emerald {
+      border-color: rgba(52, 211, 153, 0.32) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(167, 243, 208, 0.2),
+        0 10px 28px rgba(0, 0, 0, 0.38),
+        0 0 26px rgba(16, 185, 129, 0.18);
+    }
+
+    .metric-glow-rose {
+      border-color: rgba(251, 113, 133, 0.36) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(254, 205, 211, 0.2),
+        0 10px 28px rgba(0, 0, 0, 0.38),
+        0 0 26px rgba(244, 63, 94, 0.2);
+    }
+
+    .metric-glow-sky {
+      border-color: rgba(56, 189, 248, 0.32) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(186, 230, 253, 0.2),
+        0 10px 28px rgba(0, 0, 0, 0.38),
+        0 0 26px rgba(14, 165, 233, 0.18);
+    }
+
+    .metric-glow-brand {
+      border-color: rgba(227, 6, 19, 0.65) !important;
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.32),
+        0 14px 36px rgba(227, 6, 19, 0.38),
+        0 0 34px rgba(227, 6, 19, 0.32);
+    }
+
+    .metric-number-fluid {
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    /* Running Ticker / Marquee Strip */
+    .ticker-strip-wrap {
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to left, transparent 0%, black 4%, black 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, transparent 0%, black 4%, black 96%, transparent 100%);
+    }
+
+    .ticker-strip-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 3rem;
+      white-space: nowrap;
+      padding-right: 100%;
+      animation: hotTickerScroll 85s linear infinite;
+    }
+
+    .ticker-strip-wrap:hover .ticker-strip-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes hotTickerScroll {
+      0% {
+        transform: translate3d(0%, 0, 0);
+      }
+      100% {
+        transform: translate3d(100%, 0, 0);
+      }
+    }
   </style>
 </head>
 <body id="app-canvas" class="min-h-dvh flex flex-col bg-[#080304] text-zinc-100 transition-colors duration-700 selection:bg-[#E30613]/30">
@@ -468,6 +717,17 @@
       </div>
     </header>
 
+    <!-- Live Running Message Ticker Strip -->
+    <div id="user-ticker-bar" class="hidden liquid-glass rounded-[22px] sm:rounded-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center gap-3.5 border border-[#E30613]/55 shadow-[0_0_28px_rgba(227,6,19,0.28)]">
+      <span class="px-3 py-1 rounded-full bg-[#E30613] text-xs font-bold text-white shrink-0 flex items-center gap-2 shadow-[0_0_14px_rgba(227,6,19,0.5)]">
+        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+        עדכון חי
+      </span>
+      <div class="ticker-strip-wrap flex-1 min-w-0">
+        <div id="user-ticker-track" class="ticker-strip-track text-sm sm:text-base font-semibold tracking-wide text-white"></div>
+      </div>
+    </div>
+
     <!-- Collapsible Title & iOS 27 Glass Transparency Sheet -->
     <div id="title-manager-panel" class="hidden liquid-glass rounded-[28px] p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
@@ -541,8 +801,9 @@
     <!-- HOT mobile Primary Navigation Tabs -->
     <div class="flex items-center justify-between gap-2 flex-wrap w-full max-w-full">
       <div id="hotmobile-tabs" class="glass-effect-container">
-        <button type="button" data-tab="plans" class="hot-tab-btn glass-segment-btn is-active">חבילות סלולר</button>
-        <button type="button" data-tab="personal" class="hot-tab-btn glass-segment-btn">איזור אישי</button>
+        <button type="button" data-tab="personal" class="hot-tab-btn glass-segment-btn is-active">איזור אישי</button>
+        <button type="button" data-tab="plans" class="hot-tab-btn glass-segment-btn">חבילות סלולר</button>
+        <button type="button" data-tab="messages" class="hot-tab-btn glass-segment-btn">הודעות למשתמש</button>
         <button type="button" data-tab="vault" class="hot-tab-btn glass-segment-btn">הכספת והזמנות שלי</button>
         <button type="button" data-tab="terms" class="hot-tab-btn glass-segment-btn">תנאי שירות</button>
       </div>
@@ -551,111 +812,201 @@
       </span>
     </div>
 
+    <!-- TAB: User Messages & Running Ticker Strip Editor -->
+    <div id="tab-panel-messages" class="hidden space-y-4 pb-6">
+      <div class="liquid-glass rounded-[24px] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E30613] text-[10px] font-bold text-white mb-1">שידור הודעות • סטרייפ רץ</span>
+            <h3 class="text-sm sm:text-base font-bold text-white">הדבקת מידע להצגה בסטרייפ הרץ</h3>
+          </div>
+          <span id="ticker-status-badge" class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] text-zinc-300">
+            לא הוגדרה הודעה פעילה
+          </span>
+        </div>
+
+        <form id="user-ticker-form" class="space-y-3 text-xs">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[11px] font-medium text-zinc-300 px-1">הדבק כאן טקסט, מבצעים, הנחיות משמרת או עדכונים שוטפים (שורות מרובות יחוברו אוטומטית עם מפריד):</span>
+            <textarea
+              id="user-ticker-input"
+              rows="5"
+              placeholder="הדבק כאן את המידע שיוצג בסטרייפ הרץ בראש המסך..."
+              class="w-full rounded-[16px] bg-black/35 border border-white/15 focus:border-white/50 p-3.5 text-xs sm:text-sm text-white placeholder-zinc-400 focus:outline-none leading-relaxed"
+            ></textarea>
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button
+              type="button"
+              id="clear-ticker-btn"
+              class="min-h-[40px] px-4 rounded-full bg-white/10 hover:bg-rose-500/25 hover:text-rose-200 text-xs font-medium text-zinc-300 transition-colors"
+            >
+              נקה סטרייפ
+            </button>
+            <button
+              type="submit"
+              class="liquid-glass-prominent min-h-[40px] px-6 rounded-full text-xs font-semibold"
+            >
+              פרסם בסטרייפ הרץ ושמור בכספת
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- TAB 1: HOT mobile Cellular Plans & Pricing -->
-    <div id="tab-panel-plans" class="space-y-3">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <!-- Plan 1 -->
-        <article class="vault-content-row p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-medium text-white">חבילת בסיס</span>
-              <span dir="ltr" class="font-mono text-xs text-zinc-400">4G / 5G</span>
-            </div>
-            <h3 class="text-base font-bold text-white">HOT 100GB</h3>
-            <div class="flex items-baseline gap-1">
-              <span class="text-2xl font-bold text-white">₪29.90</span>
-              <span class="text-xs text-zinc-400">/ לחודש למשך שנה</span>
-            </div>
-            <ul class="text-xs text-zinc-300 space-y-1.5 pt-1 border-t border-white/10">
-              <li>• 100GB גלישה בישראל</li>
-              <li>• 3,000 דקות ו-3,000 SMS</li>
-              <li>• סים / eSIM חינם בהצטרפות אונליין</li>
-            </ul>
-          </div>
-          <button
-            type="button"
-            data-plan-name="חבילת HOT 100GB — ₪29.90/חודש"
-            class="select-plan-btn w-full min-h-[40px] rounded-full bg-white/10 hover:bg-[#E30613] text-xs font-semibold text-white transition-colors"
-          >
-            בחר חבילה
-          </button>
-        </article>
+    <div id="tab-panel-plans" class="hidden space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <span class="text-xs font-semibold text-zinc-200">חבילות סלולר 5G פעילות</span>
+        <button
+          type="button"
+          id="open-create-plan-btn"
+          class="liquid-glass-prominent min-h-[36px] px-4 rounded-full text-xs font-semibold"
+        >
+          + יצירת חבילה חדשה
+        </button>
+      </div>
+      <div id="plans-grid-container" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+    </div>
 
-        <!-- Plan 2 (Featured) -->
-        <article class="vault-content-row is-pinned p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full bg-[#E30613] text-[11px] font-semibold text-white">הכי משתלמת</span>
-              <span dir="ltr" class="font-mono text-xs text-rose-200">5G MAX</span>
-            </div>
-            <h3 class="text-base font-bold text-white">HOT 500GB 5G</h3>
-            <div class="flex items-baseline gap-1">
-              <span class="text-2xl font-bold text-white">₪39.90</span>
-              <span class="text-xs text-zinc-300">/ לחודש למשך שנתיים</span>
-            </div>
-            <ul class="text-xs text-zinc-200 space-y-1.5 pt-1 border-t border-white/15">
-              <li>• 500GB גלישה במהירות דור 5</li>
-              <li>• 5,000 דקות ו-5,000 SMS</li>
-              <li>• 500 דקות שיחה לחו״ל כלולות</li>
-              <li>• תמיכה מלאה ב-eSIM ובשעון חכם</li>
-            </ul>
+    <!-- Modal: Create / Edit Cellular Plan -->
+    <div id="plan-editor-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div class="liquid-glass w-full max-w-lg rounded-[28px] p-5 sm:p-6 space-y-4 my-auto">
+        <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#E30613] text-[10px] font-bold text-white mb-1">ניהול חבילות • HOT mobile</span>
+            <h3 id="plan-editor-modal-title" class="text-base font-bold text-white">יצירת חבילת סלולר חדשה</h3>
           </div>
-          <button
-            type="button"
-            data-plan-name="חבילת HOT 500GB 5G — ₪39.90/חודש"
-            class="select-plan-btn liquid-glass-prominent w-full min-h-[40px] rounded-full text-xs font-semibold"
-          >
-            בחר חבילה
+          <button type="button" id="close-plan-editor-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center text-sm transition-colors">
+            ✕
           </button>
-        </article>
+        </div>
 
-        <!-- Plan 3 -->
-        <article class="vault-content-row p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-medium text-white">ללא הגבלה + חו״ל</span>
-              <span dir="ltr" class="font-mono text-xs text-zinc-400">5G ULTRA</span>
-            </div>
-            <h3 class="text-base font-bold text-white">HOT 1000GB + Roaming</h3>
-            <div class="flex items-baseline gap-1">
-              <span class="text-2xl font-bold text-white">₪59.90</span>
-              <span class="text-xs text-zinc-400">/ לחודש קבוע</span>
-            </div>
-            <ul class="text-xs text-zinc-300 space-y-1.5 pt-1 border-t border-white/10">
-              <li>• 1,000GB גלישה ברשת 5G</li>
-              <li>• 5GB גלישה ב-35 יעדים בחו״ל כל חודש</li>
-              <li>• הגנת סייבר וסינון אתרים כלולה</li>
-            </ul>
+        <form id="plan-editor-form" class="space-y-3 text-xs">
+          <input type="hidden" id="edit-plan-id" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] text-zinc-300 px-1">שם החבילה</span>
+              <input
+                type="text"
+                id="edit-plan-name"
+                required
+                placeholder="למשל: HOT 500GB 5G"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white placeholder-zinc-400 focus:outline-none"
+              />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] text-zinc-300 px-1">תגית עליונה (Badge)</span>
+              <input
+                type="text"
+                id="edit-plan-badge"
+                required
+                placeholder="למשל: הכי משתלמת"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white placeholder-zinc-400 focus:outline-none"
+              />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] text-zinc-300 px-1">טכנולוגיית רשת</span>
+              <input
+                type="text"
+                id="edit-plan-network"
+                dir="ltr"
+                required
+                placeholder="5G MAX"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-right font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[11px] text-zinc-300 px-1">מחיר חודשי (₪)</span>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="edit-plan-price"
+                dir="ltr"
+                required
+                placeholder="39.90"
+                class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-right font-mono text-white placeholder-zinc-400 focus:outline-none"
+              />
+            </label>
           </div>
-          <button
-            type="button"
-            data-plan-name="חבילת HOT 1000GB + Roaming — ₪59.90/חודש"
-            class="select-plan-btn w-full min-h-[40px] rounded-full bg-white/10 hover:bg-[#E30613] text-xs font-semibold text-white transition-colors"
-          >
-            בחר חבילה
-          </button>
-        </article>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-[11px] text-zinc-300 px-1">תיאור תקופת חיוב / מבצע</span>
+            <input
+              type="text"
+              id="edit-plan-period"
+              required
+              placeholder="למשל: / לחודש למשך שנתיים"
+              class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white placeholder-zinc-400 focus:outline-none"
+            />
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-[11px] text-zinc-300 px-1">מאפייני החבילה (כל סעיף בשורה נפרדת)</span>
+            <textarea
+              id="edit-plan-features"
+              rows="4"
+              required
+              placeholder="500GB גלישה במהירות דור 5&#10;5,000 דקות ו-5,000 SMS&#10;תמיכה מלאה ב-eSIM"
+              class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white placeholder-zinc-400 focus:outline-none leading-relaxed"
+            ></textarea>
+          </label>
+
+          <label class="flex items-center gap-2.5 cursor-pointer select-none pt-1">
+            <input
+              type="checkbox"
+              id="edit-plan-featured"
+              class="w-4 h-4 rounded accent-[#E30613] cursor-pointer"
+            />
+            <span class="text-zinc-200">הדגש כחבילה מומלצת (מסגרת אדומה)</span>
+          </label>
+
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+            <button
+              type="button"
+              id="cancel-plan-editor-modal"
+              class="min-h-[40px] px-5 rounded-full bg-white/10 hover:bg-white/15 text-xs font-medium text-zinc-200 transition-colors"
+            >
+              ביטול
+            </button>
+            <button
+              type="submit"
+              class="liquid-glass-prominent min-h-[40px] px-6 rounded-full text-xs font-semibold"
+            >
+              שמור חבילה
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
     <!-- TAB 2: Personal Area (שעות עבודה ו-RPC) -->
-    <div id="tab-panel-personal" class="hidden space-y-4 pb-6">
+    <div id="tab-panel-personal" class="space-y-4 pb-6">
       <!-- Month Filter & Monthly Breakdown Bar -->
-      <div class="liquid-glass rounded-[24px] p-3.5 sm:p-4 space-y-3">
+      <div class="liquid-glass rounded-[24px] p-3.5 sm:p-4 space-y-3 relative z-30">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
             <h3 class="text-xs sm:text-sm font-bold text-white">חלוקה לחודשים וסיכום חודשי</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <label for="personal-month-filter" class="text-[11px] text-zinc-300">חודש לתצוגה:</label>
-            <select
-              id="personal-month-filter"
-              class="rounded-full bg-zinc-900 border border-white/20 focus:border-white/50 px-3.5 py-1.5 text-xs text-white focus:outline-none"
-            >
-              <option value="2026-12">דצמבר 2026</option>
-              <option value="all">כל החודשים (מצטבר)</option>
-            </select>
+          <div class="flex items-center gap-2.5">
+            <span class="text-[11px] text-zinc-300">חודש לתצוגה:</span>
+            <div id="personal-month-dropdown" class="glass-dropdown">
+              <button
+                type="button"
+                id="personal-month-trigger"
+                class="glass-dropdown-trigger min-w-[165px]"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span id="personal-month-trigger-label">דצמבר 2026</span>
+                <svg class="w-3.5 h-3.5 text-zinc-300 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div id="personal-month-menu" role="listbox" class="glass-dropdown-menu"></div>
+            </div>
           </div>
         </div>
         <!-- Dynamic Monthly Pills Overview -->
@@ -663,42 +1014,48 @@
       </div>
 
       <!-- Live Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <div class="vault-content-row p-4 flex flex-col gap-1">
-          <span class="text-[11px] text-zinc-400">סך שעות עבודה</span>
-          <span id="personal-total-hours" dir="ltr" class="font-mono text-2xl font-bold text-white text-right">0.0</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="vault-content-row metric-card-glow metric-glow-neutral p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+          <span class="text-xs font-semibold text-zinc-300">סך שעות עבודה</span>
+          <div class="flex items-baseline justify-end gap-1.5" dir="ltr">
+            <span id="personal-total-hours" class="font-mono metric-number-fluid font-extrabold tracking-tight tabular-nums text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.22)]">0.00</span>
+            <span class="text-xs font-semibold text-zinc-400 shrink-0">שע׳</span>
+          </div>
           <span class="text-[11px] text-zinc-400">שעות מדווחות בכספת</span>
         </div>
-        <div class="vault-content-row p-4 flex flex-col gap-1">
-          <span class="text-[11px] text-zinc-400">מאזן RPC (העלאה / שחיקה)</span>
-          <span id="personal-total-bonuses" dir="ltr" class="font-mono text-2xl font-bold text-emerald-400 text-right">0</span>
+        <div id="personal-rpc-card" class="vault-content-row metric-card-glow metric-glow-emerald p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+          <span class="text-xs font-semibold text-zinc-300">מאזן RPC (נטו)</span>
+          <span id="personal-total-bonuses" dir="ltr" class="font-mono metric-number-fluid font-extrabold tracking-tight tabular-nums text-emerald-400 text-right drop-shadow-[0_0_14px_rgba(52,211,153,0.35)]">0</span>
           <span id="personal-rpc-counts-summary" class="text-[11px] text-zinc-400">0 העלאות • 0 שחיקות</span>
         </div>
-        <div class="vault-content-row p-4 flex flex-col gap-1">
-          <span class="text-[11px] text-zinc-400">סה״כ ROAM (העלאה)</span>
-          <span id="personal-total-roam" dir="ltr" class="font-mono text-2xl font-bold text-sky-400 text-right">+0</span>
+        <div class="vault-content-row metric-card-glow metric-glow-sky p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+          <span class="text-xs font-semibold text-zinc-300">סה״כ ROAM (העלאה)</span>
+          <span id="personal-total-roam" dir="ltr" class="font-mono metric-number-fluid font-extrabold tracking-tight tabular-nums text-sky-400 text-right drop-shadow-[0_0_14px_rgba(56,189,248,0.35)]">+0</span>
           <span class="text-[11px] text-zinc-400">סה״כ העלאות ROAM</span>
         </div>
-        <div class="vault-content-row p-4 flex flex-col gap-1">
-          <span class="text-[11px] text-zinc-300">שכר שעות בסיס</span>
-          <span id="personal-total-salary" dir="ltr" class="font-mono text-2xl font-bold text-white text-right">₪0.00</span>
+        <div class="vault-content-row metric-card-glow metric-glow-neutral p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+          <span class="text-xs font-semibold text-zinc-200">שכר שעות בסיס</span>
+          <span id="personal-total-salary" dir="ltr" class="font-mono metric-number-fluid font-extrabold tracking-tight tabular-nums text-white text-right drop-shadow-[0_0_12px_rgba(255,255,255,0.22)]">₪0.00</span>
           <span class="text-[11px] text-zinc-400">שעות × תעריף שעתי</span>
         </div>
-        <div class="vault-content-row is-pinned p-4 flex flex-col gap-1">
-          <span class="text-[11px] text-rose-200 font-semibold">שכר שעות + RPC</span>
-          <span id="personal-total-with-rpc" dir="ltr" class="font-mono text-2xl font-bold text-white text-right">₪0.00</span>
-          <span class="text-[11px] text-rose-200/80">כולל מאזן RPC • מסונכרן ב-data.json</span>
+        <div class="sm:col-span-2 lg:col-span-2 vault-content-row is-pinned metric-card-glow metric-glow-brand p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-rose-100">שכר כולל (שעות + RPC)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#E30613]/40 border border-rose-300/40 text-[10px] font-semibold text-white shadow-[0_0_14px_rgba(227,6,19,0.5)]">סה״כ לתשלום</span>
+          </div>
+          <span id="personal-total-with-rpc" dir="ltr" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-white text-right drop-shadow-[0_0_18px_rgba(255,255,255,0.45)]">₪0.00</span>
+          <span class="text-[11px] text-rose-200/90 font-medium">כולל מאזן RPC • מסונכרן ב-data.json</span>
         </div>
       </div>
 
       <!-- Work Hours, RPC & ROAM Entry Form -->
-      <form id="personal-work-form" class="liquid-glass rounded-[24px] p-4 sm:p-5 space-y-4 overflow-hidden">
+      <form id="personal-work-form" class="liquid-glass rounded-[24px] p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
           <h3 class="text-sm font-bold text-white flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
             עדכון משמרת (שעת כניסה ויציאה), RPC ו-ROAM
           </h3>
-          <span id="live-shift-duration" class="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[11px] text-rose-200">
+          <span id="live-shift-duration" class="px-3 py-1 rounded-full bg-[#E30613]/25 border border-[#E30613]/50 text-[11px] font-semibold text-rose-100">
             סה״כ למשמרת: 8.00 שעות
           </span>
         </div>
@@ -755,10 +1112,10 @@
           </label>
         </div>
 
-        <!-- Row 2: RPC Value, RPC Type, Up Count, Down Count, ROAM -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs pt-1 border-t border-white/10">
+        <!-- Row 2: RPC Value, Add Up/Down Action Buttons, Live Shift RPC Total & ROAM -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-2 border-t border-white/10">
           <label class="flex flex-col gap-1.5 min-w-0">
-            <span class="text-[11px] font-medium text-zinc-300 px-1">מספר RPC</span>
+            <span class="text-[11px] font-medium text-zinc-300 px-1">סכום / ערך RPC</span>
             <input
               type="text"
               inputmode="decimal"
@@ -769,42 +1126,27 @@
             />
           </label>
 
-          <label class="flex flex-col gap-1.5 min-w-0">
-            <span class="text-[11px] font-medium text-zinc-300 px-1">סוג RPC</span>
-            <select
-              id="work-rpc-type"
-              class="w-full min-w-0 rounded-[14px] bg-zinc-900 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white focus:outline-none"
-            >
-              <option value="העלאה">העלאה (+)</option>
-              <option value="שחיקה">שחיקה (-)</option>
-            </select>
-          </label>
+          <div class="sm:col-span-2 lg:col-span-2 flex flex-col gap-1.5 min-w-0">
+            <span class="text-[11px] font-medium text-zinc-300 px-1">פעולות RPC למשמרת (לחץ להוספה)</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="btn-add-rpc-up"
+                class="min-h-[40px] rounded-[14px] bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-[0_0_16px_rgba(16,185,129,0.2)]"
+              >
+                <span>+ עדכן העלאה</span>
+              </button>
+              <button
+                type="button"
+                id="btn-add-rpc-down"
+                class="min-h-[40px] rounded-[14px] bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-[0_0_16px_rgba(244,63,94,0.2)]"
+              >
+                <span>- עדכן שחיקה</span>
+              </button>
+            </div>
+          </div>
 
           <label class="flex flex-col gap-1.5 min-w-0">
-            <span class="text-[11px] font-medium text-emerald-300 px-1">מס׳ העלאות</span>
-            <input
-              type="text"
-              inputmode="numeric"
-              id="work-up-count"
-              dir="ltr"
-              placeholder="הזן כמות"
-              class="w-full min-w-0 rounded-[14px] bg-black/35 border border-white/15 focus:border-emerald-400/60 px-3.5 py-2.5 text-xs text-right font-mono text-white placeholder-zinc-500 focus:outline-none"
-            />
-          </label>
-
-          <label class="flex flex-col gap-1.5 min-w-0">
-            <span class="text-[11px] font-medium text-rose-300 px-1">מס׳ שחיקות</span>
-            <input
-              type="text"
-              inputmode="numeric"
-              id="work-down-count"
-              dir="ltr"
-              placeholder="הזן כמות"
-              class="w-full min-w-0 rounded-[14px] bg-black/35 border border-white/15 focus:border-rose-400/60 px-3.5 py-2.5 text-xs text-right font-mono text-white placeholder-zinc-500 focus:outline-none"
-            />
-          </label>
-
-          <label class="col-span-2 sm:col-span-1 flex flex-col gap-1.5 min-w-0">
             <span class="text-[11px] font-medium text-sky-300 px-1">ROAM (העלאה)</span>
             <input
               type="text"
@@ -815,6 +1157,16 @@
               class="w-full min-w-0 rounded-[14px] bg-black/35 border border-white/15 focus:border-sky-400/60 px-3.5 py-2.5 text-xs text-right font-mono text-white placeholder-zinc-500 focus:outline-none"
             />
           </label>
+        </div>
+
+        <!-- Live Shift RPC Staging Summary Bar -->
+        <div id="shift-rpc-staging-bar" class="rounded-[16px] bg-black/35 border border-white/10 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-semibold text-zinc-300">טוטאל RPC למשמרת:</span>
+            <span id="shift-rpc-live-net" dir="ltr" class="font-mono text-sm font-extrabold text-white">0</span>
+            <span id="shift-rpc-live-counts" class="text-[11px] text-zinc-400">(0 העלאות • 0 שחיקות)</span>
+          </div>
+          <div id="shift-rpc-chips" class="flex flex-wrap items-center gap-1.5"></div>
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
@@ -908,13 +1260,13 @@
                 placeholder="עיר, רחוב ומספר בית"
                 class="rounded-[14px] bg-black/35 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white placeholder-zinc-400 focus:outline-none"
               />
-              <select
-                id="cust-sim-type"
-                class="rounded-[14px] bg-zinc-900 border border-white/15 focus:border-white/50 px-3.5 py-2.5 text-xs text-white focus:outline-none"
-              >
-                <option value="eSIM מיידי (סריקת QR)">סוג סים: eSIM מיידי (סריקת QR)</option>
-                <option value="כרטיס SIM פיזי במשלוח">סוג סים: כרטיס SIM פיזי במשלוח</option>
-              </select>
+              <div class="flex flex-col gap-1">
+                <input type="hidden" id="cust-sim-type" value="eSIM מיידי (סריקת QR)" />
+                <div id="cust-sim-segment" class="glass-segmented-control min-h-[42px]">
+                  <button type="button" data-sim-val="eSIM מיידי (סריקת QR)" class="glass-segmented-item is-active-brand">eSIM מיידי (QR)</button>
+                  <button type="button" data-sim-val="כרטיס SIM פיזי במשלוח" class="glass-segmented-item">SIM פיזי במשלוח</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1127,39 +1479,72 @@
 
     <!-- TAB 4: HOT mobile Service Terms & Consumer Disclosures -->
     <div id="tab-panel-terms" class="hidden space-y-2.5 pb-6">
-      <div class="vault-content-row p-4 space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
-            תנאי שירות, חיוב וניתוק — HOT mobile בע״מ
-          </h3>
-          <button type="button" id="open-full-terms-from-summary" class="text-[11px] underline text-rose-300 hover:text-white transition-colors">
-            לעיון בתקנון המשפטי המלא והמפורט &larr;
+      <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <span class="text-xs font-semibold text-zinc-200">תנאי שירות וגילוי נאות לצרכן</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="edit-terms-btn"
+            class="inline-flex items-center gap-1.5 min-h-[36px] px-4 rounded-full bg-white/10 hover:bg-[#E30613] border border-white/20 text-xs font-semibold text-white transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <span>Edit</span>
+          </button>
+          <button
+            type="button"
+            id="save-terms-btn"
+            class="hidden liquid-glass-prominent min-h-[36px] px-4 rounded-full text-xs font-semibold"
+          >
+            שמור שינויים ✓
+          </button>
+          <button
+            type="button"
+            id="cancel-terms-btn"
+            class="hidden min-h-[36px] px-3.5 rounded-full bg-white/10 hover:bg-white/15 text-xs text-zinc-200 transition-colors"
+          >
+            ביטול
           </button>
         </div>
-        <p class="text-xs text-zinc-300 leading-relaxed">
-          השירות ניתן למנויים פרטיים בישראל בכפוף להסכם ההתקשרות הכללי של הוט מובייל בע״מ. כל המחירים כוללים מע״מ כחוק. בתום תקופת ההטבה יעודכן התעריף בהתאם למפורט בעיקרי התוכנית שנשלחו בעת ההצטרפות.
-        </p>
       </div>
 
-      <div class="vault-content-row p-4 space-y-2">
-        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-white"></span>
-          מדיניות גלישה הוגנת (Fair Use) ודור 5
-        </h3>
-        <p class="text-xs text-zinc-300 leading-relaxed">
-          הגלישה ברשת 5G זמינה באזורי הכיסוי של HOT mobile ובמכשיר תומך. לאחר ניצול מלוא נפח הגלישה החודשי הכלול בחבילה, תואט מהירות הגלישה ללא חיוב נוסף עד לתחילת מחזור החיוב הבא.
-        </p>
-      </div>
+      <div id="terms-cards-container" class="space-y-2.5">
+        <div class="vault-content-row p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="terms-editable-title text-sm font-semibold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#E30613] shrink-0"></span>
+              <span class="terms-title-text">תנאי שירות, חיוב וניתוק — HOT mobile בע״מ</span>
+            </h3>
+            <button type="button" id="open-full-terms-from-summary" class="text-[11px] underline text-rose-300 hover:text-white transition-colors">
+              לעיון בתקנון המשפטי המלא והמפורט &larr;
+            </button>
+          </div>
+          <p class="terms-editable-body text-xs text-zinc-300 leading-relaxed">
+            השירות ניתן למנויים פרטיים בישראל בכפוף להסכם ההתקשרות הכללי של הוט מובייל בע״מ. כל המחירים כוללים מע״מ כחוק. בתום תקופת ההטבה יעודכן התעריף בהתאם למפורט בעיקרי התוכנית שנשלחו בעת ההצטרפות.
+          </p>
+        </div>
 
-      <div class="vault-content-row p-4 space-y-2">
-        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
-          ניוד מספרים, eSIM ושירות לקוחות
-        </h3>
-        <p class="text-xs text-zinc-300 leading-relaxed">
-          ניוד מספר ממפעיל סלולר אחר מתבצע תוך 30 דקות מרגע הפעלת כרטיס ה-SIM או סריקת קוד ה-eSIM. מוקד שירות ותמיכה טכנית זמין בטלפון *0053 או בצ׳אט הדיגיטלי 24/7.
-        </p>
+        <div class="vault-content-row p-4 space-y-2">
+          <h3 class="terms-editable-title text-sm font-semibold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+            <span class="terms-title-text">מדיניות גלישה הוגנת (Fair Use) ודור 5</span>
+          </h3>
+          <p class="terms-editable-body text-xs text-zinc-300 leading-relaxed">
+            הגלישה ברשת 5G זמינה באזורי הכיסוי של HOT mobile ובמכשיר תומך. לאחר ניצול מלוא נפח הגלישה החודשי הכלול בחבילה, תואט מהירות הגלישה ללא חיוב נוסף עד לתחילת מחזור החיוב הבא.
+          </p>
+        </div>
+
+        <div class="vault-content-row p-4 space-y-2">
+          <h3 class="terms-editable-title text-sm font-semibold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#E30613] shrink-0"></span>
+            <span class="terms-title-text">ניוד מספרים, eSIM ושירות לקוחות</span>
+          </h3>
+          <p class="terms-editable-body text-xs text-zinc-300 leading-relaxed">
+            ניוד מספר ממפעיל סלולר אחר מתבצע תוך 30 דקות מרגע הפעלת כרטיס ה-SIM או סריקת קוד ה-eSIM. מוקד שירות ותמיכה טכנית זמין בטלפון *0053 או בצ׳אט הדיגיטלי 24/7.
+          </p>
+        </div>
       </div>
     </div>
 
@@ -2116,6 +2501,236 @@
       return Math.round((diffMins / 60) * 100) / 100;
     }
 
+    const DEFAULT_CELLULAR_PLANS = [
+      {
+        id: 'default-plan-1',
+        name: 'HOT 100GB',
+        badge: 'חבילת בסיס',
+        network: '4G / 5G',
+        price: '29.90',
+        period: '/ לחודש למשך שנה',
+        featured: false,
+        features: [
+          '100GB גלישה בישראל',
+          '3,000 דקות ו-3,000 SMS',
+          'סים / eSIM חינם בהצטרפות אונליין'
+        ]
+      },
+      {
+        id: 'default-plan-2',
+        name: 'HOT 500GB 5G',
+        badge: 'הכי משתלמת',
+        network: '5G MAX',
+        price: '39.90',
+        period: '/ לחודש למשך שנתיים',
+        featured: true,
+        features: [
+          '500GB גלישה במהירות דור 5',
+          '5,000 דקות ו-5,000 SMS',
+          '500 דקות שיחה לחו״ל כלולות',
+          'תמיכה מלאה ב-eSIM ובשעון חכם'
+        ]
+      },
+      {
+        id: 'default-plan-3',
+        name: 'HOT 1000GB + Roaming',
+        badge: 'ללא הגבלה + חו״ל',
+        network: '5G ULTRA',
+        price: '59.90',
+        period: '/ לחודש קבוע',
+        featured: false,
+        features: [
+          '1,000GB גלישה ברשת 5G',
+          '5GB גלישה ב-35 יעדים בחו״ל כל חודש',
+          'הגנת סייבר וסינון אתרים כלולה'
+        ]
+      }
+    ];
+
+    function getActiveCellularPlans() {
+      const savedPlansRecord = currentItems.find((item) => typeof item === 'object' && item.type === 'cellular_plans_catalog');
+      if (savedPlansRecord && Array.isArray(savedPlansRecord.plans) && savedPlansRecord.plans.length > 0) {
+        return savedPlansRecord.plans;
+      }
+      return DEFAULT_CELLULAR_PLANS.map((p) => ({ ...p, features: [...p.features] }));
+    }
+
+    async function persistCellularPlans(plansArray, statusLabel = 'החבילה נשמרה ב-data.json ✓') {
+      const existingIdx = currentItems.findIndex((item) => typeof item === 'object' && item.type === 'cellular_plans_catalog');
+      const catalogEntry = {
+        id: existingIdx >= 0 && currentItems[existingIdx].id ? currentItems[existingIdx].id : Date.now(),
+        type: 'cellular_plans_catalog',
+        pinned: false,
+        plans: plansArray,
+        text: `קטלוג חבילות סלולר פעיל (${plansArray.length} חבילות)`,
+        updatedAt: new Date().toISOString()
+      };
+
+      if (existingIdx >= 0) {
+        currentItems = currentItems.map((it, idx) => (idx === existingIdx ? catalogEntry : it));
+      } else {
+        currentItems = [...currentItems, catalogEntry];
+      }
+
+      renderItems();
+      if (!VaultDB.endpoint) return;
+      sphere.setState('building');
+      const status = document.getElementById('status-msg');
+      if (status) status.textContent = 'מעדכן קטלוג חבילות ב-data.json...';
+      try {
+        await VaultDB.save(currentItems, 0);
+        sphere.setState('success');
+        if (status) status.textContent = statusLabel;
+        setTimeout(() => sphere.setState('ready'), 900);
+      } catch (err) {
+        sphere.setState('error');
+        if (status) status.textContent = 'שגיאה בשמירת חבילה: ' + err.message;
+      }
+    }
+
+    function openPlanEditorModal(plan = null) {
+      const modal = document.getElementById('plan-editor-modal');
+      const titleEl = document.getElementById('plan-editor-modal-title');
+      const idInput = document.getElementById('edit-plan-id');
+      const nameInput = document.getElementById('edit-plan-name');
+      const badgeInput = document.getElementById('edit-plan-badge');
+      const networkInput = document.getElementById('edit-plan-network');
+      const priceInput = document.getElementById('edit-plan-price');
+      const periodInput = document.getElementById('edit-plan-period');
+      const featuresInput = document.getElementById('edit-plan-features');
+      const featuredInput = document.getElementById('edit-plan-featured');
+
+      if (!modal) return;
+      if (plan) {
+        if (titleEl) titleEl.textContent = `עריכת חבילה: ${plan.name}`;
+        if (idInput) idInput.value = plan.id;
+        if (nameInput) nameInput.value = plan.name || '';
+        if (badgeInput) badgeInput.value = plan.badge || '';
+        if (networkInput) networkInput.value = plan.network || '';
+        if (priceInput) priceInput.value = plan.price || '';
+        if (periodInput) periodInput.value = plan.period || '';
+        if (featuresInput) featuresInput.value = (plan.features || []).join('\n');
+        if (featuredInput) featuredInput.checked = Boolean(plan.featured);
+      } else {
+        if (titleEl) titleEl.textContent = 'יצירת חבילת סלולר חדשה';
+        if (idInput) idInput.value = '';
+        if (nameInput) nameInput.value = '';
+        if (badgeInput) badgeInput.value = 'חבילה חדשה';
+        if (networkInput) networkInput.value = '5G';
+        if (priceInput) priceInput.value = '';
+        if (periodInput) periodInput.value = '/ לחודש';
+        if (featuresInput) featuresInput.value = '';
+        if (featuredInput) featuredInput.checked = false;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function renderCellularPlans() {
+      const container = document.getElementById('plans-grid-container');
+      if (!container) return;
+      const plans = getActiveCellularPlans();
+      container.innerHTML = '';
+
+      plans.forEach((plan) => {
+        const article = document.createElement('article');
+        article.className = plan.featured
+          ? 'vault-content-row is-pinned p-4 flex flex-col justify-between gap-3'
+          : 'vault-content-row p-4 flex flex-col justify-between gap-3';
+
+        const topDiv = document.createElement('div');
+        topDiv.className = 'space-y-2';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'flex items-center justify-between gap-2';
+
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className = plan.featured
+          ? 'px-2.5 py-0.5 rounded-full bg-[#E30613] text-[11px] font-semibold text-white'
+          : 'px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-medium text-white';
+        badgeSpan.textContent = plan.badge || 'חבילה';
+
+        const rightMeta = document.createElement('div');
+        rightMeta.className = 'flex items-center gap-1.5';
+
+        const netSpan = document.createElement('span');
+        netSpan.dir = 'ltr';
+        netSpan.className = plan.featured ? 'font-mono text-xs text-rose-200' : 'font-mono text-xs text-zinc-400';
+        netSpan.textContent = plan.network || '5G';
+
+        const editPlanBtn = document.createElement('button');
+        editPlanBtn.type = 'button';
+        editPlanBtn.className = 'px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] text-zinc-200 transition-colors';
+        editPlanBtn.textContent = 'ערוך';
+        editPlanBtn.addEventListener('click', () => openPlanEditorModal(plan));
+
+        rightMeta.appendChild(netSpan);
+        rightMeta.appendChild(editPlanBtn);
+
+        if (plans.length > 1) {
+          const delPlanBtn = document.createElement('button');
+          delPlanBtn.type = 'button';
+          delPlanBtn.className = 'px-2 py-0.5 rounded-full bg-white/5 hover:bg-rose-500/25 text-[11px] text-zinc-400 hover:text-rose-200 transition-colors';
+          delPlanBtn.textContent = '✕';
+          delPlanBtn.title = 'מחק חבילה';
+          delPlanBtn.addEventListener('click', async () => {
+            saveUndoSnapshot(currentItems, 'מחיקת חבילה');
+            const remaining = plans.filter((p) => p.id !== plan.id);
+            await persistCellularPlans(remaining, 'החבילה הוסרה בהצלחה ✓');
+          });
+          rightMeta.appendChild(delPlanBtn);
+        }
+
+        headerRow.appendChild(badgeSpan);
+        headerRow.appendChild(rightMeta);
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'text-base font-bold text-white';
+        titleEl.textContent = plan.name;
+
+        const priceRow = document.createElement('div');
+        priceRow.className = 'flex items-baseline gap-1';
+        const priceEl = document.createElement('span');
+        priceEl.className = 'text-2xl font-bold text-white';
+        priceEl.textContent = `₪${plan.price}`;
+        const periodEl = document.createElement('span');
+        periodEl.className = plan.featured ? 'text-xs text-zinc-300' : 'text-xs text-zinc-400';
+        periodEl.textContent = plan.period || '/ לחודש';
+        priceRow.appendChild(priceEl);
+        priceRow.appendChild(periodEl);
+
+        const ul = document.createElement('ul');
+        ul.className = plan.featured
+          ? 'text-xs text-zinc-200 space-y-1.5 pt-1 border-t border-white/15'
+          : 'text-xs text-zinc-300 space-y-1.5 pt-1 border-t border-white/10';
+        (plan.features || []).forEach((feat) => {
+          const li = document.createElement('li');
+          li.textContent = `• ${feat}`;
+          ul.appendChild(li);
+        });
+
+        topDiv.appendChild(headerRow);
+        topDiv.appendChild(titleEl);
+        topDiv.appendChild(priceRow);
+        topDiv.appendChild(ul);
+
+        const selectBtn = document.createElement('button');
+        selectBtn.type = 'button';
+        selectBtn.className = plan.featured
+          ? 'select-plan-btn liquid-glass-prominent w-full min-h-[40px] rounded-full text-xs font-semibold'
+          : 'select-plan-btn w-full min-h-[40px] rounded-full bg-white/10 hover:bg-[#E30613] text-xs font-semibold text-white transition-colors';
+        selectBtn.textContent = 'בחר חבילה';
+        selectBtn.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('hotmobile:select-plan', {
+            detail: { planTitle: `חבילת ${plan.name} — ₪${plan.price}/חודש` }
+          }));
+        });
+
+        article.appendChild(topDiv);
+        article.appendChild(selectBtn);
+        container.appendChild(article);
+      });
+    }
+
     const HEBREW_MONTHS = [
       'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
       'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'
@@ -2143,7 +2758,9 @@
       const salaryEl = document.getElementById('personal-total-salary');
       const salaryWithRpcEl = document.getElementById('personal-total-with-rpc');
       const countEl = document.getElementById('personal-logs-count');
-      const monthSelect = document.getElementById('personal-month-filter');
+      const monthTriggerLabel = document.getElementById('personal-month-trigger-label');
+      const monthMenu = document.getElementById('personal-month-menu');
+      const monthDropdown = document.getElementById('personal-month-dropdown');
       const monthsOverviewEl = document.getElementById('personal-months-overview');
       if (!list) return;
 
@@ -2163,7 +2780,9 @@
         const h = Number(entry.hours) || 0;
         const r = Number(entry.hourlyRate ?? entry.rate) || 0;
         const rpcAmount = Number(entry.rpcValue ?? entry.bonus) || 0;
-        const signedRpc = (entry.rpcType || 'העלאה') === 'שחיקה' ? -Math.abs(rpcAmount) : Math.abs(rpcAmount);
+        const signedRpc = entry.rpcNetValue !== undefined
+          ? Number(entry.rpcNetValue) || 0
+          : ((entry.rpcType || 'העלאה') === 'שחיקה' ? -Math.abs(rpcAmount) : Math.abs(rpcAmount));
 
         bucket.hours += h;
         bucket.netRpc += signedRpc;
@@ -2176,19 +2795,45 @@
         selectedPersonalMonth = currentYm;
       }
 
-      if (monthSelect) {
-        monthSelect.innerHTML = '';
-        sortedMonths.forEach((ym) => {
-          const opt = document.createElement('option');
-          opt.value = ym;
-          opt.textContent = formatMonthLabel(ym);
-          monthSelect.appendChild(opt);
+      if (monthTriggerLabel) {
+        monthTriggerLabel.textContent = formatMonthLabel(selectedPersonalMonth);
+      }
+
+      if (monthMenu) {
+        monthMenu.innerHTML = '';
+        const optionsList = [
+          ...sortedMonths.map((ym) => ({ value: ym, label: formatMonthLabel(ym) })),
+          { value: 'all', label: 'כל החודשים (מצטבר)' }
+        ];
+        optionsList.forEach((optItem) => {
+          const isSelected = selectedPersonalMonth === optItem.value;
+          const optBtn = document.createElement('button');
+          optBtn.type = 'button';
+          optBtn.role = 'option';
+          optBtn.ariaSelected = String(isSelected);
+          optBtn.className = isSelected ? 'glass-dropdown-option is-selected' : 'glass-dropdown-option';
+
+          const lblSpan = document.createElement('span');
+          lblSpan.textContent = optItem.label;
+          optBtn.appendChild(lblSpan);
+
+          if (isSelected) {
+            const checkSpan = document.createElement('span');
+            checkSpan.textContent = '✓';
+            checkSpan.className = 'text-xs font-bold';
+            optBtn.appendChild(checkSpan);
+          }
+
+          optBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            selectedPersonalMonth = optItem.value;
+            monthDropdown?.classList.remove('is-open');
+            document.getElementById('personal-month-trigger')?.setAttribute('aria-expanded', 'false');
+            renderPersonalArea();
+          });
+
+          monthMenu.appendChild(optBtn);
         });
-        const allOpt = document.createElement('option');
-        allOpt.value = 'all';
-        allOpt.textContent = 'כל החודשים (מצטבר)';
-        monthSelect.appendChild(allOpt);
-        monthSelect.value = selectedPersonalMonth;
       }
 
       if (monthsOverviewEl) {
@@ -2238,7 +2883,9 @@
         const r = Number(entry.hourlyRate ?? entry.rate) || 0;
         const rpcAmount = Number(entry.rpcValue ?? entry.bonus) || 0;
         const rpcDirection = entry.rpcType || 'העלאה';
-        const signedRpc = rpcDirection === 'שחיקה' ? -Math.abs(rpcAmount) : Math.abs(rpcAmount);
+        const signedRpc = entry.rpcNetValue !== undefined
+          ? Number(entry.rpcNetValue) || 0
+          : (rpcDirection === 'שחיקה' ? -Math.abs(rpcAmount) : Math.abs(rpcAmount));
         const upCount = Math.max(0, Math.round(Number(entry.rpcUpCount) || 0));
         const downCount = Math.max(0, Math.round(Number(entry.rpcDownCount) || 0));
         const roamAmount = Math.abs(Number(entry.roamValue) || 0);
@@ -2252,14 +2899,19 @@
       });
 
       const totalSalaryWithRpc = totalSalary + netRpc;
+      const rpcCardEl = document.getElementById('personal-rpc-card');
 
       if (hoursEl) hoursEl.textContent = totalHours.toFixed(2);
       if (rpcNetEl) {
         const formattedRpc = Math.abs(netRpc) % 1 === 0 ? Math.abs(netRpc).toString() : Math.abs(netRpc).toFixed(2);
         rpcNetEl.textContent = netRpc > 0 ? `+${formattedRpc}` : netRpc < 0 ? `-${formattedRpc}` : '0';
         rpcNetEl.className = netRpc < 0
-          ? 'font-mono text-2xl font-bold text-rose-400 text-right'
-          : 'font-mono text-2xl font-bold text-emerald-400 text-right';
+          ? 'font-mono metric-number-fluid font-extrabold tracking-tight tabular-nums text-rose-400 text-right drop-shadow-[0_0_14px_rgba(251,113,133,0.4)]'
+          : 'font-mono metric-number-fluid font-extrabold tracking-tight tabular-nums text-emerald-400 text-right drop-shadow-[0_0_14px_rgba(52,211,153,0.35)]';
+        if (rpcCardEl) {
+          rpcCardEl.classList.toggle('metric-glow-rose', netRpc < 0);
+          rpcCardEl.classList.toggle('metric-glow-emerald', netRpc >= 0);
+        }
       }
       if (rpcCountsEl) {
         rpcCountsEl.textContent = `${totalUpCount} העלאות • ${totalDownCount} שחיקות`;
@@ -2288,68 +2940,78 @@
         const r = Number(entry.hourlyRate ?? entry.rate) || 0;
         const rpcAmount = Number(entry.rpcValue ?? entry.bonus) || 0;
         const rpcDirection = entry.rpcType || 'העלאה';
+        const signedRpc = entry.rpcNetValue !== undefined
+          ? Number(entry.rpcNetValue) || 0
+          : (rpcDirection === 'שחיקה' ? -Math.abs(rpcAmount) : Math.abs(rpcAmount));
         const upCount = Math.max(0, Math.round(Number(entry.rpcUpCount) || 0));
         const downCount = Math.max(0, Math.round(Number(entry.rpcDownCount) || 0));
         const roamAmount = Math.abs(Number(entry.roamValue) || 0);
         const shiftTotal = h * r;
 
         const li = document.createElement('li');
-        li.className = 'vault-content-row px-4 py-3.5 text-xs text-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 w-full max-w-full';
+        li.className = 'vault-content-row p-4 text-xs text-zinc-100 flex flex-col gap-3 w-full max-w-full';
+
+        const headerStrip = document.createElement('div');
+        headerStrip.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full';
 
         const infoWrap = document.createElement('div');
-        infoWrap.className = 'space-y-1 min-w-0 flex-1';
+        infoWrap.className = 'space-y-2 min-w-0 flex-1';
 
         const topRow = document.createElement('div');
         topRow.className = 'flex flex-wrap items-center gap-2';
 
         const dateBadge = document.createElement('span');
         dateBadge.dir = 'ltr';
-        dateBadge.className = 'px-2.5 py-0.5 rounded-full bg-white/10 font-mono text-[11px] text-white';
+        dateBadge.className = 'px-3 py-1 rounded-full bg-white/15 font-mono text-xs font-bold text-white';
         dateBadge.textContent = entry.date || '';
         topRow.appendChild(dateBadge);
 
         if (entry.startTime && entry.endTime) {
           const timeRangeBadge = document.createElement('span');
           timeRangeBadge.dir = 'ltr';
-          timeRangeBadge.className = 'px-2.5 py-0.5 rounded-full bg-[#E30613]/25 border border-[#E30613]/50 font-mono text-[11px] text-rose-100';
+          timeRangeBadge.className = 'px-3 py-1 rounded-full bg-white/10 border border-white/20 font-mono text-xs font-semibold text-zinc-100';
           timeRangeBadge.textContent = `${entry.startTime} - ${entry.endTime}`;
           topRow.appendChild(timeRangeBadge);
         }
 
         const hoursBadge = document.createElement('span');
-        hoursBadge.className = 'font-semibold text-white';
-        hoursBadge.textContent = `${h.toFixed(2)} שעות × ₪${r}`;
+        hoursBadge.className = 'px-3 py-1 rounded-full bg-[#E30613]/30 border border-[#E30613]/60 text-xs font-extrabold text-white';
+        hoursBadge.textContent = `${h.toFixed(2)} שעות (₪${r}/שעה)`;
         topRow.appendChild(hoursBadge);
 
-        if (rpcAmount > 0) {
-          const isErosion = rpcDirection === 'שחיקה';
+        if (signedRpc !== 0 || upCount > 0 || downCount > 0) {
+          const isErosion = signedRpc < 0;
+          const absVal = Math.abs(signedRpc);
+          const formattedVal = absVal % 1 === 0 ? absVal.toString() : absVal.toFixed(2);
           const rpcBadge = document.createElement('span');
           rpcBadge.className = isErosion
-            ? 'px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/35 text-[11px] font-medium text-rose-200'
-            : 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-medium text-emerald-300';
-          rpcBadge.textContent = isErosion
-            ? `RPC שחיקה: -${rpcAmount}`
-            : `RPC העלאה: +${rpcAmount}`;
+            ? 'px-3 py-1 rounded-full bg-rose-500/25 border border-rose-400/50 text-xs font-bold text-rose-200'
+            : 'px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/45 text-xs font-bold text-emerald-200';
+          rpcBadge.textContent = signedRpc > 0
+            ? `טוטאל RPC: +${formattedVal}`
+            : signedRpc < 0
+              ? `טוטאל RPC: -${formattedVal}`
+              : 'טוטאל RPC: 0';
           topRow.appendChild(rpcBadge);
         }
 
         if (upCount > 0) {
           const upBadge = document.createElement('span');
-          upBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-medium text-emerald-200';
+          upBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-semibold text-emerald-200';
           upBadge.textContent = `העלאות: ${upCount}`;
           topRow.appendChild(upBadge);
         }
 
         if (downCount > 0) {
           const downBadge = document.createElement('span');
-          downBadge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-[11px] font-medium text-rose-200';
+          downBadge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-[11px] font-semibold text-rose-200';
           downBadge.textContent = `שחיקות: ${downCount}`;
           topRow.appendChild(downBadge);
         }
 
         if (roamAmount > 0) {
           const roamBadge = document.createElement('span');
-          roamBadge.className = 'px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-[11px] font-medium text-sky-200';
+          roamBadge.className = 'px-3 py-1 rounded-full bg-sky-500/25 border border-sky-400/45 text-xs font-bold text-sky-200';
           roamBadge.textContent = `ROAM העלאה: +${roamAmount}`;
           topRow.appendChild(roamBadge);
         }
@@ -2358,28 +3020,49 @@
 
         if (entry.note) {
           const noteP = document.createElement('p');
-          noteP.className = 'text-zinc-300 break-words';
+          noteP.className = 'text-zinc-300 break-words text-xs';
           noteP.textContent = entry.note;
           infoWrap.appendChild(noteP);
         }
 
         const rightWrap = document.createElement('div');
-        rightWrap.className = 'flex items-center justify-end gap-2 shrink-0';
+        rightWrap.className = 'flex flex-wrap items-center justify-between sm:justify-end gap-3 shrink-0 bg-black/35 border border-white/15 rounded-[18px] px-3.5 py-2.5 shadow-[0_0_24px_rgba(227,6,19,0.14)]';
 
-        const totalBadge = document.createElement('span');
-        totalBadge.dir = 'ltr';
-        totalBadge.className = 'font-mono text-sm font-bold text-white';
-        totalBadge.textContent = formatCurrency(shiftTotal);
+        const salaryMetricsBox = document.createElement('div');
+        salaryMetricsBox.className = 'flex items-center gap-3.5';
+
+        const dailyBaseCol = document.createElement('div');
+        dailyBaseCol.className = 'flex flex-col items-end';
+        const dailyBaseLbl = document.createElement('span');
+        dailyBaseLbl.className = 'text-[10px] font-medium text-zinc-400';
+        dailyBaseLbl.textContent = 'שכר יומי (שעות)';
+        const dailyBaseVal = document.createElement('span');
+        dailyBaseVal.dir = 'ltr';
+        dailyBaseVal.className = 'font-mono text-base sm:text-lg font-extrabold text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.22)]';
+        dailyBaseVal.textContent = formatCurrency(shiftTotal);
+        dailyBaseCol.appendChild(dailyBaseLbl);
+        dailyBaseCol.appendChild(dailyBaseVal);
+        salaryMetricsBox.appendChild(dailyBaseCol);
+
+        const btnsGroup = document.createElement('div');
+        btnsGroup.className = 'flex items-center gap-1.5';
 
         const editShiftBtn = document.createElement('button');
         editShiftBtn.type = 'button';
-        editShiftBtn.className = 'px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] text-[11px] text-zinc-200 transition-colors';
+        editShiftBtn.className = 'px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-medium text-zinc-100 transition-colors';
         editShiftBtn.textContent = 'ערוך';
         editShiftBtn.addEventListener('click', () => {
           if (li.querySelector('.shift-inline-editor')) return;
 
+          // Build initial events list from existing entry (supports both new rpcEvents array and legacy records)
+          let editRpcEvents = Array.isArray(entry.rpcEvents) && entry.rpcEvents.length > 0
+            ? entry.rpcEvents.map((ev) => ({ type: ev.type, amount: Math.abs(Number(ev.amount) || 0) }))
+            : (signedRpc !== 0
+                ? [{ type: signedRpc < 0 ? 'שחיקה' : 'העלאה', amount: Math.abs(signedRpc) }]
+                : []);
+
           const editorBox = document.createElement('div');
-          editorBox.className = 'shift-inline-editor w-full space-y-2.5 pt-1';
+          editorBox.className = 'shift-inline-editor w-full space-y-3 pt-1';
 
           editorBox.innerHTML = `
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
@@ -2400,30 +3083,34 @@
                 <input type="text" inputmode="decimal" dir="ltr" class="ed-rate w-full min-w-0 rounded-[12px] bg-black/45 border border-white/20 px-2.5 py-1.5 text-xs text-right text-white font-mono" value="${r}" />
               </label>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs pt-2 border-t border-white/10">
               <label class="flex flex-col gap-1 min-w-0">
-                <span class="text-[10px] text-zinc-400">RPC</span>
-                <input type="text" inputmode="decimal" dir="ltr" placeholder="הזן מספר" class="ed-rpc-val w-full min-w-0 rounded-[12px] bg-black/45 border border-white/20 px-2.5 py-1.5 text-xs text-right text-white font-mono" value="${rpcAmount || ''}" />
+                <span class="text-[10px] text-zinc-400">סכום / ערך RPC</span>
+                <input type="text" inputmode="decimal" dir="ltr" placeholder="הזן מספר" class="ed-rpc-val w-full min-w-0 rounded-[12px] bg-black/45 border border-white/20 px-2.5 py-1.5 text-xs text-right text-white font-mono" value="" />
               </label>
+              <div class="sm:col-span-2 flex flex-col gap-1 min-w-0">
+                <span class="text-[10px] text-zinc-400">עדכון העלאות ושחיקות למשמרת</span>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" class="ed-btn-rpc-up min-h-[36px] rounded-[12px] bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-bold text-[11px] flex items-center justify-center gap-1 transition-all active:scale-95">
+                    <span>+ עדכן העלאה</span>
+                  </button>
+                  <button type="button" class="ed-btn-rpc-down min-h-[36px] rounded-[12px] bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 font-bold text-[11px] flex items-center justify-center gap-1 transition-all active:scale-95">
+                    <span>- עדכן שחיקה</span>
+                  </button>
+                </div>
+              </div>
               <label class="flex flex-col gap-1 min-w-0">
-                <span class="text-[10px] text-zinc-400">סוג RPC</span>
-                <select class="ed-rpc-type w-full min-w-0 rounded-[12px] bg-zinc-900 border border-white/20 px-2.5 py-1.5 text-xs text-white">
-                  <option value="העלאה" ${rpcDirection === 'העלאה' ? 'selected' : ''}>העלאה (+)</option>
-                  <option value="שחיקה" ${rpcDirection === 'שחיקה' ? 'selected' : ''}>שחיקה (-)</option>
-                </select>
-              </label>
-              <label class="flex flex-col gap-1 min-w-0">
-                <span class="text-[10px] text-emerald-300">מס׳ העלאות</span>
-                <input type="text" inputmode="numeric" dir="ltr" placeholder="הזן כמות" class="ed-up-count w-full min-w-0 rounded-[12px] bg-black/45 border border-white/20 px-2.5 py-1.5 text-xs text-right text-white font-mono" value="${upCount || ''}" />
-              </label>
-              <label class="flex flex-col gap-1 min-w-0">
-                <span class="text-[10px] text-rose-300">מס׳ שחיקות</span>
-                <input type="text" inputmode="numeric" dir="ltr" placeholder="הזן כמות" class="ed-down-count w-full min-w-0 rounded-[12px] bg-black/45 border border-white/20 px-2.5 py-1.5 text-xs text-right text-white font-mono" value="${downCount || ''}" />
-              </label>
-              <label class="col-span-2 sm:col-span-1 flex flex-col gap-1 min-w-0">
                 <span class="text-[10px] text-sky-300">ROAM (+)</span>
                 <input type="text" inputmode="decimal" dir="ltr" placeholder="הזן מספר" class="ed-roam w-full min-w-0 rounded-[12px] bg-black/45 border border-white/20 px-2.5 py-1.5 text-xs text-right text-white font-mono" value="${roamAmount || ''}" />
               </label>
+            </div>
+            <div class="rounded-[14px] bg-black/40 border border-white/10 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-semibold text-zinc-300">טוטאל RPC מעודכן:</span>
+                <span dir="ltr" class="ed-rpc-live-net font-mono text-sm font-extrabold text-white">0</span>
+                <span class="ed-rpc-live-counts text-[11px] text-zinc-400">(0 העלאות • 0 שחיקות)</span>
+              </div>
+              <div class="ed-rpc-chips flex flex-wrap items-center gap-1.5"></div>
             </div>
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <input type="text" class="ed-note flex-1 min-w-0 rounded-[12px] bg-black/45 border border-white/20 px-3 py-1.5 text-xs text-white placeholder-zinc-500" placeholder="הערה למשמרת..." value="${(entry.note || '').replace(/"/g, '&quot;')}" />
@@ -2437,6 +3124,76 @@
           li.innerHTML = '';
           li.appendChild(editorBox);
 
+          const renderEditRpcSummary = () => {
+            const netEl = editorBox.querySelector('.ed-rpc-live-net');
+            const countsEl = editorBox.querySelector('.ed-rpc-live-counts');
+            const chipsEl = editorBox.querySelector('.ed-rpc-chips');
+
+            let netSum = 0;
+            let upCnt = 0;
+            let downCnt = 0;
+            editRpcEvents.forEach((ev) => {
+              if (ev.type === 'העלאה') {
+                netSum += ev.amount;
+                upCnt += 1;
+              } else {
+                netSum -= ev.amount;
+                downCnt += 1;
+              }
+            });
+
+            if (netEl) {
+              const absNet = Math.abs(netSum);
+              const fmt = absNet % 1 === 0 ? absNet.toString() : absNet.toFixed(2);
+              netEl.textContent = netSum > 0 ? `+${fmt}` : netSum < 0 ? `-${fmt}` : '0';
+              netEl.className = netSum > 0
+                ? 'ed-rpc-live-net font-mono text-sm font-extrabold text-emerald-400'
+                : netSum < 0
+                  ? 'ed-rpc-live-net font-mono text-sm font-extrabold text-rose-400'
+                  : 'ed-rpc-live-net font-mono text-sm font-extrabold text-white';
+            }
+            if (countsEl) {
+              countsEl.textContent = `(${upCnt} העלאות • ${downCnt} שחיקות)`;
+            }
+            if (chipsEl) {
+              chipsEl.innerHTML = '';
+              editRpcEvents.forEach((ev, idx) => {
+                const isUp = ev.type === 'העלאה';
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.title = 'לחץ להסרה';
+                chip.className = isUp
+                  ? 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 font-mono text-[11px] font-semibold text-emerald-200 transition-colors'
+                  : 'px-2.5 py-0.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 font-mono text-[11px] font-semibold text-rose-200 transition-colors';
+                chip.textContent = `${isUp ? '+' : '-'}${ev.amount} ✕`;
+                chip.addEventListener('click', () => {
+                  editRpcEvents.splice(idx, 1);
+                  renderEditRpcSummary();
+                });
+                chipsEl.appendChild(chip);
+              });
+            }
+          };
+
+          const pushEditRpcEvent = (type) => {
+            const valInput = editorBox.querySelector('.ed-rpc-val');
+            const num = parseFloat(valInput?.value || '');
+            if (Number.isNaN(num) || num <= 0) {
+              valInput?.focus();
+              return;
+            }
+            editRpcEvents.push({ type, amount: Math.abs(num) });
+            if (valInput) {
+              valInput.value = '';
+              valInput.focus();
+            }
+            renderEditRpcSummary();
+          };
+
+          editorBox.querySelector('.ed-btn-rpc-up')?.addEventListener('click', () => pushEditRpcEvent('העלאה'));
+          editorBox.querySelector('.ed-btn-rpc-down')?.addEventListener('click', () => pushEditRpcEvent('שחיקה'));
+          renderEditRpcSummary();
+
           editorBox.querySelector('.ed-cancel')?.addEventListener('click', () => {
             renderPersonalArea();
           });
@@ -2447,17 +3204,38 @@
             const newEnd = editorBox.querySelector('.ed-end')?.value || entry.endTime;
             const newHours = calculateShiftHours(newStart, newEnd);
             const newRate = parseFloat(editorBox.querySelector('.ed-rate')?.value || '0');
-            const newRpcVal = Math.abs(parseFloat(editorBox.querySelector('.ed-rpc-val')?.value || '0'));
-            const newRpcType = editorBox.querySelector('.ed-rpc-type')?.value || 'העלאה';
-            const newUpCount = Math.max(0, Math.round(parseFloat(editorBox.querySelector('.ed-up-count')?.value || '0')));
-            const newDownCount = Math.max(0, Math.round(parseFloat(editorBox.querySelector('.ed-down-count')?.value || '0')));
+            const pendingEditRpc = Math.abs(parseFloat(editorBox.querySelector('.ed-rpc-val')?.value || '0'));
             const newRoamVal = Math.abs(parseFloat(editorBox.querySelector('.ed-roam')?.value || '0'));
             const newNote = editorBox.querySelector('.ed-note')?.value.trim() || '';
 
             if (newHours <= 0) return;
 
+            const finalEditEvents = [...editRpcEvents];
+            if (pendingEditRpc > 0) {
+              finalEditEvents.push({ type: 'העלאה', amount: pendingEditRpc });
+            }
+
+            let newNetRpc = 0;
+            let newUpCount = 0;
+            let newDownCount = 0;
+            finalEditEvents.forEach((ev) => {
+              if (ev.type === 'העלאה') {
+                newNetRpc += ev.amount;
+                newUpCount += 1;
+              } else {
+                newNetRpc -= ev.amount;
+                newDownCount += 1;
+              }
+            });
+
+            newNetRpc = Math.round(newNetRpc * 100) / 100;
+            const newRpcType = newNetRpc < 0 ? 'שחיקה' : 'העלאה';
+            const newRpcVal = Math.abs(newNetRpc);
+
             const newTotalPay = Math.round((newHours * newRate) * 100) / 100;
-            const rpcLabel = newRpcVal > 0 ? ` | RPC ${newRpcType}: ${newRpcType === 'שחיקה' ? '-' : '+'}${newRpcVal}` : '';
+            const rpcLabel = (newNetRpc !== 0 || newUpCount > 0 || newDownCount > 0)
+              ? ` | טוטאל RPC: ${newNetRpc > 0 ? '+' : ''}${newNetRpc}`
+              : '';
             const countsLabel = (newUpCount > 0 || newDownCount > 0) ? ` | העלאות: ${newUpCount}, שחיקות: ${newDownCount}` : '';
             const roamLabel = newRoamVal > 0 ? ` | ROAM העלאה: +${newRoamVal}` : '';
             const updatedSummary = `משמרת (${newDate} | ${newStart} - ${newEnd}): ${newHours.toFixed(2)} שעות × ₪${newRate} = ${formatCurrency(newTotalPay)}${rpcLabel}${countsLabel}${roamLabel}${newNote ? ` | ${newNote}` : ''}`;
@@ -2473,9 +3251,11 @@
                     hourlyRate: newRate,
                     rate: newRate,
                     rpcValue: newRpcVal,
+                    rpcNetValue: newNetRpc,
                     rpcType: newRpcType,
                     rpcUpCount: newUpCount,
                     rpcDownCount: newDownCount,
+                    rpcEvents: finalEditEvents,
                     roamValue: newRoamVal,
                     totalPay: newTotalPay,
                     note: newNote,
@@ -2506,7 +3286,7 @@
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
-        delBtn.className = 'px-2.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-rose-500/25 hover:text-rose-200 text-[11px] text-zinc-400 transition-colors';
+        delBtn.className = 'px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-rose-500/25 hover:text-rose-200 text-[11px] font-medium text-zinc-300 transition-colors';
         delBtn.textContent = 'מחק';
         delBtn.addEventListener('click', async () => {
           saveUndoSnapshot(currentItems, 'מחיקת משמרת');
@@ -2528,24 +3308,42 @@
           }
         });
 
-        rightWrap.appendChild(totalBadge);
-        rightWrap.appendChild(editShiftBtn);
-        rightWrap.appendChild(delBtn);
+        btnsGroup.appendChild(editShiftBtn);
+        btnsGroup.appendChild(delBtn);
 
-        li.appendChild(infoWrap);
-        li.appendChild(rightWrap);
+        rightWrap.appendChild(salaryMetricsBox);
+        rightWrap.appendChild(btnsGroup);
+
+        headerStrip.appendChild(infoWrap);
+        headerStrip.appendChild(rightWrap);
+        li.appendChild(headerStrip);
         list.appendChild(li);
       });
     }
 
     function renderItems() {
+      renderCellularPlans();
       renderPersonalArea();
+      const savedTickerRecord = currentItems.find((item) => typeof item === 'object' && item.type === 'user_ticker_message');
+      applyUserTickerMessage(savedTickerRecord ? (savedTickerRecord.rawMessage || '') : '', true);
+      const savedTermsRecord = currentItems.find((item) => typeof item === 'object' && item.type === 'service_terms_custom');
+      if (savedTermsRecord && Array.isArray(savedTermsRecord.sections)) {
+        const cards = document.querySelectorAll('#terms-cards-container .vault-content-row');
+        savedTermsRecord.sections.forEach((sec, idx) => {
+          if (!cards[idx]) return;
+          const titleSpan = cards[idx].querySelector('.terms-title-text');
+          const bodyP = cards[idx].querySelector('.terms-editable-body');
+          if (titleSpan && sec.title) titleSpan.textContent = sec.title;
+          if (bodyP && sec.body) bodyP.textContent = sec.body;
+        });
+      }
       const list = document.getElementById('items-list');
       const countEl = document.getElementById('records-count');
       list.innerHTML = '';
 
       const q = searchQuery.trim().toLowerCase();
       const filtered = currentItems.filter((item) => {
+        if (typeof item === 'object' && (item.type === 'cellular_plans_catalog' || item.type === 'service_terms_custom' || item.type === 'user_ticker_message')) return false;
         const isLoginLog = typeof item === 'object' && item.type === 'login_log';
         if (activeFilter === 'logs' && !isLoginLog) return false;
         if (activeFilter === 'entries' && isLoginLog) return false;
@@ -2765,9 +3563,47 @@
         workDateInput.value = new Date().toISOString().slice(0, 10);
       }
 
-      document.getElementById('personal-month-filter')?.addEventListener('change', (e) => {
-        selectedPersonalMonth = e.target.value || 'all';
-        renderPersonalArea();
+      // Custom Liquid Glass Month Dropdown Toggle & Outside Click Close
+      const monthDropdown = document.getElementById('personal-month-dropdown');
+      const monthTrigger = document.getElementById('personal-month-trigger');
+      monthTrigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = monthDropdown?.classList.toggle('is-open');
+        monthTrigger.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (monthDropdown && !monthDropdown.contains(e.target)) {
+          monthDropdown.classList.remove('is-open');
+          monthTrigger?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Custom Liquid Glass Segmented Pill for RPC Type (העלאה / שחיקה)
+      document.querySelectorAll('#work-rpc-type-segment [data-rpc-val]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.rpcVal || 'העלאה';
+          const hiddenRpc = document.getElementById('work-rpc-type');
+          if (hiddenRpc) hiddenRpc.value = val;
+          document.querySelectorAll('#work-rpc-type-segment [data-rpc-val]').forEach((b) => {
+            b.classList.remove('is-active-up', 'is-active-down');
+            if (b.dataset.rpcVal === val) {
+              b.classList.add(val === 'שחיקה' ? 'is-active-down' : 'is-active-up');
+            }
+          });
+        });
+      });
+
+      // Custom Liquid Glass Segmented Pill for SIM Type (eSIM / SIM פיזי)
+      document.querySelectorAll('#cust-sim-segment [data-sim-val]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.simVal || 'eSIM מיידי (סריקת QR)';
+          const hiddenSim = document.getElementById('cust-sim-type');
+          if (hiddenSim) hiddenSim.value = val;
+          document.querySelectorAll('#cust-sim-segment [data-sim-val]').forEach((b) => {
+            b.classList.toggle('is-active-brand', b.dataset.simVal === val);
+          });
+        });
       });
 
       document.querySelectorAll('.liquid-glass-interactive').forEach((el) => {
@@ -2893,7 +3729,7 @@
 
       // Primary Navigation Tabs
       const switchTab = (targetTab) => {
-        const panels = ['plans', 'personal', 'vault', 'terms', 'full-terms'];
+        const panels = ['plans', 'personal', 'messages', 'vault', 'terms', 'full-terms'];
         panels.forEach((p) => {
           const el = document.getElementById(`tab-panel-${p}`);
           if (el) el.classList.toggle('hidden', p !== targetTab);
@@ -2907,6 +3743,112 @@
         btn.addEventListener('click', () => {
           if (btn.dataset.tab) switchTab(btn.dataset.tab);
         });
+      });
+
+      // User Ticker Message Helper & Form Submission
+      window.applyUserTickerMessage = function (rawText, syncTextarea = false) {
+        const bar = document.getElementById('user-ticker-bar');
+        const track = document.getElementById('user-ticker-track');
+        const statusBadge = document.getElementById('ticker-status-badge');
+        const textarea = document.getElementById('user-ticker-input');
+
+        if (syncTextarea && textarea && document.activeElement !== textarea) {
+          textarea.value = rawText || '';
+        }
+
+        const lines = (rawText || '')
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+
+        if (lines.length === 0) {
+          bar?.classList.add('hidden');
+          if (track) track.innerHTML = '';
+          if (statusBadge) {
+            statusBadge.textContent = 'לא הוגדרה הודעה פעילה';
+            statusBadge.className = 'px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] text-zinc-300';
+          }
+          return;
+        }
+
+        const joinedMessage = lines.join('   •   ');
+        if (track) {
+          track.innerHTML = '';
+          const totalItems = Math.max(lines.length * 3, 6);
+          for (let i = 0; i < totalItems; i++) {
+            const msgText = lines[i % lines.length];
+            const isRed = i % 2 === 1;
+            const span = document.createElement('span');
+            span.textContent = msgText;
+            span.className = isRed
+              ? 'text-[#FF3B47] font-bold drop-shadow-[0_0_10px_rgba(227,6,19,0.55)]'
+              : 'text-white font-semibold';
+            track.appendChild(span);
+
+            const dot = document.createElement('span');
+            dot.className = isRed ? 'text-white/70 font-bold' : 'text-[#E30613] font-bold';
+            dot.textContent = '✦';
+            track.appendChild(dot);
+          }
+          const durationSec = Math.max(75, Math.min(240, Math.round(joinedMessage.length * 1.1)));
+          track.style.animationDuration = `${durationSec}s`;
+        }
+
+        bar?.classList.remove('hidden');
+        if (statusBadge) {
+          statusBadge.textContent = 'פעיל בסטרייפ הרץ ✓';
+          statusBadge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-semibold text-emerald-200';
+        }
+      };
+
+      const saveUserTickerToVault = async (rawMessage, statusLabel) => {
+        const existingIdx = currentItems.findIndex((item) => typeof item === 'object' && item.type === 'user_ticker_message');
+        if (!rawMessage.trim()) {
+          if (existingIdx >= 0) {
+            saveUndoSnapshot(currentItems, 'ניקוי סטרייפ הודעות');
+            currentItems = currentItems.filter((_, idx) => idx !== existingIdx);
+          }
+        } else {
+          const tickerRecord = {
+            id: existingIdx >= 0 && currentItems[existingIdx].id ? currentItems[existingIdx].id : Date.now(),
+            type: 'user_ticker_message',
+            rawMessage,
+            text: `הודעת סטרייפ למשתמש: ${rawMessage.slice(0, 60)}`,
+            updatedAt: new Date().toISOString()
+          };
+          if (existingIdx >= 0) {
+            currentItems = currentItems.map((it, idx) => (idx === existingIdx ? tickerRecord : it));
+          } else {
+            currentItems = [...currentItems, tickerRecord];
+          }
+        }
+
+        applyUserTickerMessage(rawMessage, false);
+        if (!VaultDB.endpoint) return;
+        sphere.setState('building');
+        const status = document.getElementById('status-msg');
+        if (status) status.textContent = 'מעדכן הודעת סטרייפ ב-data.json...';
+        try {
+          await VaultDB.save(currentItems, 0);
+          sphere.setState('success');
+          if (status) status.textContent = statusLabel;
+          setTimeout(() => sphere.setState('ready'), 900);
+        } catch (err) {
+          sphere.setState('error');
+          if (status) status.textContent = 'שגיאה בשמירת הודעה: ' + err.message;
+        }
+      };
+
+      document.getElementById('user-ticker-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rawText = document.getElementById('user-ticker-input')?.value || '';
+        await saveUserTickerToVault(rawText, 'הודעת הסטרייפ פורסמה ונשמרה ✓');
+      });
+
+      document.getElementById('clear-ticker-btn')?.addEventListener('click', async () => {
+        const textarea = document.getElementById('user-ticker-input');
+        if (textarea) textarea.value = '';
+        await saveUserTickerToVault('', 'סטרייפ ההודעות נוקה ✓');
       });
 
       // Full Terms Sub-Tab Navigation
@@ -2946,18 +3888,165 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
+      // Service Terms Inline Edit / Save / Cancel
+      const editTermsBtn = document.getElementById('edit-terms-btn');
+      const saveTermsBtn = document.getElementById('save-terms-btn');
+      const cancelTermsBtn = document.getElementById('cancel-terms-btn');
+      let termsBackupBeforeEdit = [];
+
+      const toggleTermsEditMode = (isEditing) => {
+        editTermsBtn?.classList.toggle('hidden', isEditing);
+        saveTermsBtn?.classList.toggle('hidden', !isEditing);
+        cancelTermsBtn?.classList.toggle('hidden', !isEditing);
+
+        document.querySelectorAll('#terms-cards-container .vault-content-row').forEach((card) => {
+          const titleSpan = card.querySelector('.terms-title-text');
+          const bodyP = card.querySelector('.terms-editable-body');
+          if (titleSpan) {
+            titleSpan.contentEditable = isEditing ? 'true' : 'false';
+            titleSpan.classList.toggle('bg-black/40', isEditing);
+            titleSpan.classList.toggle('px-2', isEditing);
+            titleSpan.classList.toggle('py-0.5', isEditing);
+            titleSpan.classList.toggle('rounded-lg', isEditing);
+            titleSpan.classList.toggle('outline-none', isEditing);
+            titleSpan.classList.toggle('ring-1', isEditing);
+            titleSpan.classList.toggle('ring-white/30', isEditing);
+          }
+          if (bodyP) {
+            bodyP.contentEditable = isEditing ? 'true' : 'false';
+            bodyP.classList.toggle('bg-black/40', isEditing);
+            bodyP.classList.toggle('p-2.5', isEditing);
+            bodyP.classList.toggle('rounded-[14px]', isEditing);
+            bodyP.classList.toggle('outline-none', isEditing);
+            bodyP.classList.toggle('ring-1', isEditing);
+            bodyP.classList.toggle('ring-white/25', isEditing);
+          }
+        });
+      };
+
+      editTermsBtn?.addEventListener('click', () => {
+        termsBackupBeforeEdit = Array.from(document.querySelectorAll('#terms-cards-container .vault-content-row')).map((card) => ({
+          title: card.querySelector('.terms-title-text')?.textContent || '',
+          body: card.querySelector('.terms-editable-body')?.textContent.trim() || ''
+        }));
+        toggleTermsEditMode(true);
+        document.querySelector('#terms-cards-container .terms-editable-body')?.focus();
+      });
+
+      cancelTermsBtn?.addEventListener('click', () => {
+        document.querySelectorAll('#terms-cards-container .vault-content-row').forEach((card, idx) => {
+          const prev = termsBackupBeforeEdit[idx];
+          if (!prev) return;
+          const titleSpan = card.querySelector('.terms-title-text');
+          const bodyP = card.querySelector('.terms-editable-body');
+          if (titleSpan) titleSpan.textContent = prev.title;
+          if (bodyP) bodyP.textContent = prev.body;
+        });
+        toggleTermsEditMode(false);
+      });
+
+      saveTermsBtn?.addEventListener('click', async () => {
+        const sections = Array.from(document.querySelectorAll('#terms-cards-container .vault-content-row')).map((card) => ({
+          title: card.querySelector('.terms-title-text')?.textContent.trim() || '',
+          body: card.querySelector('.terms-editable-body')?.textContent.trim() || ''
+        }));
+
+        toggleTermsEditMode(false);
+        saveUndoSnapshot(currentItems, 'עריכת תנאי שירות');
+
+        const existingIdx = currentItems.findIndex((item) => typeof item === 'object' && item.type === 'service_terms_custom');
+        const termsRecord = {
+          id: existingIdx >= 0 && currentItems[existingIdx].id ? currentItems[existingIdx].id : Date.now(),
+          type: 'service_terms_custom',
+          sections,
+          text: 'תנאי שירות מותאמים אישית',
+          updatedAt: new Date().toISOString()
+        };
+
+        if (existingIdx >= 0) {
+          currentItems = currentItems.map((it, idx) => (idx === existingIdx ? termsRecord : it));
+        } else {
+          currentItems = [...currentItems, termsRecord];
+        }
+
+        if (!VaultDB.endpoint) return;
+        sphere.setState('building');
+        const status = document.getElementById('status-msg');
+        if (status) status.textContent = 'שומר תנאי שירות ב-data.json...';
+        try {
+          await VaultDB.save(currentItems, 0);
+          sphere.setState('success');
+          if (status) status.textContent = 'תנאי השירות נשמרו בהצלחה ✓';
+          setTimeout(() => sphere.setState('ready'), 900);
+        } catch (err) {
+          sphere.setState('error');
+          if (status) status.textContent = 'שגיאה בשמירת תנאי שירות: ' + err.message;
+        }
+      });
+
       // Plan Selection & Checkout Modal
       let selectedPlanName = '';
       const checkoutModal = document.getElementById('plan-checkout-modal');
       const modalTitleEl = document.getElementById('modal-selected-plan-title');
 
-      document.querySelectorAll('.select-plan-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedPlanName = btn.dataset.planName || 'חבילת HOT mobile';
-          if (modalTitleEl) modalTitleEl.textContent = selectedPlanName;
-          document.getElementById('cust-form-error')?.classList.add('hidden');
-          checkoutModal?.classList.remove('hidden');
-        });
+      window.addEventListener('hotmobile:select-plan', (ev) => {
+        selectedPlanName = ev.detail?.planTitle || 'חבילת HOT mobile';
+        if (modalTitleEl) modalTitleEl.textContent = selectedPlanName;
+        document.getElementById('cust-form-error')?.classList.add('hidden');
+        checkoutModal?.classList.remove('hidden');
+      });
+
+      // Create & Edit Cellular Plan Modal Wiring
+      const planEditorModal = document.getElementById('plan-editor-modal');
+      document.getElementById('open-create-plan-btn')?.addEventListener('click', () => {
+        openPlanEditorModal(null);
+      });
+      const closePlanEditor = () => planEditorModal?.classList.add('hidden');
+      document.getElementById('close-plan-editor-modal')?.addEventListener('click', closePlanEditor);
+      document.getElementById('cancel-plan-editor-modal')?.addEventListener('click', closePlanEditor);
+
+      document.getElementById('plan-editor-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('edit-plan-id')?.value.trim() || '';
+        const name = document.getElementById('edit-plan-name')?.value.trim() || '';
+        const badge = document.getElementById('edit-plan-badge')?.value.trim() || 'חבילה';
+        const network = document.getElementById('edit-plan-network')?.value.trim() || '5G';
+        const price = document.getElementById('edit-plan-price')?.value.trim() || '0';
+        const period = document.getElementById('edit-plan-period')?.value.trim() || '/ לחודש';
+        const featuresRaw = document.getElementById('edit-plan-features')?.value || '';
+        const featured = document.getElementById('edit-plan-featured')?.checked || false;
+
+        if (!name || !price) return;
+
+        const features = featuresRaw
+          .split('\n')
+          .map((line) => line.replace(/^[•\-*]\s*/, '').trim())
+          .filter(Boolean);
+
+        const currentPlans = getActiveCellularPlans();
+        let updatedPlans;
+        if (editId) {
+          updatedPlans = currentPlans.map((p) =>
+            p.id === editId ? { ...p, name, badge, network, price, period, features, featured } : p
+          );
+        } else {
+          updatedPlans = [
+            ...currentPlans,
+            {
+              id: 'custom-plan-' + Date.now(),
+              name,
+              badge,
+              network,
+              price,
+              period,
+              features,
+              featured
+            }
+          ];
+        }
+
+        closePlanEditor();
+        await persistCellularPlans(updatedPlans, editId ? 'החבילה עודכנה בהצלחה ✓' : 'החבילה החדשה נוצרה בהצלחה ✓');
       });
 
       const closeModal = () => checkoutModal?.classList.add('hidden');
@@ -3178,6 +4267,81 @@
       endTimeInput?.addEventListener('change', updateLiveDuration);
       updateLiveDuration();
 
+      // Interactive Shift RPC Staging (עדכן העלאה / עדכן שחיקה)
+      let stagedRpcEvents = [];
+
+      const renderStagedRpcSummary = () => {
+        const netEl = document.getElementById('shift-rpc-live-net');
+        const countsEl = document.getElementById('shift-rpc-live-counts');
+        const chipsEl = document.getElementById('shift-rpc-chips');
+
+        let netSum = 0;
+        let upCnt = 0;
+        let downCnt = 0;
+
+        stagedRpcEvents.forEach((ev) => {
+          if (ev.type === 'העלאה') {
+            netSum += ev.amount;
+            upCnt += 1;
+          } else {
+            netSum -= ev.amount;
+            downCnt += 1;
+          }
+        });
+
+        if (netEl) {
+          const absNet = Math.abs(netSum);
+          const fmt = absNet % 1 === 0 ? absNet.toString() : absNet.toFixed(2);
+          netEl.textContent = netSum > 0 ? `+${fmt}` : netSum < 0 ? `-${fmt}` : '0';
+          netEl.className = netSum > 0
+            ? 'font-mono text-sm font-extrabold text-emerald-400'
+            : netSum < 0
+              ? 'font-mono text-sm font-extrabold text-rose-400'
+              : 'font-mono text-sm font-extrabold text-white';
+        }
+
+        if (countsEl) {
+          countsEl.textContent = `(${upCnt} העלאות • ${downCnt} שחיקות)`;
+        }
+
+        if (chipsEl) {
+          chipsEl.innerHTML = '';
+          stagedRpcEvents.forEach((ev, idx) => {
+            const isUp = ev.type === 'העלאה';
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.title = 'לחץ להסרה';
+            chip.className = isUp
+              ? 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 font-mono text-[11px] font-semibold text-emerald-200 transition-colors'
+              : 'px-2.5 py-0.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 font-mono text-[11px] font-semibold text-rose-200 transition-colors';
+            chip.textContent = `${isUp ? '+' : '-'}${ev.amount} ✕`;
+            chip.addEventListener('click', () => {
+              stagedRpcEvents.splice(idx, 1);
+              renderStagedRpcSummary();
+            });
+            chipsEl.appendChild(chip);
+          });
+        }
+      };
+
+      const pushStagedRpcEvent = (type) => {
+        const rpcInput = document.getElementById('work-rpc-value');
+        const rawVal = parseFloat(rpcInput?.value || '');
+        if (Number.isNaN(rawVal) || rawVal <= 0) {
+          rpcInput?.focus();
+          return;
+        }
+        stagedRpcEvents.push({ type, amount: Math.abs(rawVal) });
+        if (rpcInput) {
+          rpcInput.value = '';
+          rpcInput.focus();
+        }
+        renderStagedRpcSummary();
+      };
+
+      document.getElementById('btn-add-rpc-up')?.addEventListener('click', () => pushStagedRpcEvent('העלאה'));
+      document.getElementById('btn-add-rpc-down')?.addEventListener('click', () => pushStagedRpcEvent('שחיקה'));
+
       // Personal Area Work Shift, RPC & ROAM Submission
       document.getElementById('personal-work-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -3186,18 +4350,40 @@
         const endVal = document.getElementById('work-end-time')?.value || '17:00';
         const hoursVal = calculateShiftHours(startVal, endVal);
         const rateVal = parseFloat(document.getElementById('work-rate')?.value || '0');
-        const rpcVal = Math.abs(parseFloat(document.getElementById('work-rpc-value')?.value || '0'));
-        const rpcTypeVal = document.getElementById('work-rpc-type')?.value || 'העלאה';
-        const upCountVal = Math.max(0, Math.round(parseFloat(document.getElementById('work-up-count')?.value || '0')));
-        const downCountVal = Math.max(0, Math.round(parseFloat(document.getElementById('work-down-count')?.value || '0')));
+        const pendingSingleVal = Math.abs(parseFloat(document.getElementById('work-rpc-value')?.value || '0'));
         const roamVal = Math.abs(parseFloat(document.getElementById('work-roam-value')?.value || '0'));
         const noteEl = document.getElementById('work-note');
         const noteVal = noteEl?.value.trim() || '';
 
         if (hoursVal <= 0) return;
 
+        // Include any unclicked value left in the input as an 'העלאה' if user submitted directly
+        const finalEvents = [...stagedRpcEvents];
+        if (pendingSingleVal > 0) {
+          finalEvents.push({ type: 'העלאה', amount: pendingSingleVal });
+        }
+
+        let netRpcVal = 0;
+        let upCountVal = 0;
+        let downCountVal = 0;
+        finalEvents.forEach((ev) => {
+          if (ev.type === 'העלאה') {
+            netRpcVal += ev.amount;
+            upCountVal += 1;
+          } else {
+            netRpcVal -= ev.amount;
+            downCountVal += 1;
+          }
+        });
+
+        netRpcVal = Math.round(netRpcVal * 100) / 100;
+        const rpcTypeVal = netRpcVal < 0 ? 'שחיקה' : 'העלאה';
+        const rpcAbsVal = Math.abs(netRpcVal);
+
         const totalPay = Math.round((hoursVal * rateVal) * 100) / 100;
-        const rpcText = rpcVal > 0 ? ` | RPC ${rpcTypeVal}: ${rpcTypeVal === 'שחיקה' ? '-' : '+'}${rpcVal}` : '';
+        const rpcText = (netRpcVal !== 0 || upCountVal > 0 || downCountVal > 0)
+          ? ` | טוטאל RPC: ${netRpcVal > 0 ? '+' : ''}${netRpcVal}`
+          : '';
         const countsText = (upCountVal > 0 || downCountVal > 0) ? ` | העלאות: ${upCountVal}, שחיקות: ${downCountVal}` : '';
         const roamText = roamVal > 0 ? ` | ROAM העלאה: +${roamVal}` : '';
         const summaryText = `משמרת (${dateVal} | ${startVal} - ${endVal}): ${hoursVal.toFixed(2)} שעות × ₪${rateVal} = ${formatCurrency(totalPay)}${rpcText}${countsText}${roamText}${noteVal ? ` | ${noteVal}` : ''}`;
@@ -3211,10 +4397,12 @@
           hours: hoursVal,
           hourlyRate: rateVal,
           rate: rateVal,
-          rpcValue: rpcVal,
+          rpcValue: rpcAbsVal,
+          rpcNetValue: netRpcVal,
           rpcType: rpcTypeVal,
           rpcUpCount: upCountVal,
           rpcDownCount: downCountVal,
+          rpcEvents: finalEvents,
           roamValue: roamVal,
           totalPay,
           note: noteVal,
@@ -3229,12 +4417,10 @@
         if (noteEl) noteEl.value = '';
         const rpcInput = document.getElementById('work-rpc-value');
         if (rpcInput) rpcInput.value = '';
-        const upInput = document.getElementById('work-up-count');
-        if (upInput) upInput.value = '';
-        const downInput = document.getElementById('work-down-count');
-        if (downInput) downInput.value = '';
         const roamInput = document.getElementById('work-roam-value');
         if (roamInput) roamInput.value = '';
+        stagedRpcEvents = [];
+        renderStagedRpcSummary();
         renderItems();
 
         if (!VaultDB.endpoint) return;
