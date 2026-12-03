@@ -2,45 +2,6 @@
 <html lang="he" dir="rtl" class="dark">
 <head>
 <script>
-/* AUTOGIT_IOS_CELLULAR_SHIM */
-(function() {
-  if (window.__autogitIosShimInstalled) return;
-  window.__autogitIosShimInstalled = true;
-  const origFetch = window.fetch.bind(window);
-  window.fetch = async function(input, init) {
-    const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
-    const isWorkerCall = /vayehee\.org|workers\.dev/i.test(urlStr);
-    if (!isWorkerCall) return origFetch(input, init);
-
-    const method = ((init && init.method) || (typeof input !== 'string' && input && input.method) || 'GET').toUpperCase();
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const cleanInit = { ...(init || {}), cache: 'no-store' };
-        const res = await origFetch(urlStr, cleanInit);
-        return res;
-      } catch (err) {
-        if (attempt === 0) {
-          await new Promise(r => setTimeout(r, 350));
-          continue;
-        }
-        if (method === 'GET') {
-          const bustUrl = urlStr + (urlStr.includes('?') ? '&' : '?') + '_ios_t=' + Date.now();
-          return origFetch('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(bustUrl), { cache: 'no-store' });
-        }
-        throw err;
-      }
-    }
-  };
-})();
-</scr' + 'ipt>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HOT mobile — אזור אישי וחבילות סלולר</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -4537,5 +4498,38 @@
       });
     };
   </script>
+
+<script>
+/* AUTOGIT_IOS_CELLULAR_SHIM */
+(function() {
+  if (window.__autogitIosShimInstalled) return;
+  window.__autogitIosShimInstalled = true;
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    const isWorkerCall = /vayehee\.org|workers\.dev/i.test(urlStr);
+    if (!isWorkerCall) return origFetch(input, init);
+
+    const method = ((init && init.method) || (typeof input !== 'string' && input && input.method) || 'GET').toUpperCase();
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const cleanInit = { ...(init || {}), cache: 'no-store' };
+        const res = await origFetch(urlStr, cleanInit);
+        return res;
+      } catch (err) {
+        if (attempt === 0) {
+          await new Promise(r => setTimeout(r, 350));
+          continue;
+        }
+        if (method === 'GET') {
+          const bustUrl = urlStr + (urlStr.includes('?') ? '&' : '?') + '_ios_t=' + Date.now();
+          return origFetch('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(bustUrl), { cache: 'no-store' });
+        }
+        throw err;
+      }
+    }
+  };
+})();
+</script>
 </body>
 </html>
