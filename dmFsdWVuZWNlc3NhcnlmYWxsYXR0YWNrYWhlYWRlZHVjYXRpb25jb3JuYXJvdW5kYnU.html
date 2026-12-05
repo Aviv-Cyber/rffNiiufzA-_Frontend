@@ -2,8 +2,8 @@
 <html lang="he" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VaultDB — Liquid Sphere Lock</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Break Me</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -391,7 +391,7 @@
       <div id="sphere-halo" class="sphere-ambient-halo absolute -inset-12 rounded-full blur-2xl pointer-events-none transition-all duration-700"></div>
 
       <!-- Main Interactive Liquid Sphere Canvas -->
-      <canvas id="liquidSphere" class="relative z-10 w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+      <canvas id="liquidSphere" tabindex="0" role="button" aria-label="כדור אבטחה - לחץ לפתיחת הכספת" class="relative z-10 w-full h-full cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-full"></canvas>
 
       <!-- Oversized Burst Canvas Overlay for Shockwaves & Particles -->
       <canvas id="burstCanvas" class="pointer-events-none absolute z-20" style="inset: -45%; width: 190%; height: 190%;"></canvas>
@@ -410,10 +410,23 @@
     </div>
   </main>
 
-  <!-- UNLOCKED VAULT WORKSPACE: Floating Liquid Glass Chrome over Clean Optical Stage -->
+  <!-- EMPTY MOUNT TARGET: Unlocked workspace DOM is decrypted & hydrated only after authentication -->
+  <div id="vault-mount" class="contents"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. ZERO-KNOWLEDGE VAULTDB CRYPTO (E2EE + ENDPOINT) & WORKER CLIENT
+     * ============================================================================
+     */
+    const SALTED_VAULT = {"salt":"0aV2+XgIJ9nqS5ff83iNHw==","iv":"PAX0WK7Kv5tqVBnk","cipher":"0kdstEawtVs1Cl3+CH1mJ8gjWYGjblCtFoIxZKViVgjlayxHHwxgTSlzhQI9OVfS82L9Ryi9I6NUhG+obZex68d5IFb72kg8kz0Km4ypMOUPLdh4yw=="};
+    let currentItems = [];
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    // Workspace HTML blueprint (encrypted inside the backend cipher once synced)
+    const DEFAULT_WORKSPACE_TEMPLATE = `
   <section id="unlocked-app-screen" class="hidden vault-screen-hidden relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col gap-4">
-    
-    <!-- Floating Top Navigation Bar (.glassEffect(.regular), outerRadius: 9999px, p-2 -> concentric inner controls) -->
     <header class="liquid-glass liquid-glass-interactive rounded-full p-2 pl-2.5 pr-3.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
         <div class="relative flex items-center justify-center w-10 h-10 shrink-0">
@@ -424,906 +437,817 @@
           <p id="status-msg" class="text-[11px] text-zinc-400 truncate">מסונכרן ומאובטח</p>
         </div>
       </div>
-
-      <!-- Unified Glass Toolbar Capsule (GlassEffectContainer) -->
       <div class="glass-effect-container shrink-0">
-        <button
-          type="button"
-          id="toggle-titles-btn"
-          class="glass-segment-btn min-h-[38px] px-3.5 text-xs"
-        >
-          ניהול כותרות
-        </button>
-        <button
-          type="button"
-          id="lock-btn"
-          class="glass-segment-btn min-h-[38px] px-3.5 text-xs text-rose-200 hover:text-rose-100"
-        >
-          נעל כספת
-        </button>
+        <button type="button" id="toggle-titles-btn" class="glass-segment-btn min-h-[38px] px-3.5 text-xs">ניהול כותרות</button>
+        <button type="button" id="lock-btn" class="glass-segment-btn min-h-[38px] px-3.5 text-xs text-rose-200 hover:text-rose-100">נעל כספת</button>
       </div>
     </header>
 
-    <!-- Collapsible Title & iOS 27 Glass Transparency Sheet (Outer radius 28px, p-4 -> Inner radius 14px concentricity) -->
     <div id="title-manager-panel" class="hidden liquid-glass rounded-[28px] p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <span class="text-xs font-semibold text-white">ניהול כותרות &amp; שקיפות Liquid Glass</span>
-        <button type="button" id="reset-titles-btn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] text-zinc-200 transition-colors">
-          איפוס לברירת מחדל
-        </button>
+        <button type="button" id="reset-titles-btn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] text-zinc-200 transition-colors">איפוס לברירת מחדל</button>
       </div>
-
-      <!-- iOS 27 Dynamic Transparency Slider (0.0 Ultra-Clear Lensing -> 1.0 Frosted Tint) -->
       <div class="flex items-center justify-between gap-3 rounded-[14px] bg-black/25 border border-white/10 px-3.5 py-2.5">
         <label for="glass-opacity-slider" class="text-[11px] text-zinc-300 shrink-0">שקיפות זכוכית (iOS 27)</label>
-        <input
-          id="glass-opacity-slider"
-          type="range"
-          min="0"
-          max="1"
-          step="0.02"
-          value="0.38"
-          dir="ltr"
-          class="w-32 sm:w-44 accent-sky-400 cursor-pointer"
-        />
+        <input id="glass-opacity-slider" type="range" min="0" max="1" step="0.02" value="0.38" dir="ltr" class="w-32 sm:w-44 accent-sky-400 cursor-pointer" />
         <span id="glass-opacity-value" dir="ltr" class="font-mono text-[11px] text-zinc-400 w-9 text-right">38%</span>
       </div>
-
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
         <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-zinc-400"></span>
-            אפור (מצב רדום)
-          </span>
+          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-zinc-400"></span>אפור (מצב רדום)</span>
           <input type="text" data-title-state="initial" placeholder="כספת נעולה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-purple-300"></span>
-            פעיל (הזנת סיסמה)
-          </span>
+          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-purple-300"></span>פעיל (הזנת סיסמה)</span>
           <input type="text" data-title-state="awake" placeholder="הזן סיסמת גישה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            צהוב (מתחבר / מסנכרן)
-          </span>
+          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>צהוב (מתחבר / מסנכרן)</span>
           <input type="text" data-title-state="building" placeholder="מתחבר ומאמת..." class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            ירוק (הצלחה / אושר)
-          </span>
+          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>ירוק (הצלחה / אושר)</span>
           <input type="text" data-title-state="success" placeholder="הגישה אושרה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-red-400"></span>
-            אדום (שגיאה)
-          </span>
+          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-red-400"></span>אדום (שגיאה)</span>
           <input type="text" data-title-state="error" placeholder="סיסמה שגויה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
         <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1">
-            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-            הכספת (מסך ראשי)
-          </span>
+          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>הכספת (מסך ראשי)</span>
           <input type="text" data-title-state="vault" placeholder="הכספת שלי" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
         </label>
       </div>
     </div>
 
-    <!-- Floating Glass Composer Capsule (Concentric p-1.5 with inner rounded-full controls & 44pt touch target) -->
-    <form id="entry-form" class="liquid-glass liquid-glass-interactive rounded-full p-1.5 flex items-center gap-2">
-      <input
-        type="text"
-        id="entry-input"
-        required
-        placeholder="הזן רשומה חדשה לשמירה..."
-        class="flex-1 min-h-[44px] bg-transparent rounded-full px-4 text-sm text-white placeholder-zinc-400 focus:outline-none"
-      />
-      <button
-        type="submit"
-        id="save-btn"
-        class="liquid-glass-prominent min-h-[44px] px-6 rounded-full text-xs sm:text-sm font-semibold shrink-0"
-      >
-        שמור
-      </button>
+    <form id="entry-form" autocomplete="off" class="liquid-glass liquid-glass-interactive rounded-full p-1.5 flex items-center gap-2">
+      <input type="text" id="entry-input" required autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="הזן רשומה חדשה לשמירה..." class="flex-1 min-h-[44px] bg-transparent rounded-full px-4 text-sm text-white placeholder-zinc-400 focus:outline-none" />
+      <button type="submit" id="save-btn" class="liquid-glass-prominent min-h-[44px] px-6 rounded-full text-xs sm:text-sm font-semibold shrink-0">שמור</button>
     </form>
 
-    <!-- Search Capsule & Grouped JSON Actions (GlassEffectContainer) -->
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
       <div class="liquid-glass rounded-full px-4 flex items-center flex-1 min-h-[44px]">
-        <input
-          type="search"
-          id="search-input"
-          placeholder="חיפוש מהיר ברשומות ובלוגים..."
-          class="w-full bg-transparent text-xs text-white placeholder-zinc-400 focus:outline-none"
-        />
+        <input type="search" id="search-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" placeholder="חיפוש מהיר ברשומות ובלוגים..." class="w-full bg-transparent text-xs text-white placeholder-zinc-400 focus:outline-none" />
       </div>
       <div class="glass-effect-container self-start sm:self-auto shrink-0">
-        <button
-          type="button"
-          id="import-json-btn"
-          class="glass-segment-btn"
-        >
-          ייבוא JSON
-        </button>
-        <button
-          type="button"
-          id="export-json-btn"
-          class="glass-segment-btn"
-        >
-          ייצוא JSON
-        </button>
+        <button type="button" id="import-json-btn" class="glass-segment-btn">ייבוא JSON</button>
+        <button type="button" id="export-json-btn" class="glass-segment-btn">ייצוא JSON</button>
       </div>
       <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
     </div>
 
-    <!-- Floating Segmented Filter Capsule + Clean Content Layer (No glass-on-glass stacking) -->
     <div class="flex flex-wrap items-center justify-between gap-2.5 px-0.5">
       <div id="filter-bar" class="glass-effect-container">
         <button type="button" data-filter="all" class="filter-btn glass-segment-btn is-active">הכל</button>
         <button type="button" data-filter="entries" class="filter-btn glass-segment-btn">רשומות</button>
         <button type="button" data-filter="logs" class="filter-btn glass-segment-btn">לוגים</button>
         <button type="button" id="clear-logs-btn" class="glass-segment-btn text-zinc-400 hover:text-rose-300">נקה לוגים</button>
+        <button type="button" id="clear-all-btn" class="glass-segment-btn text-rose-300/80 hover:text-rose-200">מחק הכל</button>
       </div>
       <span id="records-count" dir="ltr" class="font-mono text-xs text-zinc-400 px-2">0 / 0 items</span>
     </div>
 
-    <!-- Clean Non-Glass Scrolling Content List (Optical hierarchy: glass chrome floats above content) -->
     <ul id="items-list" class="space-y-2.5 max-h-[54dvh] overflow-y-auto pr-0.5 pb-4"></ul>
-  </section>
+  </section>`;
 
-  <script>
-    /**
-     * ============================================================================
-     * 1. ZERO-KNOWLEDGE VAULTDB CRYPTO & WORKER CLIENT
-     * ============================================================================
-     */
-    const SALTED_VAULT = {"salt":"0aV2+XgIJ9nqS5ff83iNHw==","iv":"PAX0WK7Kv5tqVBnk","cipher":"0kdstEawtVs1Cl3+CH1mJ8gjWYGjblCtFoIxZKViVgjlayxHHwxgTSlzhQI9OVfS82L9Ryi9I6NUhG+obZex68d5IFb72kg8kz0Km4ypMOUPLdh4yw=="};
-    let currentItems = [];
-    let activeFilter = 'all';
-    let searchQuery = '';
+    function generateSecureId() {
+      if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+        return crypto.randomUUID();
+      }
+      return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+    }
+
+    function applyGlassTintLevel(rawVal) {
+      const parsed = parseFloat(rawVal);
+      const clamped = Number.isFinite(parsed) ? Math.min(1, Math.max(0, parsed)) : 0.38;
+      document.documentElement.style.setProperty('--glass-tint-level', String(clamped));
+      const slider = document.getElementById('glass-opacity-slider');
+      const valLabel = document.getElementById('glass-opacity-value');
+      if (slider) slider.value = String(clamped);
+      if (valLabel) valLabel.textContent = `${Math.round(clamped * 100)}%`;
+      return clamped;
+    }
+
+    // Safe sanitization for imported JSON to prevent prototype pollution or malformed records
+    function sanitizeRecords(rawArray) {
+      if (!Array.isArray(rawArray)) return [];
+      return rawArray
+        .filter((item) => item !== null && (typeof item === 'string' || typeof item === 'object'))
+        .map((item) => {
+          if (typeof item === 'string') {
+            return { id: generateSecureId(), text: item, createdAt: new Date().toISOString() };
+          }
+          const clean = Object.create(null);
+          clean.id = item.id != null ? String(item.id) : generateSecureId();
+          clean.text = typeof item.text === 'string' ? item.text : JSON.stringify(item);
+          if (item.type === 'login_log') clean.type = 'login_log';
+          if (item.type === 'ui_setting') clean.type = 'ui_setting';
+          if (item.settingKey != null) clean.settingKey = String(item.settingKey);
+          if (item.settingValue != null) clean.settingValue = item.settingValue;
+          if (item.pinned) clean.pinned = true;
+          if (typeof item.createdAt === 'string') clean.createdAt = item.createdAt;
+          if (typeof item.updatedAt === 'string') clean.updatedAt = item.updatedAt;
+          return { ...clean };
+        });
+    }
 
     /**
      * ============================================================================
      * 1.5 TITLE MANAGER (STATE TITLES & DOCUMENT TITLE SYNC)
      * ============================================================================
      */
-    const DEFAULT_STATE_TITLES = {
-      initial: 'כספת נעולה',
-      awake: 'הזן סיסמת גישה',
-      building: 'מתחבר ומאמת...',
-      success: 'הגישה אושרה',
-      error: 'סיסמה שגויה',
-      ready: 'הכספת שלי',
-      vault: 'הכספת שלי'
-    };
-
     const TitleManager = {
-      storageKey: 'vaultdb_state_titles_v1',
-      titles: { ...DEFAULT_STATE_TITLES },
+      defaults: {
+        initial: 'כספת נעולה',
+        awake: 'הזן סיסמת גישה',
+        building: 'מתחבר ומאמת...',
+        success: 'הגישה אושרה',
+        error: 'סיסמה שגויה',
+        vault: 'הכספת שלי'
+      },
+      titles: {},
       currentState: 'initial',
 
       init() {
-        try {
-          const saved = localStorage.getItem(this.storageKey);
-          if (saved) {
-            this.titles = { ...DEFAULT_STATE_TITLES, ...JSON.parse(saved) };
-          }
-        } catch (_) {}
+        this.titles = { ...this.defaults };
         this.syncInputs();
         this.applyState('initial', true);
       },
 
-      save() {
-        try {
-          localStorage.setItem(this.storageKey, JSON.stringify(this.titles));
-        } catch (_) {}
+      loadFromVaultItems(items) {
+        const savedSetting = Array.isArray(items)
+          ? items.find((x) => x && x.type === 'ui_setting' && x.settingKey === 'state_titles')
+          : null;
+        if (savedSetting && savedSetting.settingValue && typeof savedSetting.settingValue === 'object') {
+          this.titles = { ...this.defaults, ...savedSetting.settingValue };
+        } else {
+          this.titles = { ...this.defaults };
+        }
+        this.syncInputs();
+        const headerTitle = document.getElementById('vault-header-title');
+        if (headerTitle) headerTitle.textContent = this.titles.vault;
       },
 
-      setTitle(stateKey, value) {
-        this.titles[stateKey] = value;
-        if (stateKey === 'vault') {
-          this.titles.ready = value;
+      setTitle(state, value) {
+        if (!Object.prototype.hasOwnProperty.call(this.defaults, state)) return;
+        const clean = String(value || '').trim();
+        this.titles[state] = clean || this.defaults[state];
+        if (this.currentState === state) {
+          this.applyState(state, true);
         }
-        this.save();
-        this.refreshDisplay();
+        if (state === 'vault') {
+          const headerTitle = document.getElementById('vault-header-title');
+          if (headerTitle) headerTitle.textContent = this.titles.vault;
+        }
       },
 
       reset() {
-        this.titles = { ...DEFAULT_STATE_TITLES };
-        this.save();
+        this.titles = { ...this.defaults };
         this.syncInputs();
-        this.refreshDisplay();
+        this.applyState(this.currentState, true);
+        const headerTitle = document.getElementById('vault-header-title');
+        if (headerTitle) headerTitle.textContent = this.titles.vault;
       },
 
       syncInputs() {
         document.querySelectorAll('.title-state-input').forEach((input) => {
-          const key = input.dataset.titleState;
-          if (key && this.titles[key] !== undefined) {
-            input.value = this.titles[key];
+          const st = input.dataset.titleState;
+          if (st && this.titles[st]) {
+            input.value = this.titles[st];
           }
         });
+        const headerTitle = document.getElementById('vault-header-title');
+        if (headerTitle) headerTitle.textContent = this.titles.vault;
       },
 
-      applyState(stateName, immediate = false) {
-        this.currentState = stateName;
-        const text = this.titles[stateName] ?? '';
-        const lockTitleEl = document.getElementById('sphere-state-title');
-        const vaultHeaderEl = document.getElementById('vault-header-title');
+      applyState(state, immediate = false) {
+        if (!this.titles[state]) return;
+        this.currentState = state;
+        const text = this.titles[state];
+        document.title = text;
 
-        if (vaultHeaderEl) {
-          vaultHeaderEl.textContent = this.titles.vault || '';
+        const titleEl = document.getElementById('sphere-state-title');
+        if (!titleEl) return;
+
+        if (immediate) {
+          titleEl.textContent = text;
+          titleEl.classList.remove('title-updating');
+          return;
         }
 
-        if (lockTitleEl) {
-          if (immediate || lockTitleEl.textContent === text) {
-            lockTitleEl.textContent = text;
-          } else {
-            lockTitleEl.classList.add('title-updating');
-            setTimeout(() => {
-              lockTitleEl.textContent = text;
-              lockTitleEl.classList.remove('title-updating');
-            }, 170);
-          }
-        }
-
-        const isUnlocked = !document.getElementById('unlocked-app-screen')?.classList.contains('hidden');
-        const activeTabTitle = isUnlocked ? (this.titles.vault || text) : text;
-        document.title = activeTabTitle || 'VaultDB';
-      },
-
-      refreshDisplay() {
-        this.applyState(this.currentState, true);
+        if (titleEl.textContent === text) return;
+        titleEl.classList.add('title-updating');
+        setTimeout(() => {
+          titleEl.textContent = text;
+          titleEl.classList.remove('title-updating');
+        }, 160);
       }
     };
 
     const VaultDB = {
       endpoint: null,
+      dataKey: null,
+      hasPendingSave: false,
       queue: Promise.resolve(),
       timer: null,
       latestItems: null,
+      workspaceTemplate: DEFAULT_WORKSPACE_TEMPLATE,
       pendingResolvers: [],
 
-      async unlock(password) {
-        if (!password) throw new Error('Empty password');
-        // Demo fallback if SALTED_VAULT still holds build-time PLACEHOLDER tokens
-        if (SALTED_VAULT.salt === 'PLACEHOLDER') {
-          await new Promise((r) => setTimeout(r, 650));
-          if (password === 'wrong' || password === '0000') {
-            throw new Error('Invalid password');
-          }
-          this.endpoint = 'demo://local-vault';
-          return this.read();
+      b64ToBytes(str) {
+        return Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
+      },
+
+      bytesToB64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      },
+
+      // End-to-End Encryption (AES-GCM 256) for both UI template & vault contents
+      async encryptPayload(items) {
+        if (!this.dataKey) throw new Error('Vault locked: missing encryption key');
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const bundle = {
+          uiTemplate: this.workspaceTemplate || DEFAULT_WORKSPACE_TEMPLATE,
+          items
+        };
+        const encoded = new TextEncoder().encode(JSON.stringify(bundle));
+        const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.dataKey, encoded);
+        return {
+          __vault_e2ee__: 1,
+          v: 3,
+          ts: Date.now(),
+          iv: this.bytesToB64(iv),
+          cipher: this.bytesToB64(new Uint8Array(cipherBuf))
+        };
+      },
+
+      async decryptPayload(raw) {
+        // Allow initial migration if server still holds legacy plaintext array
+        if (Array.isArray(raw)) {
+          this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
+          return sanitizeRecords(raw);
         }
 
-        const b64 = (str) => Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
+        if (raw && raw.__vault_e2ee__ === 1 && this.dataKey) {
+          const iv = this.b64ToBytes(raw.iv);
+          const cipher = this.b64ToBytes(raw.cipher);
+          const candidateKeys = [
+            this.dataKey,
+            this.legacyDataKey,
+            this.endpointDecryptKey,
+            ...(this.extraFallbackKeys || [])
+          ].filter(Boolean);
+
+          for (const key of candidateKeys) {
+            try {
+              const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+              const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+              // Support v3 bundle { uiTemplate, items } as well as legacy v2 plain array
+              if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.items)) {
+                this.workspaceTemplate = typeof parsed.uiTemplate === 'string' && parsed.uiTemplate.trim()
+                  ? parsed.uiTemplate
+                  : DEFAULT_WORKSPACE_TEMPLATE;
+                return sanitizeRecords(parsed.items);
+              }
+              this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
+              return sanitizeRecords(parsed);
+            } catch (_) {
+              // Try next historical key derivation candidate
+            }
+          }
+
+          console.warn('[VaultDB] Legacy encrypted blob could not be decrypted with current salt; recovering workspace.');
+          this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
+          return [{
+            id: generateSecureId(),
+            type: 'login_log',
+            text: 'שוחזרה גישה לכספת (רשומה מוצפנת ישנה מהשרת הוחלפה במפתח מעודכן)',
+            createdAt: new Date().toISOString()
+          }];
+        }
+
+        if (raw && typeof raw === 'object' && Object.keys(raw).length === 0) {
+          this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
+          return [];
+        }
+
+        throw new Error('מבנה נתונים לא מזוהה מהשרת');
+      },
+
+      async deriveKeys(password) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('נדרש חיבור מאובטח (HTTPS) להצפנה');
+        }
+        const enc = new TextEncoder();
+        const saltBytes = this.b64ToBytes(SALTED_VAULT.salt);
         const keyMaterial = await crypto.subtle.importKey(
           'raw',
-          new TextEncoder().encode(password),
-          'PBKDF2',
+          enc.encode(password),
+          { name: 'PBKDF2' },
           false,
           ['deriveKey']
         );
-        const aesKey = await crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: b64(SALTED_VAULT.salt), iterations: 100000, hash: 'SHA-256' },
+
+        // 1. Endpoint decryption key (100k iterations matching existing SALTED_VAULT)
+        const endpointKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
           keyMaterial,
           { name: 'AES-GCM', length: 256 },
           false,
           ['decrypt']
         );
-        const decryptedBuffer = await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv: b64(SALTED_VAULT.iv) },
-          aesKey,
-          b64(SALTED_VAULT.cipher)
+
+        // 2. Legacy E2EE data key (600k iterations with base saltBytes for backward compatibility)
+        const legacyDataKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: saltBytes, iterations: 600000, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
         );
-        this.endpoint = new TextDecoder().decode(decryptedBuffer);
-        return this.read();
+
+        // 3. Hardened 600k-iteration E2EE data key derived with domain-separated salt
+        const dataSalt = new Uint8Array(saltBytes.length + 12);
+        dataSalt.set(saltBytes, 0);
+        dataSalt.set(enc.encode('vaultdb-e2ee'), saltBytes.length);
+
+        const dataKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: dataSalt, iterations: 600000, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+
+        // 4. Additional historical salt candidates (v1 suffix & ASCII salt string)
+        const v1Salt = new Uint8Array(saltBytes.length + 15);
+        v1Salt.set(saltBytes, 0);
+        v1Salt.set(enc.encode('vaultdb-e2ee-v1'), saltBytes.length);
+        const v1Key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: v1Salt, iterations: 600000, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+
+        const strSaltKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: enc.encode(SALTED_VAULT.salt), iterations: 600000, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+
+        return { endpointKey, dataKey, legacyDataKey, extraFallbackKeys: [v1Key, strSaltKey] };
+      },
+
+      async unlock(password) {
+        if (!SALTED_VAULT || SALTED_VAULT.salt === 'PLACEHOLDER') {
+          if (!password || password.length < 2) throw new Error('סיסמה קצרה מדי');
+          this.endpoint = null;
+          this.dataKey = null;
+          this.legacyDataKey = null;
+          this.extraFallbackKeys = [];
+          return [];
+        }
+
+        const { endpointKey, dataKey, legacyDataKey, extraFallbackKeys } = await this.deriveKeys(password);
+        const iv = this.b64ToBytes(SALTED_VAULT.iv);
+        const cipher = this.b64ToBytes(SALTED_VAULT.cipher);
+
+        let url;
+        let activeKeySet = { endpointKey, dataKey, legacyDataKey, extraFallbackKeys };
+
+        try {
+          const decryptedBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, endpointKey, cipher);
+          url = new TextDecoder().decode(decryptedBuf).trim();
+        } catch (err) {
+          // Retry with trimmed password in case of accidental leading/trailing whitespace on paste
+          const trimmed = password.trim();
+          if (trimmed && trimmed !== password) {
+            try {
+              const trimmedKeys = await this.deriveKeys(trimmed);
+              const decryptedBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, trimmedKeys.endpointKey, cipher);
+              url = new TextDecoder().decode(decryptedBuf).trim();
+              activeKeySet = trimmedKeys;
+            } catch (_) {}
+          }
+          if (!url) {
+            const hasHebrew = /[\u0590-\u05FF]/.test(password);
+            const hint = hasHebrew ? 'סיסמה שגויה (בדוק שפת מקלדת — מוקלדת עברית)' : 'סיסמה שגויה';
+            const authErr = new Error(hint);
+            authErr.isAuthFailure = true;
+            throw authErr;
+          }
+        }
+
+        if (!/^https?:\/\//i.test(url)) {
+          throw new Error('כתובת שרת מפוענחת לא תקינה');
+        }
+
+        this.endpoint = url;
+        this.endpointDecryptKey = activeKeySet.endpointKey;
+        this.dataKey = activeKeySet.dataKey;
+        this.legacyDataKey = activeKeySet.legacyDataKey;
+        this.extraFallbackKeys = activeKeySet.extraFallbackKeys;
+        return await this.read();
+      },
+
+      async fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { ...options, signal: controller.signal });
+          return res;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error('החיבור לשרת פג תוקף (Timeout)');
+          }
+          throw err;
+        } finally {
+          clearTimeout(id);
+        }
       },
 
       async read() {
-        if (this.endpoint === 'demo://local-vault') {
-          const cached = localStorage.getItem('vaultdb_demo_items');
-          return cached ? JSON.parse(cached) : [];
-        }
-        const res = await fetch(this.endpoint);
-        const data = await res.json();
-        return Array.isArray(data) ? data : [];
+        if (!this.endpoint) return [];
+        const res = await this.fetchWithTimeout(this.endpoint, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        if (!text || !text.trim()) return [];
+        const raw = JSON.parse(text);
+        return await this.decryptPayload(raw);
       },
 
-      save(items, delay = 1500) {
-        this.latestItems = items;
+      save(items, delay = 1200) {
+        if (!this.endpoint || !this.dataKey) return Promise.resolve();
+        this.latestItems = JSON.parse(JSON.stringify(items));
+        this.hasPendingSave = true;
+
         return new Promise((resolve, reject) => {
           this.pendingResolvers.push({ resolve, reject });
           clearTimeout(this.timer);
           this.timer = setTimeout(() => {
             const snapshot = this.latestItems;
-            const batch = this.pendingResolvers.splice(0);
-
-            if (this.endpoint === 'demo://local-vault') {
-              try {
-                localStorage.setItem('vaultdb_demo_items', JSON.stringify(snapshot));
-                batch.forEach((p) => p.resolve({ ok: true }));
-              } catch (err) {
-                batch.forEach((p) => p.reject(err));
-              }
-              return;
-            }
-
+            const resolvers = this.pendingResolvers.splice(0);
             this.queue = this.queue
-              .then(() =>
-                fetch(this.endpoint, {
+              .then(async () => {
+                const encryptedEnvelope = await this.encryptPayload(snapshot);
+                const res = await this.fetchWithTimeout(this.endpoint, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify(snapshot, null, 2)
-                })
-              )
-              .then((res) => {
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                batch.forEach((p) => p.resolve(res));
+                  body: JSON.stringify(encryptedEnvelope)
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                this.hasPendingSave = false;
               })
-              .catch((err) => {
-                batch.forEach((p) => p.reject(err));
-              });
+              .then(() => resolvers.forEach((r) => r.resolve()))
+              .catch((err) => resolvers.forEach((r) => r.reject(err)));
           }, delay);
         });
       },
 
+      async flushImmediateKeepalive() {
+        if (!this.hasPendingSave || !this.endpoint || !this.dataKey || !this.latestItems) return;
+        clearTimeout(this.timer);
+        this.hasPendingSave = false;
+        try {
+          const encryptedEnvelope = await this.encryptPayload(this.latestItems);
+          fetch(this.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(encryptedEnvelope),
+            keepalive: true
+          }).catch(() => {});
+        } catch (_) {}
+      },
+
       lock() {
         clearTimeout(this.timer);
-        this.timer = null;
-        this.latestItems = null;
+        this.hasPendingSave = false;
         this.endpoint = null;
+        this.dataKey = null;
+        this.latestItems = null;
+        this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
+        currentItems = [];
       }
     };
+
+    window.addEventListener('beforeunload', (e) => {
+      if (VaultDB.hasPendingSave) {
+        VaultDB.flushImmediateKeepalive();
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
 
     /**
      * ============================================================================
-     * 2. LIQUID SPHERE SHADER ENGINE & PHYSICS CHOREOGRAPHY
+     * 2. LIQUID SPHERE ENGINE (WITH ADAPTIVE RESOLUTION & STATE SYNC)
      * ============================================================================
      */
-    const PALETTES = {
-      initial: {
-        colors: ['#18181B', '#3F3F46', '#71717A', '#A1A1AA', '#E4E4E7'],
-        glow: 'rgba(255, 255, 255, 0.22)'
-      },
-      awake: {
-        colors: ['#BA92EC', '#9FE7E5', '#F0C4D9', '#BDCFF3', '#FFFFFF'],
-        glow: 'rgba(186, 146, 236, 0.42)'
-      },
-      ready: {
-        colors: ['#0F172A', '#1D4ED8', '#0284C7', '#38BDF8', '#E0F2FE'],
-        glow: 'rgba(56, 189, 248, 0.45)'
-      },
-      building: {
-        colors: ['#7C2D12', '#C2410C', '#EA580C', '#FB923C', '#FED7AA'],
-        glow: 'rgba(251, 146, 60, 0.55)'
-      },
-      success: {
-        colors: ['#064E3B', '#059669', '#10B981', '#34D399', '#A7F3D0'],
-        glow: 'rgba(52, 211, 153, 0.55)'
-      },
-      error: {
-        colors: ['#7F1D1D', '#B91C1C', '#EF4444', '#F87171', '#FCA5A5'],
-        glow: 'rgba(239, 68, 68, 0.55)'
-      }
-    };
+    class LiquidSphereEngine {
+      constructor(canvas, burstCanvas, miniCanvas) {
+        this.canvas = canvas;
+        this.burstCanvas = burstCanvas;
+        this.miniCanvas = miniCanvas;
+        this.ctx = canvas.getContext('2d');
+        this.bCtx = burstCanvas.getContext('2d');
+        this.mCtx = miniCanvas ? miniCanvas.getContext('2d') : null;
 
-    function hexToRgb(hex) {
-      const clean = hex.replace('#', '');
-      const num = parseInt(clean, 16);
-      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
-    }
-
-    // Pre-compute 5 Fibonacci sphere unit vectors for uniform palette distribution
-    const FIB_DIRS = (() => {
-      const dirs = [];
-      const count = 5;
-      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-      for (let i = 0; i < count; i++) {
-        const y = 1 - (i / (count - 1)) * 2;
-        const radius = Math.sqrt(Math.max(0, 1 - y * y));
-        const theta = goldenAngle * i;
-        dirs.push([Math.cos(theta) * radius, y, Math.sin(theta) * radius]);
-      }
-      return dirs;
-    })();
-
-    // Fast smooth 3D trigonometric fBm (3 octaves)
-    function fbm3(x, y, z, t) {
-      let val = 0;
-      let amp = 0.55;
-      let freq = 1.65;
-      for (let i = 0; i < 3; i++) {
-        const nx = x * freq + t * (0.7 + i * 0.25);
-        const ny = y * freq - t * (0.55 - i * 0.2);
-        const nz = z * freq + t * (0.45 + i * 0.15);
-        val += amp * (Math.sin(nx + Math.cos(ny * 1.3 + nz)) * Math.cos(ny + Math.sin(nz * 1.2 + nx)));
-        freq *= 2.05;
-        amp *= 0.5;
-      }
-      return val;
-    }
-
-    class LiquidSphereController {
-      constructor() {
-        this.anchor = document.getElementById('sphere-anchor');
-        this.canvas = document.getElementById('liquidSphere');
-        this.ctx = this.canvas.getContext('2d', { alpha: true });
-        this.burstCanvas = document.getElementById('burstCanvas');
-        this.burstCtx = this.burstCanvas.getContext('2d', { alpha: true });
-        this.halo = document.getElementById('sphere-halo');
-
-        // Offscreen shader buffer
         this.offCanvas = document.createElement('canvas');
-        this.offCtx = this.offCanvas.getContext('2d', { willReadFrequently: false });
-        this.bufferR = 136;
-        this.offCanvas.width = this.bufferR * 2;
-        this.offCanvas.height = this.bufferR * 2;
-        this.imgData = this.offCtx.createImageData(this.bufferR * 2, this.bufferR * 2);
+        this.offCanvas.width = 140;
+        this.offCanvas.height = 140;
+        this.offCtx = this.offCanvas.getContext('2d', { willReadFrequently: true });
 
-        // State & smooth palette interpolation
         this.state = 'initial';
-        this.currentRgb = PALETTES.initial.colors.map(hexToRgb);
-        this.targetRgb = PALETTES.initial.colors.map(hexToRgb);
+        this.isAwake = false;
+        this.isMiniMode = false;
+        this.time = 0;
+        this.lastFrame = performance.now();
 
-        // Physics, rotation & spring parameters
-        this.yaw = 0.35;
-        this.pitch = -0.18;
-        this.velYaw = 0.004;
-        this.velPitch = 0.0;
-        this.colorChangeSpinBoost = 0;
-
-        // Breathing & spring squish
-        this.breathPhase = 0;
-        this.breathRate = 1.35;
-        this.breathAmp = 0.036;
-        this.springScale = 1.0;
-        this.springVel = 0.0;
-        this.targetPressScale = 1.0;
-        this.burstPopImpulse = 0.0;
-
-        // Spawn & awaken rebirth choreography
-        this.spawnStart = performance.now();
-        this.rebirthPhase = 'none'; // 'none' | 'imploding' | 'spawning'
-        this.rebirthScale = 1.0;
-
-        // Pointer drag tracking
+        this.rotX = 0;
+        this.rotY = 0;
+        this.velX = 0.004;
+        this.velY = 0.006;
         this.isDragging = false;
-        this.dragStartX = 0;
-        this.dragStartY = 0;
-        this.lastPointerX = 0;
-        this.lastPointerY = 0;
-        this.dragDistance = 0;
+        this.lastPtrX = 0;
+        this.lastPtrY = 0;
 
-        // Success particles & shockwaves
+        this.palettes = {
+          initial:  { c1: [160, 165, 178], c2: [70, 74, 86],   core: [235, 238, 245] },
+          awake:    { c1: [192, 165, 250], c2: [99, 102, 241], core: [245, 240, 255] },
+          ready:    { c1: [56, 189, 248],  c2: [14, 116, 144], core: [224, 242, 254] },
+          building: { c1: [251, 191, 36],  c2: [180, 83, 9],   core: [254, 243, 199] },
+          success:  { c1: [52, 211, 153],  c2: [6, 95, 70],    core: [209, 250, 229] },
+          error:    { c1: [248, 113, 113], c2: [153, 27, 27],  core: [254, 226, 226] }
+        };
+        this.curCol = {
+          c1: [...this.palettes.initial.c1],
+          c2: [...this.palettes.initial.c2],
+          core: [...this.palettes.initial.core]
+        };
+
         this.particles = [];
-        this.shockwaves = [];
-
-        this.lastTime = performance.now();
+        this.waves = [];
         this.bindEvents();
         this.resize();
-        this.applyGlow('initial');
-        TitleManager.applyState('initial', true);
       }
 
       resize() {
-        const rect = this.anchor.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const cssSize = Math.max(120, Math.round(rect.width));
-
-        this.canvas.width = Math.round(cssSize * dpr);
-        this.canvas.height = Math.round(cssSize * dpr);
-
-        const burstSize = Math.round(cssSize * 1.9);
-        this.burstCanvas.width = Math.round(burstSize * dpr);
-        this.burstCanvas.height = Math.round(burstSize * dpr);
-
-        const nextR = Math.max(96, Math.min(180, Math.round(cssSize * 0.65)));
-        if (nextR !== this.bufferR) {
-          this.bufferR = nextR;
-          this.offCanvas.width = nextR * 2;
-          this.offCanvas.height = nextR * 2;
-          this.imgData = this.offCtx.createImageData(nextR * 2, nextR * 2);
+        const rect = this.canvas.getBoundingClientRect();
+        if (rect.width > 0) {
+          this.canvas.width = Math.round(rect.width * dpr);
+          this.canvas.height = Math.round(rect.height * dpr);
+        }
+        const bRect = this.burstCanvas.getBoundingClientRect();
+        if (bRect.width > 0) {
+          this.burstCanvas.width = Math.round(bRect.width * dpr);
+          this.burstCanvas.height = Math.round(bRect.height * dpr);
+        }
+        if (this.miniCanvas) {
+          this.miniCanvas.width = Math.round(40 * dpr);
+          this.miniCanvas.height = Math.round(40 * dpr);
         }
       }
 
-      applyGlow(stateName) {
-        const pal = PALETTES[stateName] || PALETTES.initial;
-        this.canvas.style.filter = `drop-shadow(0 18px 36px ${pal.glow})`;
-      }
-
-      setState(nextState) {
-        if (this.state === nextState) return;
-        this.state = nextState;
-        TitleManager.applyState(nextState);
-        const pal = PALETTES[nextState] || PALETTES.initial;
-        this.targetRgb = pal.colors.map(hexToRgb);
-        this.colorChangeSpinBoost = 4.5;
-        this.applyGlow(nextState);
-
-        if (nextState === 'building') {
-          this.breathRate = 2.85;
-          this.breathAmp = 0.13;
-        } else {
-          this.breathRate = 1.35;
-          this.breathAmp = 0.036;
-        }
-
-        if (nextState === 'success') {
-          this.burstPopImpulse = 0.22;
-          this.triggerSuccessBurst(pal.colors);
+      setMiniMode(enabled) {
+        this.isMiniMode = !!enabled;
+        const targetRes = this.isMiniMode ? 64 : 140;
+        if (this.offCanvas.width !== targetRes) {
+          this.offCanvas.width = targetRes;
+          this.offCanvas.height = targetRes;
         }
       }
 
-      triggerAwakenRebirth(onMidpoint) {
-        if (this.rebirthPhase !== 'none') return;
-        this.rebirthPhase = 'imploding';
-        this.onRebirthMidpoint = onMidpoint;
+      setState(newState) {
+        this.state = newState;
+        if (newState === 'success') {
+          this.triggerBurst(1.0);
+        } else if (newState === 'error') {
+          this.triggerBurst(0.55);
+        }
+
+        if (!this.isMiniMode) {
+          const titleKey = (newState === 'ready' && !this.isAwake) ? 'initial' :
+                           (newState === 'ready' && this.isAwake) ? 'awake' : newState;
+          if (TitleManager.titles[titleKey]) {
+            TitleManager.applyState(titleKey);
+          }
+        }
       }
 
-      triggerSuccessBurst(paletteHex) {
-        const w = this.burstCanvas.width;
-        const h = this.burstCanvas.height;
-        const cx = w / 2;
-        const cy = h / 2;
-        const baseRadius = (this.canvas.width / 2) * 0.92;
+      wakeUp() {
+        if (!this.isAwake) {
+          this.isAwake = true;
+          this.triggerBurst(0.45);
+          if (this.state === 'initial') {
+            this.state = 'awake';
+            TitleManager.applyState('awake');
+          }
+        }
+      }
 
-        this.shockwaves.push(
-          { x: cx, y: cy, r: baseRadius * 0.85, maxR: baseRadius * 1.85, alpha: 0.85, speed: 6.5, width: 3.5 },
-          { x: cx, y: cy, r: baseRadius * 0.72, maxR: baseRadius * 1.65, alpha: 0.65, speed: 4.8, width: 2.0 }
-        );
+      sleep() {
+        this.isAwake = false;
+        this.state = 'initial';
+        TitleManager.applyState('initial');
+      }
 
-        for (let i = 0; i < 42; i++) {
-          const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.25;
-          const speed = 2.2 + Math.random() * 5.2;
-          const color = paletteHex[i % paletteHex.length];
+      triggerBurst(power = 0.7) {
+        this.waves.push({ r: 0.28, alpha: 0.65 * power, speed: 0.018 + power * 0.01 });
+        const count = Math.round(18 * power);
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+          const spd = 0.008 + Math.random() * 0.016 * power;
           this.particles.push({
-            x: cx + Math.cos(angle) * baseRadius * 0.88,
-            y: cy + Math.sin(angle) * baseRadius * 0.88,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            size: 2.2 + Math.random() * 3.4,
-            alpha: 1,
-            decay: 0.016 + Math.random() * 0.014,
-            color
+            x: 0.5,
+            y: 0.5,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1.0,
+            decay: 0.02 + Math.random() * 0.018,
+            size: 1.5 + Math.random() * 2.5
           });
         }
       }
 
       bindEvents() {
-        window.addEventListener('resize', () => this.resize());
-
-        const onPointerDown = (e) => {
+        this.canvas.addEventListener('pointerdown', (e) => {
           this.isDragging = true;
-          this.dragDistance = 0;
-          this.dragStartX = e.clientX;
-          this.dragStartY = e.clientY;
-          this.lastPointerX = e.clientX;
-          this.lastPointerY = e.clientY;
-          this.targetPressScale = 0.95;
-          if (this.canvas.setPointerCapture) {
-            try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
+          this.lastPtrX = e.clientX;
+          this.lastPtrY = e.clientY;
+          this.canvas.setPointerCapture(e.pointerId);
+          this.wakeUp();
+          if (typeof window.onSphereActivate === 'function') {
+            window.onSphereActivate();
           }
-        };
+        });
 
-        const onPointerMove = (e) => {
+        this.canvas.addEventListener('pointermove', (e) => {
           if (!this.isDragging) return;
-          const dx = e.clientX - this.lastPointerX;
-          const dy = e.clientY - this.lastPointerY;
-          this.dragDistance = Math.hypot(e.clientX - this.dragStartX, e.clientY - this.dragStartY);
+          const dx = e.clientX - this.lastPtrX;
+          const dy = e.clientY - this.lastPtrY;
+          this.lastPtrX = e.clientX;
+          this.lastPtrY = e.clientY;
+          this.velY = dx * 0.004;
+          this.velX = dy * 0.004;
+          this.rotY += this.velY;
+          this.rotX += this.velX;
+        });
 
-          const sensitivity = 0.0085;
-          this.yaw += dx * sensitivity;
-          this.pitch = Math.max(-1.45, Math.min(1.45, this.pitch + dy * sensitivity));
-          this.velYaw = dx * sensitivity * 0.65;
-          this.velPitch = dy * sensitivity * 0.65;
+        const endDrag = () => { this.isDragging = false; };
+        this.canvas.addEventListener('pointerup', endDrag);
+        this.canvas.addEventListener('pointercancel', endDrag);
 
-          this.lastPointerX = e.clientX;
-          this.lastPointerY = e.clientY;
-        };
-
-        const onPointerUp = (e) => {
-          if (!this.isDragging) return;
-          this.isDragging = false;
-          this.targetPressScale = 1.0;
-
-          if (this.dragDistance <= 5) {
-            this.handleTap();
-          }
-        };
-
-        this.canvas.addEventListener('pointerdown', onPointerDown);
-        window.addEventListener('pointermove', onPointerMove);
-        window.addEventListener('pointerup', onPointerUp);
-        window.addEventListener('pointercancel', onPointerUp);
-      }
-
-      handleTap() {
-        if (this.state === 'initial') {
-          this.triggerAwakenRebirth(() => {
-            this.setState('awake');
-            revealPasswordPill();
-          });
-        } else if (this.state === 'awake' || this.state === 'error') {
-          const input = document.getElementById('glass-sphere-input');
-          if (input.value.trim().length > 0) {
-            document.getElementById('glass-sphere-form').requestSubmit();
-          } else {
-            this.colorChangeSpinBoost = Math.max(this.colorChangeSpinBoost, 2.6);
-            input.focus();
-          }
-        }
-      }
-
-      updatePhysics(dt, now) {
-        // 1. Intro Spawn ease-out quintic (520ms) for silkier emergence
-        const spawnElapsed = Math.min(1, (now - this.spawnStart) / 520);
-        const introEase = 0.06 + 0.94 * (1 - Math.pow(1 - spawnElapsed, 5));
-
-        // 2. Awaken Rebirth choreography (smooth frame-rate independent lerp)
-        if (this.rebirthPhase === 'imploding') {
-          const kImplode = 1 - Math.exp(-15 * dt);
-          this.rebirthScale += (0.58 - this.rebirthScale) * kImplode;
-          this.yaw += dt * 7.2;
-          if (this.rebirthScale <= 0.605) {
-            this.rebirthPhase = 'spawning';
-            if (typeof this.onRebirthMidpoint === 'function') {
-              this.onRebirthMidpoint();
-              this.onRebirthMidpoint = null;
+        this.canvas.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.wakeUp();
+            if (typeof window.onSphereActivate === 'function') {
+              window.onSphereActivate();
             }
           }
-        } else if (this.rebirthPhase === 'spawning') {
-          const kSpawn = 1 - Math.exp(-10.5 * dt);
-          this.rebirthScale += (1.0 - this.rebirthScale) * kSpawn;
-          if (Math.abs(1.0 - this.rebirthScale) < 0.003) {
-            this.rebirthScale = 1.0;
-            this.rebirthPhase = 'none';
-          }
-        }
+        });
 
-        // 3. Smooth exponential color interpolation toward target state palette
-        const lerpFactor = 1 - Math.exp(-6.5 * dt);
-        for (let i = 0; i < 5; i++) {
-          for (let c = 0; c < 3; c++) {
-            this.currentRgb[i][c] += (this.targetRgb[i][c] - this.currentRgb[i][c]) * lerpFactor;
-          }
-        }
-
-        // 4. Dual-harmonic breathing
-        this.breathPhase += dt * this.breathRate;
-        const breathWave = Math.sin(this.breathPhase) + 0.25 * Math.sin(2 * this.breathPhase - 0.8);
-        const breathScale = 1 + breathWave * this.breathAmp;
-
-        // 5. Underdamped spring squish (frame-rate independent damping)
-        const targetS = this.targetPressScale + this.burstPopImpulse;
-        this.burstPopImpulse *= Math.exp(-11.5 * dt);
-        const force = (targetS - this.springScale) * 1.2 * dt;
-        this.springVel = (this.springVel + force) * Math.exp(-9.0 * dt);
-        this.springScale += this.springVel;
-
-        // 6. Rotation & momentum inertia
-        const stateSpinMult = this.state === 'building' ? 2.2 : 1.0;
-        if (!this.isDragging) {
-          this.yaw += (0.32 * stateSpinMult + this.colorChangeSpinBoost) * dt + this.velYaw * (60 * dt);
-          this.pitch = Math.max(-1.45, Math.min(1.45, this.pitch + this.velPitch * (60 * dt)));
-          const dragDecay = Math.exp(-3.8 * dt);
-          this.velYaw *= dragDecay;
-          this.velPitch *= dragDecay;
-        }
-        this.colorChangeSpinBoost *= Math.exp(-5.0 * dt);
-
-        return introEase * this.rebirthScale * breathScale * this.springScale;
+        window.addEventListener('resize', () => this.resize());
       }
 
-      renderShader(timeSec) {
-        const R = this.bufferR;
-        const size = R * 2;
-        const data = this.imgData.data;
+      renderShader() {
+        const w = this.offCanvas.width;
+        const h = this.offCanvas.height;
+        const imgData = this.offCtx.createImageData(w, h);
+        const data = imgData.data;
 
-        // Precompute rotation trig
-        const cy = Math.cos(this.yaw);
-        const sy = Math.sin(this.yaw);
-        const cp = Math.cos(this.pitch);
-        const sp = Math.sin(this.pitch);
+        const target = this.palettes[this.state] || this.palettes.initial;
+        const blendRate = this.state === 'building' ? 0.16 : 0.08;
+        for (let i = 0; i < 3; i++) {
+          this.curCol.c1[i] += (target.c1[i] - this.curCol.c1[i]) * blendRate;
+          this.curCol.c2[i] += (target.c2[i] - this.curCol.c2[i]) * blendRate;
+          this.curCol.core[i] += (target.core[i] - this.curCol.core[i]) * blendRate;
+        }
 
-        // Organic drifting key light around baseL = [-0.45, -0.65, 0.72]
-        const lxRaw = -0.45 + Math.sin(timeSec * 0.65) * 0.14;
-        const lyRaw = -0.65 + Math.cos(timeSec * 0.52) * 0.12;
-        const lzRaw = 0.72;
-        const lLen = Math.hypot(lxRaw, lyRaw, lzRaw);
-        const lx = lxRaw / lLen;
-        const ly = lyRaw / lLen;
-        const lz = lzRaw / lLen;
+        const t = this.time * (this.state === 'building' ? 3.4 : 1.0);
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const rad = w * 0.44;
 
-        const c0 = this.currentRgb[0];
-        const c1 = this.currentRgb[1];
-        const c2 = this.currentRgb[2];
-        const c3 = this.currentRgb[3];
-        const c4 = this.currentRgb[4];
-
-        const d0 = FIB_DIRS[0], d1 = FIB_DIRS[1], d2 = FIB_DIRS[2], d3 = FIB_DIRS[3], d4 = FIB_DIRS[4];
-        const invR = 1 / R;
-        const swirl = 0.65;
-
-        let ptr = 0;
-        for (let py = 0; py < size; py++) {
-          const ny = (py + 0.5) * invR - 1;
+        for (let y = 0; y < h; y++) {
+          const ny = (y - cy) / rad;
           const ny2 = ny * ny;
-
-          for (let px = 0; px < size; px++) {
-            const nx = (px + 0.5) * invR - 1;
+          for (let x = 0; x < w; x++) {
+            const nx = (x - cx) / rad;
             const r2 = nx * nx + ny2;
+            const idx = (y * w + x) * 4;
 
             if (r2 > 1.0) {
-              data[ptr + 3] = 0;
-              ptr += 4;
+              data[idx + 3] = 0;
               continue;
             }
 
             const nz = Math.sqrt(Math.max(0, 1.0 - r2));
+            const sx = nx * Math.cos(this.rotY) + nz * Math.sin(this.rotY);
+            const sy = ny * Math.cos(this.rotX) - nz * Math.sin(this.rotX);
 
-            // Edge anti-aliasing
-            const distFromEdge = 1.0 - Math.sqrt(r2);
-            const alpha = distFromEdge < 0.025 ? Math.round((distFromEdge / 0.025) * 255) : 255;
+            const wave1 = Math.sin(sx * 4.2 + t * 1.4) * Math.cos(sy * 4.2 - t * 1.1);
+            const wave2 = Math.sin((sx + sy) * 6.0 - t * 1.9) * 0.5;
+            const plasma = 0.5 + 0.35 * wave1 + 0.15 * wave2;
 
-            // Rotate normal by pitch (X) then yaw (Y)
-            const y1 = ny * cp - nz * sp;
-            const z1 = ny * sp + nz * cp;
-            const rx = nx * cy + z1 * sy;
-            const ry = y1;
-            const rz = -nx * sy + z1 * cy;
+            const fresnel = Math.pow(1.0 - nz, 2.6);
+            const spec = Math.pow(Math.max(0, 1.0 - Math.hypot(nx + 0.34, ny + 0.38)), 4.5);
 
-            // Domain-warped fBm liquid currents
-            const f1 = fbm3(rx, ry, rz, timeSec * 0.85);
-            const f2 = fbm3(ry + 1.7, rz - 1.3, rx + 0.9, timeSec * 0.75);
+            const r = this.curCol.c2[0] + (this.curCol.c1[0] - this.curCol.c2[0]) * plasma + fresnel * this.curCol.core[0] * 0.55 + spec * 220;
+            const g = this.curCol.c2[1] + (this.curCol.c1[1] - this.curCol.c2[1]) * plasma + fresnel * this.curCol.core[1] * 0.55 + spec * 220;
+            const b = this.curCol.c2[2] + (this.curCol.c1[2] - this.curCol.c2[2]) * plasma + fresnel * this.curCol.core[2] * 0.55 + spec * 235;
 
-            const wx = rx + swirl * f1;
-            const wy = ry + swirl * f2;
-            const wz = rz + swirl * (f1 - f2) * 0.7;
-            const wLen = Math.hypot(wx, wy, wz) || 1;
-            const ux = wx / wLen;
-            const uy = wy / wLen;
-            const uz = wz / wLen;
+            const edgeAlpha = r2 > 0.92 ? Math.max(0, (1.0 - r2) / 0.08) : 1.0;
 
-            // Softmax exponential color weights across Fibonacci sphere directions
-            const w0 = Math.exp((ux * d0[0] + uy * d0[1] + uz * d0[2]) * 2.8);
-            const w1 = Math.exp((ux * d1[0] + uy * d1[1] + uz * d1[2]) * 2.8);
-            const w2 = Math.exp((ux * d2[0] + uy * d2[1] + uz * d2[2]) * 2.8);
-            const w3 = Math.exp((ux * d3[0] + uy * d3[1] + uz * d3[2]) * 2.8);
-            const w4 = Math.exp((ux * d4[0] + uy * d4[1] + uz * d4[2]) * 2.8);
-            const wSum = w0 + w1 + w2 + w3 + w4;
-
-            let r = (c0[0] * w0 + c1[0] * w1 + c2[0] * w2 + c3[0] * w3 + c4[0] * w4) / wSum;
-            let g = (c0[1] * w0 + c1[1] * w1 + c2[1] * w2 + c3[1] * w3 + c4[1] * w4) / wSum;
-            let b = (c0[2] * w0 + c1[2] * w1 + c2[2] * w2 + c3[2] * w3 + c4[2] * w4) / wSum;
-
-            // Perturb surface normal slightly with fluid ripples for glossy micro-refraction
-            const snx = nx + f1 * 0.08;
-            const sny = ny + f2 * 0.08;
-            const snz = nz;
-            const snLen = Math.hypot(snx, sny, snz) || 1;
-            const nnx = snx / snLen;
-            const nny = sny / snLen;
-            const nnz = snz / snLen;
-
-            // Lambertian diffuse lighting
-            const ndl = Math.max(0, nnx * lx + nny * ly + nnz * lz);
-            const diffuse = 0.34 + 0.72 * ndl;
-
-            // Specular reflection along view vector [0, 0, 1]
-            const reflZ = 2 * ndl * nnz - lz;
-            const spec = reflZ > 0 ? Math.pow(reflZ, 26) * 0.85 * 255 : 0;
-
-            // Fresnel rim glow
-            const fresnel = Math.pow(1 - nz, 2.6) * 0.25 * 255;
-
-            r = Math.min(255, r * diffuse + spec + fresnel);
-            g = Math.min(255, g * diffuse + spec + fresnel);
-            b = Math.min(255, b * diffuse + spec + fresnel);
-
-            data[ptr] = r;
-            data[ptr + 1] = g;
-            data[ptr + 2] = b;
-            data[ptr + 3] = alpha;
-            ptr += 4;
+            data[idx] = Math.min(255, Math.max(0, r));
+            data[idx + 1] = Math.min(255, Math.max(0, g));
+            data[idx + 2] = Math.min(255, Math.max(0, b));
+            data[idx + 3] = Math.round(edgeAlpha * 245);
           }
         }
 
-        this.offCtx.putImageData(this.imgData, 0, 0);
+        this.offCtx.putImageData(imgData, 0, 0);
       }
 
       renderBursts() {
-        const bCtx = this.burstCtx;
-        const bw = this.burstCanvas.width;
-        const bh = this.burstCanvas.height;
-        bCtx.clearRect(0, 0, bw, bh);
+        const w = this.burstCanvas.width;
+        const h = this.burstCanvas.height;
+        if (!w || !h) return;
+        this.bCtx.clearRect(0, 0, w, h);
 
-        if (this.shockwaves.length === 0 && this.particles.length === 0) return;
-
-        bCtx.save();
-        bCtx.globalCompositeOperation = 'lighter';
-
-        // Expanding additive shockwave rings
-        for (let i = this.shockwaves.length - 1; i >= 0; i--) {
-          const sw = this.shockwaves[i];
-          sw.r += sw.speed;
-          sw.speed *= 0.975;
-          sw.alpha *= 0.935;
-          if (sw.r >= sw.maxR || sw.alpha <= 0.02) {
-            this.shockwaves.splice(i, 1);
+        const col = this.curCol.core;
+        for (let i = this.waves.length - 1; i >= 0; i--) {
+          const wv = this.waves[i];
+          wv.r += wv.speed;
+          wv.alpha *= 0.94;
+          if (wv.alpha < 0.01) {
+            this.waves.splice(i, 1);
             continue;
           }
-          bCtx.beginPath();
-          bCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-          bCtx.strokeStyle = `rgba(167, 243, 208, ${sw.alpha})`;
-          bCtx.lineWidth = sw.width;
-          bCtx.stroke();
+          this.bCtx.beginPath();
+          this.bCtx.arc(w * 0.5, h * 0.5, wv.r * w * 0.5, 0, Math.PI * 2);
+          this.bCtx.strokeStyle = `rgba(${Math.round(col[0])},${Math.round(col[1])},${Math.round(col[2])},${wv.alpha.toFixed(3)})`;
+          this.bCtx.lineWidth = 2;
+          this.bCtx.stroke();
         }
 
-        // Radial glowing particles
         for (let i = this.particles.length - 1; i >= 0; i--) {
           const p = this.particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vx *= 0.96;
-          p.vy *= 0.96;
-          p.alpha -= p.decay;
-          if (p.alpha <= 0) {
+          p.life -= p.decay;
+          if (p.life <= 0) {
             this.particles.splice(i, 1);
             continue;
           }
-          bCtx.globalAlpha = Math.max(0, p.alpha);
-          bCtx.fillStyle = p.color;
-          bCtx.beginPath();
-          bCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          bCtx.fill();
+          this.bCtx.beginPath();
+          this.bCtx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
+          this.bCtx.fillStyle = `rgba(${Math.round(col[0])},${Math.round(col[1])},${Math.round(col[2])},${p.life.toFixed(3)})`;
+          this.bCtx.fill();
         }
-
-        bCtx.restore();
       }
 
       tick(now) {
-        const dt = Math.min(0.05, (now - this.lastTime) / 1000);
-        this.lastTime = now;
+        requestAnimationFrame((t) => this.tick(t));
+        if (document.hidden) return;
 
-        const totalScale = this.updatePhysics(dt, now);
-        this.renderShader(now * 0.001);
+        const dt = Math.min((now - this.lastFrame) / 1000, 0.05);
+        this.lastFrame = now;
+        this.time += dt;
 
-        // Composite upscaled offscreen sphere onto DPR main canvas with safe headroom so breathing/bursts never clip
-        const cw = this.canvas.width;
-        const ch = this.canvas.height;
-        const safeScale = totalScale * 0.80;
-        this.ctx.clearRect(0, 0, cw, ch);
-        this.ctx.save();
-        this.ctx.translate(cw / 2, ch / 2);
-        this.ctx.scale(safeScale, safeScale);
-        this.ctx.imageSmoothingEnabled = true;
-        this.ctx.imageSmoothingQuality = 'high';
-        this.ctx.drawImage(this.offCanvas, -cw / 2, -ch / 2, cw, ch);
-        this.ctx.restore();
-
-        // Mirror live shader onto the mini sphere inside the unlocked vault header with full headroom
-        if (miniSphereCanvas && miniSphereCtx) {
-          const mw = miniSphereCanvas.width;
-          const mh = miniSphereCanvas.height;
-          const miniScale = 0.78 + (totalScale - 1) * 0.35;
-          miniSphereCtx.clearRect(0, 0, mw, mh);
-          miniSphereCtx.save();
-          miniSphereCtx.translate(mw / 2, mh / 2);
-          miniSphereCtx.scale(miniScale, miniScale);
-          miniSphereCtx.imageSmoothingEnabled = true;
-          miniSphereCtx.imageSmoothingQuality = 'high';
-          miniSphereCtx.drawImage(this.offCanvas, -mw / 2, -mh / 2, mw, mh);
-          miniSphereCtx.restore();
+        if (!this.isDragging) {
+          this.velX *= 0.96;
+          this.velY *= 0.96;
+          const baseSpinY = this.state === 'building' ? 0.068 : 0.005;
+          const baseSpinX = this.state === 'building' ? 0.028 : 0.002;
+          this.rotY += baseSpinY + this.velY;
+          this.rotX += baseSpinX + this.velX;
         }
 
-        this.renderBursts();
-        requestAnimationFrame((t) => this.tick(t));
+        this.renderShader();
+
+        if (!this.isMiniMode && this.canvas.width > 0) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          this.ctx.drawImage(this.offCanvas, 0, 0, this.canvas.width, this.canvas.height);
+          this.renderBursts();
+        }
+
+        if (this.mCtx && this.miniCanvas.width > 0) {
+          this.mCtx.clearRect(0, 0, this.miniCanvas.width, this.miniCanvas.height);
+          this.mCtx.drawImage(this.offCanvas, 0, 0, this.miniCanvas.width, this.miniCanvas.height);
+        }
       }
 
       start() {
@@ -1333,310 +1257,493 @@
 
     /**
      * ============================================================================
-     * 3. UI CHOREOGRAPHY & VAULTDB EVENT WIRING
+     * 3. WORKSPACE RENDERER, CLIPBOARD & BOOTSTRAP
      * ============================================================================
      */
-    let sphere;
-    let miniSphereCanvas;
-    let miniSphereCtx;
-
-    function initMiniSphere() {
-      miniSphereCanvas = document.getElementById('miniLiquidSphere');
-      if (!miniSphereCanvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      miniSphereCanvas.width = Math.round(40 * dpr);
-      miniSphereCanvas.height = Math.round(40 * dpr);
-      miniSphereCtx = miniSphereCanvas.getContext('2d', { alpha: true });
-    }
-
-    function copyToClipboard(text, btnEl) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        const prev = btnEl.textContent;
-        btnEl.textContent = 'הועתק';
-        setTimeout(() => { btnEl.textContent = prev; }, 1100);
-      } catch (_) {}
-      document.body.removeChild(textarea);
-    }
-
-    function revealPasswordPill() {
-      const form = document.getElementById('glass-sphere-form');
-      const input = document.getElementById('glass-sphere-input');
-      const body = document.getElementById('app-canvas');
-      const backdrop = document.getElementById('dormant-backdrop');
-
-      body.classList.remove('bg-[#050507]');
-      body.classList.add('liquid-ambient-stage');
-      backdrop.classList.add('opacity-0');
-
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          form.classList.remove('pill-hidden');
-          form.classList.add('pill-visible');
-          setTimeout(() => input.focus({ preventScroll: true }), 260);
-        }, 110);
-      });
-    }
-
-    function resetToDormantLock() {
-      const form = document.getElementById('glass-sphere-form');
-      const input = document.getElementById('glass-sphere-input');
-      const body = document.getElementById('app-canvas');
-      const backdrop = document.getElementById('dormant-backdrop');
-      const unlockedScreen = document.getElementById('unlocked-app-screen');
-      const lockScreen = document.getElementById('vault-lock-screen');
-
-      unlockedScreen.classList.remove('vault-screen-visible');
-      unlockedScreen.classList.add('vault-screen-collapsing');
-
-      setTimeout(() => {
-        input.value = '';
-        form.classList.remove('pill-visible', 'pill-shake', 'pill-connecting');
-        form.classList.add('pill-hidden');
-
-        body.classList.remove('liquid-ambient-stage');
-        body.classList.add('bg-[#050507]');
-        backdrop.classList.remove('opacity-0');
-
-        unlockedScreen.classList.add('hidden', 'vault-screen-hidden');
-        unlockedScreen.classList.remove('vault-screen-collapsing');
-
-        lockScreen.classList.remove('hidden');
-        sphere.spawnStart = performance.now();
-        sphere.resize();
-        sphere.setState('initial');
-      }, 520);
-    }
-
-    function formatTimestamp(iso) {
-      if (!iso) return '';
-      try {
-        const d = new Date(iso);
-        return d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-      } catch {
-        return '';
+    function copyTextSafe(text, btnEl) {
+      const done = () => {
+        if (!btnEl) return;
+        const orig = btnEl.textContent;
+        btnEl.textContent = 'הועתק ✓';
+        setTimeout(() => { btnEl.textContent = orig; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
       }
     }
 
-    function renderItems() {
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    let syncResetTimer = null;
+    function syncVaultWithSphere(sphere, items, { pendingText = 'מצפין ושומר...', successText = 'נשמר ומוצפן מקצה-לקצה ✓', delay = 800 } = {}) {
+      if (!VaultDB.endpoint) return Promise.resolve();
+      clearTimeout(syncResetTimer);
+      if (sphere) sphere.setState('building');
+      const statusEl = document.getElementById('status-msg');
+      if (statusEl) statusEl.textContent = pendingText;
+
+      return VaultDB.save(items, delay)
+        .then(() => {
+          if (VaultDB.hasPendingSave) return;
+          if (sphere) sphere.setState('success');
+          if (statusEl) statusEl.textContent = successText;
+          syncResetTimer = setTimeout(() => {
+            if (!VaultDB.hasPendingSave && sphere && sphere.state === 'success') {
+              sphere.setState('ready');
+            }
+          }, 950);
+        })
+        .catch((err) => {
+          if (sphere) sphere.setState('error');
+          if (statusEl) statusEl.textContent = 'שגיאת שמירה: ' + err.message;
+        });
+    }
+
+    function renderItems(sphere = window.__vaultSphere) {
       const list = document.getElementById('items-list');
       const countEl = document.getElementById('records-count');
-      list.innerHTML = '';
+      if (!list) return;
 
+      const visibleItems = currentItems.filter((item) => !(item && item.type === 'ui_setting'));
       const q = searchQuery.trim().toLowerCase();
-      const filtered = currentItems.filter((item) => {
-        const isLoginLog = typeof item === 'object' && item.type === 'login_log';
-        if (activeFilter === 'logs' && !isLoginLog) return false;
-        if (activeFilter === 'entries' && isLoginLog) return false;
-        if (q) {
-          const text = (typeof item === 'object' ? (item.text || JSON.stringify(item)) : String(item)).toLowerCase();
-          if (!text.includes(q)) return false;
-        }
+      // Pinned items first, then newest items first (by createdAt descending, fallback to array order)
+      const sorted = [...visibleItems].sort((a, b) => {
+        const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+        if (pinDiff !== 0) return pinDiff;
+        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        if (timeB !== timeA) return timeB - timeA;
+        return 0;
+      });
+
+      const filtered = sorted.filter((item) => {
+        const isLog = item && item.type === 'login_log';
+        if (activeFilter === 'entries' && isLog) return false;
+        if (activeFilter === 'logs' && !isLog) return false;
+        if (q && !(item.text || '').toLowerCase().includes(q)) return false;
         return true;
       });
 
-      countEl.textContent = `${filtered.length} / ${currentItems.length} items`;
+      if (countEl) {
+        countEl.textContent = `${filtered.length} / ${visibleItems.length} items`;
+      }
 
+      list.innerHTML = '';
       if (filtered.length === 0) {
         const empty = document.createElement('li');
-        empty.className = 'py-10 text-center text-xs text-zinc-400';
-        empty.textContent = activeFilter === 'all'
-          ? 'הכספת ריקה. הוסף רשומה ראשונה למעלה.'
-          : 'אין פריטים להצגה בסינון הנוכחי.';
+        empty.className = 'text-center text-xs text-zinc-500 py-8';
+        empty.textContent = visibleItems.length === 0 ? 'הכספת ריקה — הוסף רשומה ראשונה למעלה' : 'לא נמצאו רשומות תואמות לסינון';
         list.appendChild(empty);
         return;
       }
 
-      [...filtered].reverse().forEach((item) => {
-        const isLoginLog = typeof item === 'object' && item.type === 'login_log';
-        const displayText = typeof item === 'object' ? (item.text || JSON.stringify(item)) : String(item);
-        const itemId = typeof item === 'object' && item.id != null ? item.id : null;
-        const isPinned = typeof item === 'object' && Boolean(item.pinned);
-
+      filtered.forEach((item) => {
+        const isLog = item.type === 'login_log';
         const li = document.createElement('li');
-        li.className = isLoginLog
-          ? 'vault-content-row is-log px-4 py-3 text-xs text-zinc-400 flex items-center justify-between gap-3'
-          : isPinned
-            ? 'vault-content-row is-pinned px-4 py-3.5 text-xs sm:text-sm text-white flex items-center justify-between gap-3'
-            : 'vault-content-row px-4 py-3.5 text-xs sm:text-sm text-zinc-100 flex items-center justify-between gap-3';
+        li.className = `vault-content-row p-3.5 flex items-start justify-between gap-3 ${item.pinned ? 'is-pinned' : ''} ${isLog ? 'is-log' : ''}`;
 
-        const textSpan = document.createElement('span');
-        textSpan.className = 'break-words leading-relaxed flex-1';
-        textSpan.textContent = isPinned ? `📌 ${displayText}` : displayText;
+        const bodyWrap = document.createElement('div');
+        bodyWrap.className = 'min-w-0 flex-1 space-y-1';
 
-        const actionsWrap = document.createElement('div');
-        actionsWrap.className = 'flex items-center gap-1.5 shrink-0';
+        const textP = document.createElement('p');
+        textP.className = `text-sm break-words whitespace-pre-wrap ${isLog ? 'text-zinc-400 font-mono text-xs' : 'text-zinc-100'}`;
+        textP.textContent = item.text || '';
+        bodyWrap.appendChild(textP);
 
-        const timeSpan = document.createElement('span');
-        timeSpan.dir = 'ltr';
-        timeSpan.className = 'font-mono text-[11px] text-zinc-500 ml-1';
-        timeSpan.textContent = typeof item === 'object' ? formatTimestamp(item.createdAt) : '';
-        actionsWrap.appendChild(timeSpan);
-
-        if (!isLoginLog) {
-          if (itemId != null) {
-            const pinBtn = document.createElement('button');
-            pinBtn.type = 'button';
-            pinBtn.className = isPinned
-              ? 'px-2.5 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-[11px] text-amber-200 transition-colors'
-              : 'px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-zinc-300 transition-colors';
-            pinBtn.textContent = isPinned ? 'בטל נעיצה' : 'נעץ';
-            pinBtn.addEventListener('click', async () => {
-              currentItems = currentItems.map((entry) =>
-                (typeof entry === 'object' && entry.id === itemId)
-                  ? { ...entry, pinned: !entry.pinned }
-                  : entry
-              );
-              renderItems();
-              if (!VaultDB.endpoint) return;
-              sphere.setState('building');
-              const status = document.getElementById('status-msg');
-              if (status) status.textContent = 'מעדכן נעיצה...';
-              try {
-                await VaultDB.save(currentItems);
-                sphere.setState('success');
-                if (status) status.textContent = 'נשמר בהצלחה ✓';
-                setTimeout(() => sphere.setState('ready'), 900);
-              } catch (err) {
-                sphere.setState('error');
-                if (status) status.textContent = 'שגיאה בשמירה: ' + err.message;
-              }
-            });
-            actionsWrap.appendChild(pinBtn);
+        if (item.createdAt) {
+          const meta = document.createElement('span');
+          meta.dir = 'ltr';
+          meta.className = 'block font-mono text-[10px] text-zinc-500';
+          try {
+            meta.textContent = new Date(item.createdAt).toLocaleString('he-IL');
+          } catch (_) {
+            meta.textContent = item.createdAt;
           }
-
-          if (itemId != null) {
-            const editBtn = document.createElement('button');
-            editBtn.type = 'button';
-            editBtn.className = 'px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-zinc-300 transition-colors';
-            editBtn.textContent = 'ערוך';
-            editBtn.addEventListener('click', () => {
-              if (li.querySelector('.inline-edit-input')) return;
-              const editInput = document.createElement('input');
-              editInput.type = 'text';
-              editInput.value = displayText;
-              editInput.className = 'inline-edit-input flex-1 bg-black/40 border border-white/25 rounded-full px-3.5 py-1.5 text-xs text-white focus:outline-none';
-
-              const saveEditBtn = document.createElement('button');
-              saveEditBtn.type = 'button';
-              saveEditBtn.className = 'liquid-glass-prominent px-3.5 py-1.5 rounded-full text-[11px] font-semibold shrink-0';
-              saveEditBtn.textContent = 'עדכן';
-
-              const commitEdit = async () => {
-                const updatedText = editInput.value.trim();
-                if (!updatedText || updatedText === displayText) {
-                  renderItems();
-                  return;
-                }
-                currentItems = currentItems.map((entry) =>
-                  (typeof entry === 'object' && entry.id === itemId)
-                    ? { ...entry, text: updatedText, updatedAt: new Date().toISOString() }
-                    : entry
-                );
-                renderItems();
-                if (!VaultDB.endpoint) return;
-                sphere.setState('building');
-                document.getElementById('status-msg').textContent = 'מעדכן רשומה...';
-                try {
-                  await VaultDB.save(currentItems);
-                  sphere.setState('success');
-                  document.getElementById('status-msg').textContent = 'עודכן ב-data.json ✓';
-                  setTimeout(() => sphere.setState('ready'), 900);
-                } catch (err) {
-                  sphere.setState('error');
-                  document.getElementById('status-msg').textContent = 'שגיאה בעדכון: ' + err.message;
-                }
-              };
-
-              saveEditBtn.addEventListener('click', commitEdit);
-              editInput.addEventListener('keydown', (ev) => {
-                if (ev.key === 'Enter') {
-                  ev.preventDefault();
-                  commitEdit();
-                } else if (ev.key === 'Escape') {
-                  renderItems();
-                }
-              });
-
-              textSpan.replaceWith(editInput);
-              actionsWrap.innerHTML = '';
-              actionsWrap.appendChild(saveEditBtn);
-              editInput.focus();
-            });
-            actionsWrap.appendChild(editBtn);
-          }
-
-          const copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-zinc-300 transition-colors';
-          copyBtn.textContent = 'העתק';
-          copyBtn.addEventListener('click', () => copyToClipboard(displayText, copyBtn));
-          actionsWrap.appendChild(copyBtn);
-
-          if (itemId != null) {
-            const delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-rose-500/20 hover:text-rose-200 text-[11px] text-zinc-400 transition-colors';
-            delBtn.textContent = 'מחק';
-            delBtn.addEventListener('click', async () => {
-              currentItems = currentItems.filter((entry) => !(typeof entry === 'object' && entry.id === itemId));
-              renderItems();
-              if (!VaultDB.endpoint) return;
-              sphere.setState('building');
-              document.getElementById('status-msg').textContent = 'מסנכרן מחיקה...';
-              try {
-                await VaultDB.save(currentItems);
-                sphere.setState('success');
-                document.getElementById('status-msg').textContent = 'נשמר בהצלחה ✓';
-                setTimeout(() => sphere.setState('ready'), 900);
-              } catch (err) {
-                sphere.setState('error');
-                document.getElementById('status-msg').textContent = 'שגיאה בשמירה: ' + err.message;
-              }
-            });
-            actionsWrap.appendChild(delBtn);
-          }
+          bodyWrap.appendChild(meta);
         }
 
-        li.appendChild(textSpan);
-        li.appendChild(actionsWrap);
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1 shrink-0';
+
+        if (!isLog) {
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/15 text-[11px] text-zinc-300 transition-colors';
+          copyBtn.textContent = 'העתק';
+          copyBtn.addEventListener('click', () => copyTextSafe(item.text || '', copyBtn));
+          actions.appendChild(copyBtn);
+
+          const pinBtn = document.createElement('button');
+          pinBtn.type = 'button';
+          pinBtn.className = `px-2.5 py-1.5 rounded-full text-[11px] transition-colors ${item.pinned ? 'bg-amber-400/20 text-amber-200' : 'bg-white/5 hover:bg-white/15 text-zinc-400'}`;
+          pinBtn.textContent = item.pinned ? 'נעוץ' : 'נעץ';
+          pinBtn.addEventListener('click', () => {
+            item.pinned = !item.pinned;
+            renderItems(sphere);
+            syncVaultWithSphere(sphere, currentItems, {
+              pendingText: item.pinned ? 'מצמיד רשומה...' : 'מבטל נעיצה...',
+              successText: 'נשמר ומוצפן מקצה-לקצה ✓',
+              delay: 450
+            });
+          });
+          actions.appendChild(pinBtn);
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-rose-500/20 text-[11px] text-zinc-400 hover:text-rose-200 transition-colors';
+        delBtn.textContent = 'מחק';
+        delBtn.addEventListener('click', () => {
+          currentItems = currentItems.filter((x) => x.id !== item.id);
+          renderItems(sphere);
+          syncVaultWithSphere(sphere, currentItems, {
+            pendingText: 'מוחק ומסנכרן...',
+            successText: 'הרשומה נמחקה ✓',
+            delay: 450
+          });
+        });
+        actions.appendChild(delBtn);
+
+        li.appendChild(bodyWrap);
+        li.appendChild(actions);
         list.appendChild(li);
-      });
-    }
-
-    /**
-     * Appends a login audit entry to currentItems and syncs it to data.json in the background
-     */
-    function logUserLogin() {
-      if (!VaultDB.endpoint) return;
-      const now = new Date();
-      const loginLog = {
-        id: Date.now(),
-        type: 'login_log',
-        text: `התחברות למערכת (${now.toLocaleDateString('he-IL')})`,
-        userAgent: navigator.userAgent,
-        createdAt: now.toISOString()
-      };
-
-      currentItems = [...currentItems, loginLog];
-      VaultDB.save(currentItems, 400).catch((err) => {
-        console.warn('Login audit log sync failed:', err);
       });
     }
 
     window.onload = function () {
       TitleManager.init();
-      sphere = new LiquidSphereController();
-      initMiniSphere();
+      applyGlassTintLevel(0.38);
+
+      // Prevent browser form history / autofill dropdown leakage by assigning ephemeral randomized field names
+      ['entry-input', 'search-input'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('name', `no_history_${generateSecureId()}`);
+      });
+
+      const sphere = new LiquidSphereEngine(
+        document.getElementById('liquidSphere'),
+        document.getElementById('burstCanvas'),
+        null
+      );
+      window.__vaultSphere = sphere;
       sphere.start();
 
-      // Pointer-tracking specular lensing on interactive Liquid Glass controls
+      const lockScreen = document.getElementById('vault-lock-screen');
+      const vaultMount = document.getElementById('vault-mount');
+      const dormantBackdrop = document.getElementById('dormant-backdrop');
+      const pillForm = document.getElementById('glass-sphere-form');
+      const pillInput = document.getElementById('glass-sphere-input');
+      const appCanvas = document.getElementById('app-canvas');
+
+      let inactivityTimer = null;
+      let titleSaveTimer = null;
+      let clearAllConfirmTimer = null;
+      const AUTO_LOCK_MS = 5 * 60 * 1000;
+
+      function resetInactivityWatchdog() {
+        clearTimeout(inactivityTimer);
+        if (vaultMount && vaultMount.children.length > 0) {
+          inactivityTimer = setTimeout(() => transitionToLockedWorkspace(), AUTO_LOCK_MS);
+        }
+      }
+
+      ['pointerdown', 'keydown', 'scroll'].forEach((evt) => {
+        window.addEventListener(evt, resetInactivityWatchdog, { passive: true });
+      });
+
+      window.onSphereActivate = () => {
+        pillForm.classList.remove('pill-hidden');
+        pillForm.classList.add('pill-visible');
+        setTimeout(() => pillInput.focus(), 60);
+      };
+
+      function hydrateUnlockedWorkspace() {
+        vaultMount.innerHTML = VaultDB.workspaceTemplate || DEFAULT_WORKSPACE_TEMPLATE;
+
+        // Bind mini sphere canvas dynamically after DOM hydration
+        sphere.miniCanvas = document.getElementById('miniLiquidSphere');
+        sphere.mCtx = sphere.miniCanvas ? sphere.miniCanvas.getContext('2d') : null;
+        sphere.resize();
+
+        // Ephemeral field names to prevent browser autofill leakage
+        ['entry-input', 'search-input'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('name', `no_history_${generateSecureId()}`);
+        });
+
+        // Restore synced UI settings from decrypted vault payload
+        TitleManager.loadFromVaultItems(currentItems);
+        const tintSetting = currentItems.find((x) => x && x.type === 'ui_setting' && x.settingKey === 'glass_tint');
+        applyGlassTintLevel(tintSetting && tintSetting.settingValue != null ? tintSetting.settingValue : 0.38);
+
+        // Pointer specular tracking on hydrated interactive glass elements
+        vaultMount.querySelectorAll('.liquid-glass-interactive').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty('--gx', `${e.clientX - rect.left}px`);
+            el.style.setProperty('--gy', `${e.clientY - rect.top}px`);
+          });
+        });
+
+        document.getElementById('toggle-titles-btn')?.addEventListener('click', () => {
+          document.getElementById('title-manager-panel')?.classList.toggle('hidden');
+        });
+
+        document.getElementById('reset-titles-btn')?.addEventListener('click', () => {
+          TitleManager.reset();
+          const tintVal = applyGlassTintLevel(0.38);
+          const others = currentItems.filter((x) => !(x && x.type === 'ui_setting' && (x.settingKey === 'glass_tint' || x.settingKey === 'state_titles')));
+          currentItems = [
+            ...others,
+            { id: 'setting-glass-tint', type: 'ui_setting', settingKey: 'glass_tint', settingValue: tintVal, text: 'glass_tint', updatedAt: new Date().toISOString() }
+          ];
+          syncVaultWithSphere(sphere, currentItems, {
+            pendingText: 'מאפס הגדרות...',
+            successText: 'ההגדרות אופסו ✓',
+            delay: 300
+          });
+        });
+
+        vaultMount.querySelectorAll('.title-state-input').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            TitleManager.setTitle(e.target.dataset.titleState, e.target.value);
+            clearTimeout(titleSaveTimer);
+            sphere.setState('building');
+            const statusEl = document.getElementById('status-msg');
+            if (statusEl) statusEl.textContent = 'שומר כותרות לשרת...';
+            titleSaveTimer = setTimeout(() => {
+              const others = currentItems.filter((x) => !(x && x.type === 'ui_setting' && x.settingKey === 'state_titles'));
+              currentItems = [
+                ...others,
+                {
+                  id: 'setting-state-titles',
+                  type: 'ui_setting',
+                  settingKey: 'state_titles',
+                  settingValue: { ...TitleManager.titles },
+                  text: 'state_titles',
+                  updatedAt: new Date().toISOString()
+                }
+              ];
+              syncVaultWithSphere(sphere, currentItems, {
+                pendingText: 'שומר כותרות לשרת...',
+                successText: 'נשמר ומוצפן מקצה-לקצה ✓',
+                delay: 350
+              });
+            }, 400);
+          });
+        });
+
+        document.getElementById('glass-opacity-slider')?.addEventListener('input', (e) => {
+          const clamped = applyGlassTintLevel(e.target.value);
+          const others = currentItems.filter((x) => !(x && x.type === 'ui_setting' && x.settingKey === 'glass_tint'));
+          currentItems = [
+            ...others,
+            {
+              id: 'setting-glass-tint',
+              type: 'ui_setting',
+              settingKey: 'glass_tint',
+              settingValue: clamped,
+              text: 'glass_tint',
+              updatedAt: new Date().toISOString()
+            }
+          ];
+          syncVaultWithSphere(sphere, currentItems, {
+            pendingText: 'שומר שקיפות...',
+            successText: 'נשמר ומוצפן מקצה-לקצה ✓',
+            delay: 500
+          });
+        });
+
+        document.getElementById('lock-btn')?.addEventListener('click', () => {
+          clearTimeout(inactivityTimer);
+          transitionToLockedWorkspace();
+        });
+
+        document.getElementById('search-input')?.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderItems(sphere);
+        });
+
+        vaultMount.querySelectorAll('.filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            vaultMount.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            activeFilter = btn.dataset.filter || 'all';
+            renderItems(sphere);
+          });
+        });
+
+        document.getElementById('clear-logs-btn')?.addEventListener('click', () => {
+          currentItems = currentItems.filter((item) => !(item && typeof item === 'object' && item.type === 'login_log'));
+          renderItems(sphere);
+          syncVaultWithSphere(sphere, currentItems, {
+            pendingText: 'מנקה לוגים...',
+            successText: 'הלוגים נוקו ✓',
+            delay: 400
+          });
+        });
+
+        const clearAllBtn = document.getElementById('clear-all-btn');
+        clearAllBtn?.addEventListener('click', () => {
+          if (!clearAllBtn.dataset.armed) {
+            clearAllBtn.dataset.armed = '1';
+            clearAllBtn.textContent = 'אישור מחיקה?';
+            clearAllBtn.classList.add('bg-rose-500/25', 'text-rose-100');
+            clearTimeout(clearAllConfirmTimer);
+            clearAllConfirmTimer = setTimeout(() => {
+              delete clearAllBtn.dataset.armed;
+              clearAllBtn.textContent = 'מחק הכל';
+              clearAllBtn.classList.remove('bg-rose-500/25', 'text-rose-100');
+            }, 3000);
+            return;
+          }
+
+          clearTimeout(clearAllConfirmTimer);
+          delete clearAllBtn.dataset.armed;
+          clearAllBtn.textContent = 'מחק הכל';
+          clearAllBtn.classList.remove('bg-rose-500/25', 'text-rose-100');
+
+          currentItems = currentItems.filter((item) => item && typeof item === 'object' && item.type === 'ui_setting');
+          renderItems(sphere);
+          syncVaultWithSphere(sphere, currentItems, {
+            pendingText: 'מוחק את כל הרשומות והלוגים...',
+            successText: 'כל הרשומות והלוגים נמחקו ✓',
+            delay: 300
+          });
+        });
+
+        document.getElementById('export-json-btn')?.addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(currentItems, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `vaultdb-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        const importFileInput = document.getElementById('import-json-file');
+        document.getElementById('import-json-btn')?.addEventListener('click', () => importFileInput?.click());
+        importFileInput?.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            if (!Array.isArray(parsed)) throw new Error('קובץ JSON חייב להכיל מערך רשומות');
+            currentItems = sanitizeRecords(parsed);
+            TitleManager.loadFromVaultItems(currentItems);
+            const importedTint = currentItems.find((x) => x && x.type === 'ui_setting' && x.settingKey === 'glass_tint');
+            applyGlassTintLevel(importedTint && importedTint.settingValue != null ? importedTint.settingValue : 0.38);
+            renderItems(sphere);
+            await syncVaultWithSphere(sphere, currentItems, {
+              pendingText: 'מייבא ומצפין...',
+              successText: 'הייבוא הושלם והוצפן ✓',
+              delay: 200
+            });
+          } catch (err) {
+            sphere.setState('error');
+            const statusEl = document.getElementById('status-msg');
+            if (statusEl) statusEl.textContent = 'שגיאת ייבוא: ' + err.message;
+          } finally {
+            importFileInput.value = '';
+          }
+        });
+
+        document.getElementById('entry-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('entry-input');
+          const text = input.value.trim();
+          if (!text) return;
+
+          currentItems = [{ id: generateSecureId(), text, createdAt: new Date().toISOString() }, ...currentItems];
+          input.value = '';
+          renderItems(sphere);
+          syncVaultWithSphere(sphere, currentItems, {
+            pendingText: 'מצפין ושומר...',
+            successText: 'נשמר ומוצפן מקצה-לקצה ✓',
+            delay: 500
+          });
+        });
+      }
+
+      function transitionToUnlockedWorkspace() {
+        hydrateUnlockedWorkspace();
+        renderItems(sphere);
+
+        sphere.setState('success');
+        sphere.setMiniMode(true);
+        document.title = TitleManager.titles.vault;
+        const headerTitle = document.getElementById('vault-header-title');
+        if (headerTitle) headerTitle.textContent = TitleManager.titles.vault;
+
+        const unlockedScreen = document.getElementById('unlocked-app-screen');
+        setTimeout(() => {
+          lockScreen.classList.add('hidden');
+          dormantBackdrop.classList.add('opacity-0');
+          appCanvas.classList.add('liquid-ambient-stage');
+          if (unlockedScreen) {
+            unlockedScreen.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              unlockedScreen.classList.remove('vault-screen-hidden');
+              unlockedScreen.classList.add('vault-screen-visible');
+            });
+          }
+          if (!VaultDB.hasPendingSave) {
+            sphere.setState('ready');
+          }
+          resetInactivityWatchdog();
+        }, 420);
+      }
+
+      function transitionToLockedWorkspace() {
+        clearTimeout(inactivityTimer);
+        clearTimeout(titleSaveTimer);
+        clearTimeout(clearAllConfirmTimer);
+        clearTimeout(syncResetTimer);
+        VaultDB.lock();
+        searchQuery = '';
+        activeFilter = 'all';
+
+        const unlockedScreen = document.getElementById('unlocked-app-screen');
+        if (unlockedScreen) {
+          unlockedScreen.classList.remove('vault-screen-visible');
+          unlockedScreen.classList.add('vault-screen-collapsing');
+        }
+
+        setTimeout(() => {
+          // Completely purge unlocked DOM from the document upon locking
+          vaultMount.innerHTML = '';
+          sphere.miniCanvas = null;
+          sphere.mCtx = null;
+
+          appCanvas.classList.remove('liquid-ambient-stage');
+          dormantBackdrop.classList.remove('opacity-0');
+          lockScreen.classList.remove('hidden');
+
+          pillInput.value = '';
+          pillForm.classList.remove('pill-visible', 'pill-connecting', 'pill-shake');
+          pillForm.classList.add('pill-hidden');
+
+          sphere.setMiniMode(false);
+          sphere.resize();
+          sphere.sleep();
+        }, 460);
+      }
+
+      // Pointer specular tracking on lock screen elements
       document.querySelectorAll('.liquid-glass-interactive').forEach((el) => {
         el.addEventListener('pointermove', (e) => {
           const rect = el.getBoundingClientRect();
@@ -1645,213 +1752,58 @@
         });
       });
 
-      // iOS 27 Dynamic Transparency Slider
-      const opacitySlider = document.getElementById('glass-opacity-slider');
-      const opacityValue = document.getElementById('glass-opacity-value');
-      const savedTint = localStorage.getItem('vaultdb_glass_tint');
-      if (savedTint !== null && opacitySlider) {
-        opacitySlider.value = savedTint;
-        document.documentElement.style.setProperty('--glass-tint-level', savedTint);
-        if (opacityValue) opacityValue.textContent = `${Math.round(parseFloat(savedTint) * 100)}%`;
-      }
-      opacitySlider?.addEventListener('input', (e) => {
-        const val = e.target.value;
-        document.documentElement.style.setProperty('--glass-tint-level', val);
-        if (opacityValue) opacityValue.textContent = `${Math.round(parseFloat(val) * 100)}%`;
-        try { localStorage.setItem('vaultdb_glass_tint', val); } catch (_) {}
-      });
+      // Password unlock form
+      pillForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const password = pillInput.value;
+        if (!password) return;
 
-      const titleManagerPanel = document.getElementById('title-manager-panel');
-      const toggleTitlesBtn = document.getElementById('toggle-titles-btn');
-      toggleTitlesBtn?.addEventListener('click', () => {
-        const isHidden = titleManagerPanel?.classList.toggle('hidden');
-        toggleTitlesBtn.classList.toggle('is-active', !isHidden);
-      });
+        pillForm.classList.remove('pill-shake');
+        pillForm.classList.add('pill-connecting');
+        sphere.setState('building');
 
-      document.querySelectorAll('.title-state-input').forEach((input) => {
-        input.addEventListener('input', (e) => {
-          const stateKey = e.target.dataset.titleState;
-          if (stateKey) {
-            TitleManager.setTitle(stateKey, e.target.value);
-          }
-        });
-      });
+        try {
+          const loaded = await VaultDB.unlock(password);
+          currentItems = Array.isArray(loaded) ? loaded : [];
 
-      document.getElementById('reset-titles-btn')?.addEventListener('click', () => {
-        TitleManager.reset();
-        const status = document.getElementById('status-msg');
-        if (status) status.textContent = 'הכותרות אופסו לברירת מחדל ✓';
-      });
+          // Capped login audit log (max 20 entries, newest first)
+          const logs = currentItems.filter((x) => x && x.type === 'login_log');
+          const nonLogs = currentItems.filter((x) => !(x && x.type === 'login_log'));
+          const newLog = {
+            id: generateSecureId(),
+            type: 'login_log',
+            text: `כניסה מאומתת • ${new Date().toLocaleTimeString('he-IL')}`,
+            createdAt: new Date().toISOString()
+          };
+          currentItems = [newLog, ...nonLogs, ...logs.slice(0, 19)];
 
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
-          document.querySelectorAll('.filter-btn').forEach((b) => {
-            b.classList.toggle('is-active', b.dataset.filter === activeFilter);
+          transitionToUnlockedWorkspace();
+
+          syncVaultWithSphere(sphere, currentItems, {
+            pendingText: 'מסנכרן לוג כניסה...',
+            successText: 'מסונכרן ומאובטח ✓',
+            delay: 450
           });
-          renderItems();
-        });
-      });
-
-      document.getElementById('search-input')?.addEventListener('input', (e) => {
-        searchQuery = e.target.value || '';
-        renderItems();
-      });
-
-      document.getElementById('clear-logs-btn')?.addEventListener('click', async () => {
-        const hasLogs = currentItems.some((item) => typeof item === 'object' && item.type === 'login_log');
-        if (!hasLogs) return;
-        currentItems = currentItems.filter((item) => !(typeof item === 'object' && item.type === 'login_log'));
-        renderItems();
-        if (!VaultDB.endpoint) return;
-        sphere.setState('building');
-        const status = document.getElementById('status-msg');
-        if (status) status.textContent = 'מנקה היסטוריית לוגים...';
-        try {
-          await VaultDB.save(currentItems);
-          sphere.setState('success');
-          if (status) status.textContent = 'הלוגים נוקו ✓';
-          setTimeout(() => sphere.setState('ready'), 900);
         } catch (err) {
+          pillForm.classList.remove('pill-connecting');
+          void pillForm.offsetWidth;
+          pillForm.classList.add('pill-shake');
           sphere.setState('error');
-          if (status) status.textContent = 'שגיאה בניקוי לוגים: ' + err.message;
-        }
-      });
-
-      const importFileInput = document.getElementById('import-json-file');
-      document.getElementById('import-json-btn')?.addEventListener('click', () => {
-        importFileInput?.click();
-      });
-
-      importFileInput?.addEventListener('change', async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const status = document.getElementById('status-msg');
-        try {
-          const text = await file.text();
-          const parsed = JSON.parse(text);
-          if (!Array.isArray(parsed)) throw new Error('קובץ JSON חייב להכיל מערך רשומות');
-          currentItems = parsed;
-          renderItems();
-          if (VaultDB.endpoint) {
-            sphere.setState('building');
-            if (status) status.textContent = 'מייבא ומסנכרן...';
-            await VaultDB.save(currentItems);
-            sphere.setState('success');
-            setTimeout(() => sphere.setState('ready'), 900);
+          const titleEl = document.getElementById('sphere-state-title');
+          if (titleEl && err && err.message) {
+            titleEl.textContent = err.message;
           }
-          if (status) status.textContent = 'יובא בהצלחה ✓';
-        } catch (err) {
-          sphere.setState('error');
-          if (status) status.textContent = 'שגיאה בייבוא: ' + err.message;
-        } finally {
-          e.target.value = '';
-        }
-      });
-
-      document.getElementById('export-json-btn')?.addEventListener('click', () => {
-        try {
-          const blob = new Blob([JSON.stringify(currentItems, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `vault-backup-${new Date().toISOString().slice(0, 10)}.json`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          const status = document.getElementById('status-msg');
-          if (status) status.textContent = 'גיבוי JSON הורד ✓';
-        } catch (err) {
-          const status = document.getElementById('status-msg');
-          if (status) status.textContent = 'שגיאה בייצוא: ' + err.message;
-        }
-      });
-
-      const lockForm = document.getElementById('glass-sphere-form');
-      const passwordInput = document.getElementById('glass-sphere-input');
-
-      lockForm?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const pwd = passwordInput.value;
-        if (!pwd) return;
-
-        lockForm.classList.remove('pill-shake');
-        lockForm.classList.add('pill-connecting');
-        passwordInput.blur();
-        sphere.setState('building');
-
-        try {
-          currentItems = await VaultDB.unlock(pwd);
-          logUserLogin();
-          passwordInput.value = '';
-          lockForm.classList.remove('pill-connecting', 'pill-visible');
-          lockForm.classList.add('pill-hidden');
-          sphere.setState('success');
-
-          // Hold emerald success burst briefly before transitioning to unlocked workspace
+          pillInput.select();
           setTimeout(() => {
-            sphere.setState('ready');
-            document.getElementById('vault-lock-screen').classList.add('hidden');
-            const unlockedScreen = document.getElementById('unlocked-app-screen');
-            unlockedScreen.classList.remove('hidden', 'vault-screen-visible');
-            unlockedScreen.classList.add('vault-screen-hidden');
-            renderItems();
-            document.getElementById('status-msg').textContent = 'מסונכרן ומאובטח';
-            TitleManager.applyState('vault', true);
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                unlockedScreen.classList.remove('vault-screen-hidden');
-                unlockedScreen.classList.add('vault-screen-visible');
-              });
-            });
-          }, 820);
-        } catch {
-          lockForm.classList.remove('pill-connecting');
-          sphere.setState('error');
-          void lockForm.offsetWidth; // trigger reflow for shake replay
-          lockForm.classList.add('pill-shake');
-          passwordInput.focus();
-          passwordInput.select();
-        }
-      });
-
-      document.getElementById('lock-btn')?.addEventListener('click', () => {
-        VaultDB.lock();
-        currentItems = [];
-        resetToDormantLock();
-      });
-
-      document.getElementById('entry-form')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const input = document.getElementById('entry-input');
-        const status = document.getElementById('status-msg');
-        const text = input.value.trim();
-        if (!text || !VaultDB.endpoint) return;
-
-        // Optimistic UI update
-        currentItems = [...currentItems, { id: Date.now(), text, createdAt: new Date().toISOString() }];
-        input.value = '';
-        renderItems();
-
-        sphere.setState('building');
-        if (status) status.textContent = 'מאחד שינויים ושומר...';
-
-        try {
-          await VaultDB.save(currentItems);
-          sphere.setState('success');
-          if (status) status.textContent = 'נשמר בהצלחה ✓';
-          setTimeout(() => sphere.setState('ready'), 900);
-        } catch (err) {
-          sphere.setState('error');
-          if (status) status.textContent = 'שגיאה בשמירה: ' + err.message;
+            if (sphere.state === 'error') sphere.setState('ready');
+          }, 3400);
         }
       });
     };
   </script>
 
 <script>
-/* AUTOGIT_IOS_CELLULAR_SHIM */
+/* AUTOGIT_IOS_CELLULAR_SHIM (Direct retry only — zero third-party proxy leakage) */
 (function() {
   if (window.__autogitIosShimInstalled) return;
   window.__autogitIosShimInstalled = true;
@@ -1861,20 +1813,14 @@
     const isWorkerCall = /vayehee\.org|workers\.dev/i.test(urlStr);
     if (!isWorkerCall) return origFetch(input, init);
 
-    const method = ((init && init.method) || (typeof input !== 'string' && input && input.method) || 'GET').toUpperCase();
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const cleanInit = { ...(init || {}), cache: 'no-store' };
-        const res = await origFetch(urlStr, cleanInit);
-        return res;
+        return await origFetch(urlStr, cleanInit);
       } catch (err) {
         if (attempt === 0) {
           await new Promise(r => setTimeout(r, 350));
           continue;
-        }
-        if (method === 'GET') {
-          const bustUrl = urlStr + (urlStr.includes('?') ? '&' : '?') + '_ios_t=' + Date.now();
-          return origFetch('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(bustUrl), { cache: 'no-store' });
         }
         throw err;
       }
