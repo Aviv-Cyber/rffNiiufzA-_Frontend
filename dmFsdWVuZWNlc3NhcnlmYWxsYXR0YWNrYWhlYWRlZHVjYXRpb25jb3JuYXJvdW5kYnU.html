@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Break Me</title>
+  <title>VaultDB — Liquid Sphere Lock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -424,93 +424,6 @@
     let activeFilter = 'all';
     let searchQuery = '';
 
-    // Workspace HTML blueprint (encrypted inside the backend cipher once synced)
-    const DEFAULT_WORKSPACE_TEMPLATE = `
-  <section id="unlocked-app-screen" class="hidden vault-screen-hidden relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col gap-4">
-    <header class="liquid-glass liquid-glass-interactive rounded-full p-2 pl-2.5 pr-3.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="relative flex items-center justify-center w-10 h-10 shrink-0">
-          <canvas id="miniLiquidSphere" class="w-10 h-10"></canvas>
-        </div>
-        <div class="min-w-0">
-          <h2 id="vault-header-title" class="text-sm sm:text-base font-semibold tracking-tight text-white truncate"></h2>
-          <p id="status-msg" class="text-[11px] text-zinc-400 truncate">מסונכרן ומאובטח</p>
-        </div>
-      </div>
-      <div class="glass-effect-container shrink-0">
-        <button type="button" id="toggle-titles-btn" class="glass-segment-btn min-h-[38px] px-3.5 text-xs">ניהול כותרות</button>
-        <button type="button" id="lock-btn" class="glass-segment-btn min-h-[38px] px-3.5 text-xs text-rose-200 hover:text-rose-100">נעל כספת</button>
-      </div>
-    </header>
-
-    <div id="title-manager-panel" class="hidden liquid-glass rounded-[28px] p-4 sm:p-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <span class="text-xs font-semibold text-white">ניהול כותרות &amp; שקיפות Liquid Glass</span>
-        <button type="button" id="reset-titles-btn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] text-zinc-200 transition-colors">איפוס לברירת מחדל</button>
-      </div>
-      <div class="flex items-center justify-between gap-3 rounded-[14px] bg-black/25 border border-white/10 px-3.5 py-2.5">
-        <label for="glass-opacity-slider" class="text-[11px] text-zinc-300 shrink-0">שקיפות זכוכית (iOS 27)</label>
-        <input id="glass-opacity-slider" type="range" min="0" max="1" step="0.02" value="0.38" dir="ltr" class="w-32 sm:w-44 accent-sky-400 cursor-pointer" />
-        <span id="glass-opacity-value" dir="ltr" class="font-mono text-[11px] text-zinc-400 w-9 text-right">38%</span>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-        <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-zinc-400"></span>אפור (מצב רדום)</span>
-          <input type="text" data-title-state="initial" placeholder="כספת נעולה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-purple-300"></span>פעיל (הזנת סיסמה)</span>
-          <input type="text" data-title-state="awake" placeholder="הזן סיסמת גישה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>צהוב (מתחבר / מסנכרן)</span>
-          <input type="text" data-title-state="building" placeholder="מתחבר ומאמת..." class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>ירוק (הצלחה / אושר)</span>
-          <input type="text" data-title-state="success" placeholder="הגישה אושרה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-red-400"></span>אדום (שגיאה)</span>
-          <input type="text" data-title-state="error" placeholder="סיסמה שגויה" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="flex items-center gap-1.5 text-[11px] text-zinc-300 px-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>הכספת (מסך ראשי)</span>
-          <input type="text" data-title-state="vault" placeholder="הכספת שלי" class="title-state-input rounded-[14px] bg-black/30 border border-white/15 focus:border-white/45 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors" />
-        </label>
-      </div>
-    </div>
-
-    <form id="entry-form" autocomplete="off" class="liquid-glass liquid-glass-interactive rounded-full p-1.5 flex items-center gap-2">
-      <input type="text" id="entry-input" required autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="הזן רשומה חדשה לשמירה..." class="flex-1 min-h-[44px] bg-transparent rounded-full px-4 text-sm text-white placeholder-zinc-400 focus:outline-none" />
-      <button type="submit" id="save-btn" class="liquid-glass-prominent min-h-[44px] px-6 rounded-full text-xs sm:text-sm font-semibold shrink-0">שמור</button>
-    </form>
-
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-      <div class="liquid-glass rounded-full px-4 flex items-center flex-1 min-h-[44px]">
-        <input type="search" id="search-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" placeholder="חיפוש מהיר ברשומות ובלוגים..." class="w-full bg-transparent text-xs text-white placeholder-zinc-400 focus:outline-none" />
-      </div>
-      <div class="glass-effect-container self-start sm:self-auto shrink-0">
-        <button type="button" id="import-json-btn" class="glass-segment-btn">ייבוא JSON</button>
-        <button type="button" id="export-json-btn" class="glass-segment-btn">ייצוא JSON</button>
-      </div>
-      <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
-    </div>
-
-    <div class="flex flex-wrap items-center justify-between gap-2.5 px-0.5">
-      <div id="filter-bar" class="glass-effect-container">
-        <button type="button" data-filter="all" class="filter-btn glass-segment-btn is-active">הכל</button>
-        <button type="button" data-filter="entries" class="filter-btn glass-segment-btn">רשומות</button>
-        <button type="button" data-filter="logs" class="filter-btn glass-segment-btn">לוגים</button>
-        <button type="button" id="clear-logs-btn" class="glass-segment-btn text-zinc-400 hover:text-rose-300">נקה לוגים</button>
-        <button type="button" id="clear-all-btn" class="glass-segment-btn text-rose-300/80 hover:text-rose-200">מחק הכל</button>
-      </div>
-      <span id="records-count" dir="ltr" class="font-mono text-xs text-zinc-400 px-2">0 / 0 items</span>
-    </div>
-
-    <ul id="items-list" class="space-y-2.5 max-h-[54dvh] overflow-y-auto pr-0.5 pb-4"></ul>
-  </section>`;
-
     function generateSecureId() {
       if (typeof crypto !== 'undefined' && crypto.randomUUID) {
         return crypto.randomUUID();
@@ -652,7 +565,7 @@
       queue: Promise.resolve(),
       timer: null,
       latestItems: null,
-      workspaceTemplate: DEFAULT_WORKSPACE_TEMPLATE,
+      workspaceTemplate: null,
       pendingResolvers: [],
 
       b64ToBytes(str) {
@@ -668,9 +581,12 @@
       // End-to-End Encryption (AES-GCM 256) for both UI template & vault contents
       async encryptPayload(items) {
         if (!this.dataKey) throw new Error('Vault locked: missing encryption key');
+        if (!this.workspaceTemplate || typeof this.workspaceTemplate !== 'string') {
+          throw new Error('Missing decrypted workspace template');
+        }
         const iv = crypto.getRandomValues(new Uint8Array(12));
         const bundle = {
-          uiTemplate: this.workspaceTemplate || DEFAULT_WORKSPACE_TEMPLATE,
+          uiTemplate: this.workspaceTemplate,
           items
         };
         const encoded = new TextEncoder().encode(JSON.stringify(bundle));
@@ -685,12 +601,6 @@
       },
 
       async decryptPayload(raw) {
-        // Allow initial migration if server still holds legacy plaintext array
-        if (Array.isArray(raw)) {
-          this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
-          return sanitizeRecords(raw);
-        }
-
         if (raw && raw.__vault_e2ee__ === 1 && this.dataKey) {
           const iv = this.b64ToBytes(raw.iv);
           const cipher = this.b64ToBytes(raw.cipher);
@@ -705,36 +615,17 @@
             try {
               const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
               const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
-              // Support v3 bundle { uiTemplate, items } as well as legacy v2 plain array
-              if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.items)) {
-                this.workspaceTemplate = typeof parsed.uiTemplate === 'string' && parsed.uiTemplate.trim()
-                  ? parsed.uiTemplate
-                  : DEFAULT_WORKSPACE_TEMPLATE;
+              if (parsed && !Array.isArray(parsed) && typeof parsed.uiTemplate === 'string' && parsed.uiTemplate.trim() && Array.isArray(parsed.items)) {
+                this.workspaceTemplate = parsed.uiTemplate;
                 return sanitizeRecords(parsed.items);
               }
-              this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
-              return sanitizeRecords(parsed);
             } catch (_) {
               // Try next historical key derivation candidate
             }
           }
-
-          console.warn('[VaultDB] Legacy encrypted blob could not be decrypted with current salt; recovering workspace.');
-          this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
-          return [{
-            id: generateSecureId(),
-            type: 'login_log',
-            text: 'שוחזרה גישה לכספת (רשומה מוצפנת ישנה מהשרת הוחלפה במפתח מעודכן)',
-            createdAt: new Date().toISOString()
-          }];
         }
 
-        if (raw && typeof raw === 'object' && Object.keys(raw).length === 0) {
-          this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
-          return [];
-        }
-
-        throw new Error('מבנה נתונים לא מזוהה מהשרת');
+        throw new Error('מבנה ממשק מוצפן חסר או לא תקין מהשרת');
       },
 
       async deriveKeys(password) {
@@ -936,7 +827,7 @@
         this.endpoint = null;
         this.dataKey = null;
         this.latestItems = null;
-        this.workspaceTemplate = DEFAULT_WORKSPACE_TEMPLATE;
+        this.workspaceTemplate = null;
         currentItems = [];
       }
     };
@@ -1470,7 +1361,10 @@
       };
 
       function hydrateUnlockedWorkspace() {
-        vaultMount.innerHTML = VaultDB.workspaceTemplate || DEFAULT_WORKSPACE_TEMPLATE;
+        if (!VaultDB.workspaceTemplate || typeof VaultDB.workspaceTemplate !== 'string') {
+          throw new Error('תבנית ממשק מוצפנת לא נטענה מהשרת');
+        }
+        vaultMount.innerHTML = VaultDB.workspaceTemplate;
 
         // Bind mini sphere canvas dynamically after DOM hydration
         sphere.miniCanvas = document.getElementById('miniLiquidSphere');
