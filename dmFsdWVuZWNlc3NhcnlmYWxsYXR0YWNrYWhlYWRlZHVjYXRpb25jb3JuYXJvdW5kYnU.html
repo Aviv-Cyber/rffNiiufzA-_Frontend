@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>כספת נעולה</title>
+  <title>•</title>
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
@@ -266,18 +266,18 @@
 
     <!-- LOCK SCREEN SHELL (Zero Unlocked CSS/HTML/JS/Tailwind) -->
     <section id="vault-lock-screen" class="lock-section">
-      <h1 id="sphere-state-title" class="sphere-state-title">כספת נעולה</h1>
+      <h1 id="sphere-state-title" class="sphere-state-title">•</h1>
 
       <div class="sphere-stage">
         <div class="sphere-ambient-halo"></div>
         <canvas id="burstCanvas" class="burst-layer"></canvas>
-        <canvas id="liquidSphere" tabindex="0" role="button" aria-label="הפעל כספת" class="sphere-canvas"></canvas>
+        <canvas id="liquidSphere" tabindex="0" role="button" aria-label="הפעל" class="sphere-canvas"></canvas>
 
         <form id="glass-sphere-form" autocomplete="off" class="glass-sphere-form pill-hidden">
           <input id="glass-sphere-input" type="password" inputmode="text"
                  autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"
-                 placeholder="הזן סיסמת גישה..." class="glass-sphere-input" />
-          <button type="submit" class="glass-sphere-btn">פתח</button>
+                 placeholder="הזן קוד..." class="glass-sphere-input" />
+          <button type="submit" class="glass-sphere-btn">אישור</button>
         </form>
       </div>
     </section>
@@ -297,11 +297,11 @@
 
     const TitleManager = {
       defaults: {
-        initial: 'כספת נעולה',
-        awake: 'הזן סיסמת גישה',
-        building: 'מתחבר ומאמת...',
-        success: 'הגישה אושרה',
-        error: 'סיסמה שגויה'
+        initial: '•',
+        awake: 'הזן קוד',
+        building: 'מאמת...',
+        success: 'מאומת',
+        error: 'שגיאה'
       },
       titles: {},
       currentState: 'initial',
@@ -366,10 +366,7 @@
 
     const VaultDB = {
       endpoint: null,
-      endpointDecryptKey: null,
       dataKey: null,
-      legacyDataKey: null,
-      extraFallbackKeys: [],
       hasPendingSave: false,
       queue: Promise.resolve(),
       timer: null,
@@ -390,9 +387,9 @@
         return btoa(bin);
       },
 
-      // End-to-End Encryption (AES-GCM 256) for full UI (HTML + CSS + JS) & vault contents
+      // End-to-End Encryption (AES-GCM 256) for full UI (HTML + CSS + JS) & contents
       async encryptPayload(items) {
-        if (!this.dataKey) throw new Error('Vault locked: missing encryption key');
+        if (!this.dataKey) throw new Error('Locked: missing encryption key');
         if (!this.workspaceTemplate || !this.workspaceStyles || !this.workspaceScript) {
           throw new Error('Missing decrypted workspace runtime bundle');
         }
@@ -419,120 +416,33 @@
         if (raw && raw.__vault_e2ee__ === 1 && this.dataKey) {
           const iv = this.b64ToBytes(raw.iv);
           const cipher = this.b64ToBytes(raw.cipher);
-          const candidateKeys = [
-            this.dataKey,
-            this.legacyDataKey,
-            this.endpointDecryptKey,
-            ...(this.extraFallbackKeys || [])
-          ].filter(Boolean);
-
-          for (const key of candidateKeys) {
-            try {
-              const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
-              const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
-              if (Array.isArray(parsed)) {
-                this.workspaceTemplate = '';
-                this.workspaceStyles = '';
-                this.workspaceScript = '';
-                this.tailwindUrl = '';
-                return parsed;
-              }
-              if (parsed && typeof parsed === 'object' && Array.isArray(parsed.items)) {
-                this.workspaceTemplate = typeof parsed.uiTemplate === 'string' ? parsed.uiTemplate : '';
-                this.workspaceStyles = typeof parsed.uiStyles === 'string' ? parsed.uiStyles : '';
-                this.workspaceScript = typeof parsed.uiScript === 'string'
-                  ? this.upgradeWorkspaceScriptToV6(parsed.uiScript)
-                  : '';
-                this.tailwindUrl = typeof parsed.tailwindUrl === 'string' ? parsed.tailwindUrl : '';
-                return parsed.items;
-              }
-            } catch (_) {
-              // Try next key candidate
+          try {
+            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, this.dataKey, cipher);
+            const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+            if (Array.isArray(parsed)) {
+              this.workspaceTemplate = '';
+              this.workspaceStyles = '';
+              this.workspaceScript = '';
+              this.tailwindUrl = '';
+              return parsed;
             }
+            if (parsed && typeof parsed === 'object' && Array.isArray(parsed.items)) {
+              this.workspaceTemplate = typeof parsed.uiTemplate === 'string' ? parsed.uiTemplate : '';
+              this.workspaceStyles = typeof parsed.uiStyles === 'string' ? parsed.uiStyles : '';
+              this.workspaceScript = typeof parsed.uiScript === 'string' ? parsed.uiScript : '';
+              this.tailwindUrl = typeof parsed.tailwindUrl === 'string' ? parsed.tailwindUrl : '';
+              return parsed.items;
+            }
+          } catch (_) {
+            throw new Error('כשל בפענוח המטען מהשרת');
           }
         }
-
-        throw new Error('לא ניתן לפענח את המטען מהשרת עם מפתח זה');
-      },
-
-      upgradeWorkspaceScriptToV6(scriptStr) {
-        if (typeof scriptStr !== 'string') return scriptStr;
-        let upgraded = scriptStr;
-
-        if (!upgraded.includes('function generateSecureId')) {
-          upgraded = `
-function generateSecureId(prefix = 'rec') {
-  const rnd = new Uint8Array(8);
-  crypto.getRandomValues(rnd);
-  const hex = Array.from(rnd, (b) => b.toString(16).padStart(2, '0')).join('');
-  return \`\${prefix}_\${Date.now().toString(36)}_\${hex}\`;
-}
-` + upgraded;
-        }
-
-        if (!upgraded.includes('function sanitizeRecords')) {
-          upgraded = `
-function sanitizeRecords(rawList) {
-  if (!Array.isArray(rawList)) return [];
-  return rawList
-    .filter((item) => item && typeof item === 'object')
-    .map((item) => ({
-      ...item,
-      id: typeof item.id === 'string' && item.id.trim() ? item.id : generateSecureId('rec')
-    }));
-}
-` + upgraded;
-        }
-
-        if (!upgraded.includes('function appendLoginAuditLog')) {
-          upgraded = `
-function appendLoginAuditLog(items) {
-  const list = Array.isArray(items) ? [...items] : [];
-  const logs = list.filter((x) => x && x.type === 'login_log');
-  const others = list.filter((x) => !x || x.type !== 'login_log');
-  const newLog = {
-    id: generateSecureId('log'),
-    type: 'login_log',
-    text: 'כניסה מאומתת לכספת',
-    timestamp: Date.now(),
-    ua: navigator.userAgent ? navigator.userAgent.slice(0, 80) : ''
-  };
-  return [...others, ...logs.slice(-19), newLog];
-}
-` + upgraded;
-        }
-
-        if (!upgraded.includes('bindTitleManagerExtensions')) {
-          upgraded = `
-function bindTitleManagerExtensions(tm) {
-  if (!tm) return;
-  tm.loadFromVaultItems = function (items) {
-    const savedSetting = Array.isArray(items)
-      ? items.find((x) => x && x.type === 'ui_setting' && x.settingKey === 'state_titles')
-      : null;
-    this.titles = (savedSetting && savedSetting.settingValue && typeof savedSetting.settingValue === 'object')
-      ? { ...this.defaults, vault: 'הכספת שלי', ...savedSetting.settingValue }
-      : { ...this.defaults, vault: 'הכספת שלי' };
-    this.syncInputs();
-  };
-  tm.syncInputs = function () {
-    document.querySelectorAll('.title-state-input').forEach((input) => {
-      const st = input.dataset.titleState;
-      if (st && this.titles[st]) input.value = this.titles[st];
-    });
-    const headerTitle = document.getElementById('vault-header-title');
-    if (headerTitle && this.titles.vault) headerTitle.textContent = this.titles.vault;
-  };
-}
-` + upgraded;
-        }
-
-        return upgraded;
+        throw new Error('פורמט מטען לא תקין בשרת');
       },
 
       async deriveKeys(password) {
         if (!window.crypto || !window.crypto.subtle) {
-          throw new Error('נדרש חיבור מאובטח (HTTPS) להצפנה');
+          throw new Error('נדרש חיבור מאובטח (HTTPS)');
         }
         const enc = new TextEncoder();
         const saltBytes = this.b64ToBytes(SALTED_VAULT.salt);
@@ -552,14 +462,6 @@ function bindTitleManagerExtensions(tm) {
           ['decrypt']
         );
 
-        const legacyDataKey = await crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: saltBytes, iterations: 600000, hash: 'SHA-256' },
-          keyMaterial,
-          { name: 'AES-GCM', length: 256 },
-          false,
-          ['decrypt']
-        );
-
         const dataSalt = new Uint8Array(saltBytes.length + 12);
         dataSalt.set(saltBytes, 0);
         dataSalt.set(enc.encode('vaultdb-e2ee'), saltBytes.length);
@@ -572,44 +474,23 @@ function bindTitleManagerExtensions(tm) {
           ['encrypt', 'decrypt']
         );
 
-        const v1Salt = new Uint8Array(saltBytes.length + 15);
-        v1Salt.set(saltBytes, 0);
-        v1Salt.set(enc.encode('vaultdb-e2ee-v1'), saltBytes.length);
-        const v1Key = await crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: v1Salt, iterations: 600000, hash: 'SHA-256' },
-          keyMaterial,
-          { name: 'AES-GCM', length: 256 },
-          false,
-          ['decrypt']
-        );
-
-        const strSaltKey = await crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: enc.encode(SALTED_VAULT.salt), iterations: 600000, hash: 'SHA-256' },
-          keyMaterial,
-          { name: 'AES-GCM', length: 256 },
-          false,
-          ['decrypt']
-        );
-
-        return { endpointKey, dataKey, legacyDataKey, extraFallbackKeys: [v1Key, strSaltKey] };
+        return { endpointKey, dataKey };
       },
 
       async unlock(password) {
         if (!SALTED_VAULT || SALTED_VAULT.salt === 'PLACEHOLDER') {
-          if (!password || password.length < 2) throw new Error('סיסמה קצרה מדי');
+          if (!password || password.length < 2) throw new Error('קוד קצר מדי');
           this.endpoint = null;
           this.dataKey = null;
-          this.legacyDataKey = null;
-          this.extraFallbackKeys = [];
           return [];
         }
 
-        const { endpointKey, dataKey, legacyDataKey, extraFallbackKeys } = await this.deriveKeys(password);
+        const { endpointKey, dataKey } = await this.deriveKeys(password);
         const iv = this.b64ToBytes(SALTED_VAULT.iv);
         const cipher = this.b64ToBytes(SALTED_VAULT.cipher);
 
         let url;
-        let activeKeySet = { endpointKey, dataKey, legacyDataKey, extraFallbackKeys };
+        let activeKeySet = { endpointKey, dataKey };
 
         try {
           const decryptedBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, endpointKey, cipher);
@@ -626,7 +507,7 @@ function bindTitleManagerExtensions(tm) {
           }
           if (!url) {
             const hasHebrew = /[\u0590-\u05FF]/.test(password);
-            const hint = hasHebrew ? 'סיסמה שגויה (בדוק שפת מקלדת — מוקלדת עברית)' : 'סיסמה שגויה';
+            const hint = hasHebrew ? 'קוד שגוי (מוקלדת עברית)' : 'קוד שגוי';
             const authErr = new Error(hint);
             authErr.isAuthFailure = true;
             throw authErr;
@@ -638,10 +519,7 @@ function bindTitleManagerExtensions(tm) {
         }
 
         this.endpoint = url;
-        this.endpointDecryptKey = activeKeySet.endpointKey;
         this.dataKey = activeKeySet.dataKey;
-        this.legacyDataKey = activeKeySet.legacyDataKey;
-        this.extraFallbackKeys = activeKeySet.extraFallbackKeys;
         return await this.read();
       },
 
@@ -723,10 +601,7 @@ function bindTitleManagerExtensions(tm) {
         this.hasPendingSave = false;
         this.pendingResolvers = [];
         this.endpoint = null;
-        this.endpointDecryptKey = null;
         this.dataKey = null;
-        this.legacyDataKey = null;
-        this.extraFallbackKeys = [];
         this.latestItems = null;
         this.workspaceTemplate = null;
         this.workspaceStyles = null;
@@ -1127,10 +1002,57 @@ function bindTitleManagerExtensions(tm) {
           styleMount.appendChild(styleEl);
         }
 
+        // Compact runtime helpers if server payload is still on v4/v5 and auto-persist into v6 cipher
+        const runtimeGenerateId = () => {
+          const b = new Uint8Array(12);
+          crypto.getRandomValues(b);
+          return 'id_' + Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+        };
+        const runtimeSanitize = (raw) => Array.isArray(raw) ? raw.filter(x => x && typeof x === 'object').map(x => ({
+          ...x,
+          id: typeof x.id === 'string' && x.id ? x.id : runtimeGenerateId()
+        })) : [];
+
+        if (VaultDB.workspaceScript && !/function\s+generateSecureId\b/.test(VaultDB.workspaceScript)) {
+          VaultDB.workspaceScript =
+            `function generateSecureId(){const b=new Uint8Array(12);crypto.getRandomValues(b);return 'id_'+Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');}\n` +
+            `function sanitizeRecords(r){return Array.isArray(r)?r.filter(x=>x&&typeof x==='object').map(x=>({...x,id:typeof x.id==='string'&&x.id?x.id:generateSecureId()})):[];}\n` +
+            VaultDB.workspaceScript;
+        }
+        if (VaultDB.workspaceScript && !/function\s+bindTitleManagerExtensions\b/.test(VaultDB.workspaceScript)) {
+          VaultDB.workspaceScript =
+            `function bindTitleManagerExtensions(tm){if(!tm)return;` +
+            `tm.loadFromVaultItems=function(items){const s=Array.isArray(items)?items.find(i=>i&&i.type==='ui_setting'&&i.key==='state_titles'):null;if(s&&s.titles&&typeof s.titles==='object'){Object.entries(s.titles).forEach(([k,v])=>{if(v)tm.setTitle(k,v);});}if(typeof tm.syncInputs==='function')tm.syncInputs();};` +
+            `tm.syncInputs=function(){document.querySelectorAll('.title-state-input').forEach(inp=>{const st=inp.getAttribute('data-state');if(st)inp.value=tm.titles[st]||'';});const hdr=document.getElementById('vault-header-title');if(hdr&&tm.titles.vault)hdr.textContent=tm.titles.vault;};}\n` +
+            VaultDB.workspaceScript;
+        }
+
+        // Ensure TitleManager extensions are attached immediately even if workspaceScript returned directly
+        if (typeof TitleManager.loadFromVaultItems !== 'function') {
+          TitleManager.loadFromVaultItems = function (items) {
+            const s = Array.isArray(items) ? items.find((i) => i && i.type === 'ui_setting' && i.key === 'state_titles') : null;
+            if (s && s.titles && typeof s.titles === 'object') {
+              Object.entries(s.titles).forEach(([k, v]) => {
+                if (v) TitleManager.setTitle(k, v);
+              });
+            }
+            if (typeof TitleManager.syncInputs === 'function') TitleManager.syncInputs();
+          };
+        }
+        if (typeof TitleManager.syncInputs !== 'function') {
+          TitleManager.syncInputs = function () {
+            document.querySelectorAll('.title-state-input').forEach((inp) => {
+              const st = inp.getAttribute('data-state');
+              if (st) inp.value = TitleManager.titles[st] || '';
+            });
+            const hdr = document.getElementById('vault-header-title');
+            if (hdr && TitleManager.titles.vault) hdr.textContent = TitleManager.titles.vault;
+          };
+        }
+
         // Evaluate decrypted workspaceScript and extract createRuntime + helper functions
         let decryptedFactory = null;
         if (VaultDB.workspaceScript && VaultDB.workspaceScript.trim()) {
-          // 1. Try executing as function body (works if script ends with `return ...`)
           try {
             const directResult = new Function(VaultDB.workspaceScript)();
             if (typeof directResult === 'function') {
@@ -1140,7 +1062,6 @@ function bindTitleManagerExtensions(tm) {
             }
           } catch (_) {}
 
-          // 2. Extract declared functions via wrapper (also supplies generateSecureId / sanitizeRecords if script uses top-level declarations)
           try {
             const wrappedFn = new Function(
               '__exports',
@@ -1167,38 +1088,23 @@ function bindTitleManagerExtensions(tm) {
           throw new Error('שגיאה בטעינת סקריפט הממשק מהשרת');
         }
 
-        const resolvedGenerateId = typeof decryptedFactory.generateSecureId === 'function'
+        const effectiveGenId = typeof decryptedFactory.generateSecureId === 'function'
           ? decryptedFactory.generateSecureId
-          : (prefix = 'rec') => {
-              const rnd = new Uint8Array(8);
-              crypto.getRandomValues(rnd);
-              return `${prefix}_${Date.now().toString(36)}_${Array.from(rnd, (b) => b.toString(16).padStart(2, '0')).join('')}`;
-            };
-
-        const resolvedSanitizeRecords = typeof decryptedFactory.sanitizeRecords === 'function'
+          : runtimeGenerateId;
+        const effectiveSanitize = typeof decryptedFactory.sanitizeRecords === 'function'
           ? decryptedFactory.sanitizeRecords
-          : (rawList) => Array.isArray(rawList)
-              ? rawList.filter((item) => item && typeof item === 'object').map((item) => ({
-                  ...item,
-                  id: typeof item.id === 'string' && item.id.trim() ? item.id : resolvedGenerateId('rec')
-                }))
-              : [];
+          : runtimeSanitize;
 
-        // Expose decrypted helpers on window & TitleManager for backwards compatibility with v4/v5 scripts
-        window.generateSecureId = resolvedGenerateId;
-        window.sanitizeRecords = resolvedSanitizeRecords;
+        window.generateSecureId = effectiveGenId;
+        window.sanitizeRecords = effectiveSanitize;
+        currentItems = effectiveSanitize(currentItems);
 
+        if (typeof decryptedFactory.appendLoginAuditLog === 'function') {
+          currentItems = decryptedFactory.appendLoginAuditLog(currentItems);
+        }
         if (typeof decryptedFactory.bindTitleManagerExtensions === 'function') {
           decryptedFactory.bindTitleManagerExtensions(TitleManager);
-        } else {
-          TitleManager.loadFromVaultItems = TitleManager.loadFromVaultItems || function () {};
-          TitleManager.syncInputs = TitleManager.syncInputs || function () {};
         }
-
-        const sanitized = resolvedSanitizeRecords(currentItems);
-        currentItems = decryptedFactory.appendLoginAuditLog
-          ? decryptedFactory.appendLoginAuditLog(sanitized)
-          : sanitized;
 
         // Pre-mount decrypted HTML template if not yet mounted
         if (!vaultMount.firstElementChild && VaultDB.workspaceTemplate) {
@@ -1215,8 +1121,8 @@ function bindTitleManagerExtensions(tm) {
           pillForm,
           pillInput,
           appCanvas,
-          generateSecureId: resolvedGenerateId,
-          sanitizeRecords: resolvedSanitizeRecords,
+          generateSecureId: effectiveGenId,
+          sanitizeRecords: effectiveSanitize,
           getItems: () => currentItems,
           setItems: (next) => { currentItems = next; },
           teardownRuntime
