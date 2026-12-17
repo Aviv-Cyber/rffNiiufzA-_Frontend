@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stay in the loop.</title>
+  <title>****</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-black text-white min-h-screen flex flex-col items-center justify-center font-sans antialiased overflow-hidden overscroll-none touch-none">
@@ -21,7 +21,7 @@
   <div id="pageContent" class="relative z-10 w-full min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 transition-all duration-700 ease-in-out shadow-2xl">
     <!-- Header -->
     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-3 text-center">Apple</h1>
-    <p class="text-[#86868b] text-lg sm:text-xl mb-10 text-center">Let's talk.</p>
+    <p id="subtitle" class="text-[#86868b] text-lg sm:text-xl mb-10 text-center transition-opacity duration-300">Let's talk.</p>
 
     <!-- Form Card -->
     <form class="relative w-full max-w-[380px] bg-[#1c1c1e] rounded-[28px] p-6 border border-white/10 space-y-4 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
@@ -74,6 +74,7 @@
           thumb = document.getElementById('thumb'),
           fill = document.getElementById('fill'),
           label = document.getElementById('label'),
+          subtitle = document.getElementById('subtitle'),
           form = document.querySelector('form'),
           formFields = document.getElementById('formFields'),
           successCheck = document.getElementById('successCheck'),
@@ -148,6 +149,13 @@
           successCheck.classList.remove('opacity-0', 'scale-50');
           successCheck.classList.add('opacity-100', 'scale-100');
           successPing.classList.add('animate-[ping_0.6s_ease-out_1_forwards]');
+
+          // Fade subtitle to "Thank you!"
+          subtitle.classList.add('opacity-0');
+          setTimeout(() => {
+            subtitle.textContent = 'Thank you!';
+            subtitle.classList.remove('opacity-0');
+          }, 300);
         }, 250);
       } else {
         thumb.dataset.x = 0;
@@ -226,6 +234,8 @@
         slider.classList.remove('ring-2', 'ring-[#30d158]/60', 'shadow-[0_0_24px_rgba(48,209,88,0.45)]');
         label.textContent = 'Slide to Continue';
         label.style.opacity = 1;
+        subtitle.textContent = "Let's talk.";
+        subtitle.classList.remove('opacity-0');
 
         pageContent.style.opacity = '1';
         pageContent.style.filter = 'blur(0px)';
