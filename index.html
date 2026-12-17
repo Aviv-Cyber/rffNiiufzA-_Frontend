@@ -6,45 +6,40 @@
   <title>Stay in the loop.</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center p-6 font-sans antialiased transition-all duration-300">
+<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center p-6 font-sans antialiased overflow-hidden">
 
-  <!-- Refresh Button -->
-  <button type="button" id="refreshBtn" aria-label="Refresh page"
-    class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/10 backdrop-blur-xl border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all active:scale-95">
-    <svg id="refreshIcon" class="w-4 h-4 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-    </svg>
-  </button>
+  <!-- Main Content Wrapper (fades out smoothly while body stays solid black) -->
+  <div id="pageContent" class="w-full flex flex-col items-center transition-all duration-700 ease-in-out">
+    <!-- Header -->
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-3 text-center">Stay in the loop.</h1>
+    <p class="text-[#86868b] text-lg sm:text-xl mb-10 text-center">Leave your details. We’ll reach out soon.</p>
 
-  <!-- Header -->
-  <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-3 text-center">Stay in the loop.</h1>
-  <p class="text-[#86868b] text-lg sm:text-xl mb-10 text-center">****</p>
-
-  <!-- Form Card -->
-  <form class="w-full max-w-[380px] bg-[#1c1c1e] rounded-[28px] p-6 border border-white/10 space-y-4">
-    <input type="text" placeholder="Name" required
-      class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
-    
-    <input type="email" placeholder="Email" required
-      class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
-    
-    <input type="tel" placeholder="Phone (optional)"
-      class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
-    
-    <!-- Liquid Glass Slide to Continue -->
-    <div id="slider" class="relative w-full h-14 rounded-full bg-white/10 backdrop-blur-2xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_24px_rgba(0,0,0,0.4)] flex items-center p-1.5 mt-2 overflow-hidden select-none touch-none">
-      <div id="fill" class="absolute inset-y-0 left-0 bg-[#0071e3]/75 backdrop-blur-md rounded-full w-0"></div>
-      <span id="label" class="w-full text-center text-white/90 font-medium text-sm tracking-wide pointer-events-none z-10">Slide to Continue</span>
-      <div id="thumb" class="absolute left-1.5 w-11 h-11 rounded-full bg-gradient-to-b from-white/50 to-white/20 backdrop-blur-xl border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,0.8),0_4px_12px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-grab active:cursor-grabbing z-20">
-        <svg class="w-5 h-5 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-        </svg>
+    <!-- Form Card -->
+    <form class="w-full max-w-[380px] bg-[#1c1c1e] rounded-[28px] p-6 border border-white/10 space-y-4">
+      <input type="text" placeholder="Name" required
+        class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
+      
+      <input type="email" placeholder="Email" required
+        class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
+      
+      <input type="tel" placeholder="Phone (optional)"
+        class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
+      
+      <!-- Liquid Glass Slide to Continue -->
+      <div id="slider" class="relative w-full h-14 rounded-full bg-white/10 backdrop-blur-2xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_24px_rgba(0,0,0,0.4)] flex items-center p-1.5 mt-2 overflow-hidden select-none touch-none">
+        <div id="fill" class="absolute inset-y-0 left-0 bg-[#0071e3]/75 backdrop-blur-md rounded-full w-0"></div>
+        <span id="label" class="w-full text-center text-white/90 font-medium text-sm tracking-wide pointer-events-none z-10">Slide to Continue</span>
+        <div id="thumb" class="absolute left-1.5 w-11 h-11 rounded-full bg-gradient-to-b from-white/50 to-white/20 backdrop-blur-xl border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,0.8),0_4px_12px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-grab active:cursor-grabbing z-20">
+          <svg class="w-5 h-5 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
       </div>
-    </div>
-  </form>
+    </form>
 
-  <!-- Footer -->
-  <p class="text-[#86868b] text-xs sm:text-sm mt-8">No spam. Unsubscribe anytime.</p>
+    <!-- Footer -->
+    <p class="text-[#86868b] text-xs sm:text-sm mt-8">No spam. Unsubscribe anytime.</p>
+  </div>
 
   <script>
     const slider = document.getElementById('slider'),
@@ -98,14 +93,58 @@
     window.addEventListener('mouseup', end);
     window.addEventListener('touchend', end);
 
-    // Smooth refresh animation
-    document.getElementById('refreshBtn').addEventListener('click', () => {
-      document.getElementById('refreshIcon').style.transform = 'rotate(360deg)';
-      document.body.style.opacity = '0';
-      document.body.style.filter = 'blur(6px)';
-      document.body.style.transform = 'scale(0.98)';
-      setTimeout(() => location.reload(), 320);
-    });
+    // Smooth dark-only pull-to-reset (from top & bottom)
+    const pageContent = document.getElementById('pageContent');
+    let isResetting = false;
+    let pullStartY = 0;
+
+    const triggerReset = () => {
+      if (isResetting) return;
+      isResetting = true;
+      pageContent.classList.add('opacity-0', 'scale-[0.98]', 'blur-sm');
+
+      setTimeout(() => {
+        // Reset form inputs
+        form.reset();
+
+        // Reset slider state
+        done = false;
+        dragging = false;
+        thumb.dataset.x = 0;
+        thumb.style.transition = fill.style.transition = 'none';
+        thumb.style.transform = 'translateX(0px)';
+        fill.style.width = '0px';
+        label.textContent = 'Slide to Continue';
+        label.style.opacity = 1;
+
+        // Fade content back in smoothly
+        pageContent.classList.remove('opacity-0', 'scale-[0.98]', 'blur-sm');
+        setTimeout(() => { isResetting = false; }, 700);
+      }, 650);
+    };
+
+    // Touch pull (up or down)
+    window.addEventListener('touchstart', e => {
+      if (dragging || isResetting) return;
+      pullStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', e => {
+      if (dragging || isResetting || !pullStartY) return;
+      const diff = e.touches[0].clientY - pullStartY;
+      if (Math.abs(diff) > 65) {
+        pullStartY = 0;
+        triggerReset();
+      }
+    }, { passive: true });
+
+    // Mouse wheel support (up or down)
+    window.addEventListener('wheel', e => {
+      if (dragging || isResetting) return;
+      if (Math.abs(e.deltaY) > 40) {
+        triggerReset();
+      }
+    }, { passive: true });
   </script>
 
 </body>
