@@ -6,17 +6,19 @@
   <title>Stay in the loop.</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center p-6 font-sans antialiased overflow-hidden overscroll-none touch-none">
+<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center font-sans antialiased overflow-hidden overscroll-none touch-none">
 
-  <!-- Top Pull Indicator -->
-  <div id="topIndicator" class="fixed top-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/30 opacity-0 -translate-y-2 transition-all duration-300 pointer-events-none select-none z-30">
-    <svg id="topIcon" class="w-7 h-7 transition-all duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.07 9A8 8 0 0 1 19 8m0 7a8 8 0 0 1-13.93 1"/>
-    </svg>
+  <!-- Top White Strip & Pull Indicator -->
+  <div id="topStrip" class="fixed top-0 inset-x-0 h-28 bg-black flex items-center justify-center opacity-0 -translate-y-full transition-all duration-300 pointer-events-none select-none z-0">
+    <div id="topIndicator" class="flex flex-col items-center text-white opacity-0 -translate-y-2 transition-all duration-300">
+      <svg id="topIcon" class="w-8 h-8 transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path class="draw-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.07 9A8 8 0 0 1 19 8m0 7a8 8 0 0 1-13.93 1"/>
+      </svg>
+    </div>
   </div>
 
-  <!-- Main Content Wrapper (fades out smoothly while body stays solid black) -->
-  <div id="pageContent" class="w-full flex flex-col items-center transition-all duration-700 ease-in-out">
+  <!-- Main Content Wrapper -->
+  <div id="pageContent" class="relative z-10 w-full min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 transition-all duration-700 ease-in-out shadow-2xl">
     <!-- Header -->
     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-3 text-center">Stay in the loop.</h1>
     <p class="text-[#86868b] text-lg sm:text-xl mb-10 text-center">Leave your details. We’ll reach out soon.</p>
@@ -48,11 +50,13 @@
     <p class="text-[#86868b] text-xs sm:text-sm mt-8">No spam. Unsubscribe anytime.</p>
   </div>
 
-  <!-- Bottom Pull Indicator -->
-  <div id="bottomIndicator" class="fixed bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/30 opacity-0 translate-y-2 transition-all duration-300 pointer-events-none select-none z-30">
-    <svg id="bottomIcon" class="w-7 h-7 transition-all duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.07 9A8 8 0 0 1 19 8m0 7a8 8 0 0 1-13.93 1"/>
-    </svg>
+  <!-- Bottom White Strip & Pull Indicator -->
+  <div id="bottomStrip" class="fixed bottom-0 inset-x-0 h-28 bg-black flex items-center justify-center opacity-0 translate-y-full transition-all duration-300 pointer-events-none select-none z-0">
+    <div id="bottomIndicator" class="flex flex-col items-center text-white opacity-0 translate-y-2 transition-all duration-300">
+      <svg id="bottomIcon" class="w-8 h-8 transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path class="draw-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.07 9A8 8 0 0 1 19 8m0 7a8 8 0 0 1-13.93 1"/>
+      </svg>
+    </div>
   </div>
 
   <script>
@@ -109,6 +113,8 @@
 
     // Smooth dark-only pull-to-reset (from top & bottom)
     const pageContent = document.getElementById('pageContent'),
+          topStrip = document.getElementById('topStrip'),
+          bottomStrip = document.getElementById('bottomStrip'),
           topIndicator = document.getElementById('topIndicator'),
           topIcon = document.getElementById('topIcon'),
           bottomIndicator = document.getElementById('bottomIndicator'),
@@ -120,20 +126,32 @@
       if (isResetting) return;
       isResetting = true;
 
-      // Animate active pull indicator
+      const strips = direction === 'top' ? [topStrip] : direction === 'bottom' ? [bottomStrip] : [topStrip, bottomStrip];
       const indicators = direction === 'top' ? [topIndicator] : direction === 'bottom' ? [bottomIndicator] : [topIndicator, bottomIndicator];
       const icons = direction === 'top' ? [topIcon] : direction === 'bottom' ? [bottomIcon] : [topIcon, bottomIcon];
 
-      indicators.forEach(ind => ind.classList.remove('opacity-0', '-translate-y-2', 'translate-y-2'));
-      icons.forEach(icon => icon.classList.add('animate-spin', 'text-white'));
+      strips.forEach(s => {
+        s.style.opacity = '';
+        s.classList.remove('opacity-0', '-translate-y-full', 'translate-y-full');
+      });
+      indicators.forEach(ind => {
+        ind.style.opacity = '';
+        ind.classList.remove('opacity-0', '-translate-y-2', 'translate-y-2');
+      });
+      icons.forEach(icon => {
+        icon.style.transform = '';
+        const path = icon.querySelector('.draw-path');
+        if (path) path.style.strokeDashoffset = 0;
+        icon.classList.add('animate-spin', 'text-white');
+      });
 
-      pageContent.classList.add('opacity-0', 'scale-[0.98]', 'blur-sm');
+      pageContent.style.transition = 'opacity 0.35s ease, filter 0.35s ease';
+      pageContent.style.opacity = '0.2';
+      pageContent.style.filter = 'blur(4px)';
 
       setTimeout(() => {
-        // Reset form inputs
         form.reset();
 
-        // Reset slider state
         done = false;
         dragging = false;
         thumb.dataset.x = 0;
@@ -143,19 +161,25 @@
         label.textContent = 'Slide to Continue';
         label.style.opacity = 1;
 
-        // Fade content back in smoothly
-        pageContent.classList.remove('opacity-0', 'scale-[0.98]', 'blur-sm');
-        // Start fading out the indicator while the icon keeps spinning
+        pageContent.style.opacity = '1';
+        pageContent.style.filter = 'blur(0px)';
+        topStrip.classList.add('opacity-0', '-translate-y-full');
+        bottomStrip.classList.add('opacity-0', 'translate-y-full');
         topIndicator.classList.add('opacity-0', '-translate-y-2');
         bottomIndicator.classList.add('opacity-0', 'translate-y-2');
+
         setTimeout(() => {
-          icons.forEach(icon => icon.classList.remove('animate-spin', 'text-white'));
+          icons.forEach(icon => {
+            icon.classList.remove('animate-spin', 'text-white');
+            const path = icon.querySelector('.draw-path');
+            if (path) path.style.strokeDashoffset = 100;
+          });
           isResetting = false;
         }, 700);
-      }, 700);
+      }, 350);
     };
 
-    // Touch pull (up or down) - optimized for mobile
+    // Touch pull (up or down) triggers instant reset
     window.addEventListener('touchstart', e => {
       if (dragging || isResetting) return;
       pullStartY = e.touches[0].clientY;
@@ -164,7 +188,7 @@
     window.addEventListener('touchmove', e => {
       if (dragging || isResetting || !pullStartY) return;
       const diff = e.touches[0].clientY - pullStartY;
-      if (Math.abs(diff) > 45) {
+      if (Math.abs(diff) > 35) {
         pullStartY = 0;
         triggerReset(diff > 0 ? 'top' : 'bottom');
       }
@@ -174,10 +198,10 @@
       pullStartY = 0;
     }, { passive: true });
 
-    // Mouse wheel support (up or down)
+    // Mouse wheel / trackpad scroll triggers instant reset
     window.addEventListener('wheel', e => {
       if (dragging || isResetting) return;
-      if (Math.abs(e.deltaY) > 40) {
+      if (Math.abs(e.deltaY) > 15) {
         triggerReset(e.deltaY < 0 ? 'top' : 'bottom');
       }
     }, { passive: true });
