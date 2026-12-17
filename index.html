@@ -6,7 +6,7 @@
   <title>Stay in the loop.</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center p-6 font-sans antialiased overflow-hidden">
+<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center p-6 font-sans antialiased overflow-hidden overscroll-none touch-none">
 
   <!-- Top Pull Indicator -->
   <div id="topIndicator" class="fixed top-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/30 opacity-0 -translate-y-2 transition-all duration-300 pointer-events-none select-none z-30">
@@ -152,10 +152,10 @@
           icons.forEach(icon => icon.classList.remove('animate-spin', 'text-white'));
           isResetting = false;
         }, 700);
-      }, 650);
+      }, 700);
     };
 
-    // Touch pull (up or down)
+    // Touch pull (up or down) - optimized for mobile
     window.addEventListener('touchstart', e => {
       if (dragging || isResetting) return;
       pullStartY = e.touches[0].clientY;
@@ -164,10 +164,14 @@
     window.addEventListener('touchmove', e => {
       if (dragging || isResetting || !pullStartY) return;
       const diff = e.touches[0].clientY - pullStartY;
-      if (Math.abs(diff) > 65) {
+      if (Math.abs(diff) > 45) {
         pullStartY = 0;
         triggerReset(diff > 0 ? 'top' : 'bottom');
       }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      pullStartY = 0;
     }, { passive: true });
 
     // Mouse wheel support (up or down)
