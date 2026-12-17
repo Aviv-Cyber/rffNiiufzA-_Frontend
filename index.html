@@ -20,29 +20,39 @@
   <!-- Main Content Wrapper -->
   <div id="pageContent" class="relative z-10 w-full min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 transition-all duration-700 ease-in-out shadow-2xl">
     <!-- Header -->
-    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-3 text-center">Stay in the loop.</h1>
-    <p class="text-[#86868b] text-lg sm:text-xl mb-10 text-center">Leave your details. We’ll reach out soon.</p>
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-3 text-center">Apple</h1>
+    <p class="text-[#86868b] text-lg sm:text-xl mb-10 text-center">Let's talk.</p>
 
     <!-- Form Card -->
-    <form class="w-full max-w-[380px] bg-[#1c1c1e] rounded-[28px] p-6 border border-white/10 space-y-4">
-      <input type="text" placeholder="Name" required
-        class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
-      
-      <input type="email" placeholder="Email" required
-        class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
-      
-      <input type="tel" placeholder="Phone (optional)"
-        class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
-      
-      <!-- Liquid Glass Slide to Continue -->
-      <div id="slider" class="relative w-full h-14 rounded-full bg-white/10 backdrop-blur-2xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_24px_rgba(0,0,0,0.4)] flex items-center p-1.5 mt-2 overflow-hidden select-none touch-none">
-        <div id="fill" class="absolute inset-y-0 left-0 bg-[#0071e3]/75 backdrop-blur-md rounded-full w-0"></div>
-        <span id="label" class="w-full text-center text-white/90 font-medium text-sm tracking-wide pointer-events-none z-10">Slide to Continue</span>
-        <div id="thumb" class="absolute left-1.5 w-11 h-11 rounded-full bg-gradient-to-b from-white/50 to-white/20 backdrop-blur-xl border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,0.8),0_4px_12px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-grab active:cursor-grabbing z-20">
-          <svg class="w-5 h-5 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-          </svg>
+    <form class="relative w-full max-w-[380px] bg-[#1c1c1e] rounded-[28px] p-6 border border-white/10 space-y-4 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+      <div id="formFields" class="space-y-4 transition-all duration-300">
+        <input type="text" placeholder="Name" required
+          class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
+        
+        <input type="email" placeholder="Email" required
+          class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
+        
+        <input type="tel" placeholder="Phone (optional)"
+          class="w-full bg-[#2c2c2e] text-white placeholder-[#8e8e93] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#0071e3]">
+        
+        <!-- Liquid Glass Slide to Continue -->
+        <div id="slider" class="relative w-full h-14 rounded-full bg-white/10 backdrop-blur-2xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_24px_rgba(0,0,0,0.4)] flex items-center p-1.5 mt-2 overflow-hidden select-none touch-none">
+          <div id="fill" class="absolute inset-y-0 left-0 bg-[#0071e3]/75 backdrop-blur-md rounded-full w-0 transition-colors duration-500"></div>
+          <span id="label" class="w-full text-center text-white/90 font-medium text-sm tracking-wide pointer-events-none z-10">Slide to Continue</span>
+          <div id="thumb" class="absolute left-1.5 w-11 h-11 rounded-full bg-gradient-to-b from-white/50 to-white/20 backdrop-blur-xl border border-white/50 shadow-[inset_0_1px_2px_rgba(255,255,255,0.8),0_4px_12px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-grab active:cursor-grabbing z-20">
+            <svg class="w-5 h-5 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
         </div>
+      </div>
+
+      <!-- Success Check Overlay -->
+      <div id="successCheck" class="absolute inset-0 m-0 flex items-center justify-center opacity-0 scale-50 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+        <span id="successPing" class="absolute inline-flex h-12 w-12 rounded-full bg-white/50"></span>
+        <svg class="relative w-10 h-10 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
       </div>
     </form>
 
@@ -64,8 +74,25 @@
           thumb = document.getElementById('thumb'),
           fill = document.getElementById('fill'),
           label = document.getElementById('label'),
-          form = document.querySelector('form');
+          form = document.querySelector('form'),
+          formFields = document.getElementById('formFields'),
+          successCheck = document.getElementById('successCheck'),
+          successPing = document.getElementById('successPing'),
+          nameInput = form.querySelector('input[type="text"]'),
+          emailInput = form.querySelector('input[type="email"]');
     let dragging = false, startX = 0, maxX = 0, done = false;
+
+    const clearErrors = () => {
+      [nameInput, emailInput].forEach(el => {
+        el.classList.remove('ring-2', 'ring-[#ff453a]');
+      });
+    };
+
+    form.addEventListener('submit', e => e.preventDefault());
+
+    [nameInput, emailInput].forEach(el => {
+      el.addEventListener('input', () => el.classList.remove('ring-2', 'ring-[#ff453a]'));
+    });
 
     const start = e => {
       if (done) return;
@@ -90,12 +117,38 @@
       const x = parseFloat(thumb.dataset.x) || 0;
       thumb.style.transition = fill.style.transition = 'all 0.3s cubic-bezier(0.22,1,0.36,1)';
       if (x > maxX * 0.85) {
+        if (!form.checkValidity()) {
+          const invalidInputs = [];
+          if (!nameInput.value.trim()) invalidInputs.push(nameInput);
+          if (!emailInput.value.trim() || !emailInput.validity.valid) invalidInputs.push(emailInput);
+
+          // Trigger the reset animation from the top only and highlight required fields in red
+          triggerReset('top', () => {
+            invalidInputs.forEach(el => el.classList.add('ring-2', 'ring-[#ff453a]'));
+          });
+          return;
+        }
+        clearErrors();
         done = true;
         thumb.style.transform = `translateX(${maxX}px)`;
+        thumb.style.opacity = '0';
+        thumb.style.pointerEvents = 'none';
         fill.style.width = '100%';
-        label.textContent = 'Sent!';
+        fill.classList.remove('bg-[#0071e3]/75');
+        fill.classList.add('bg-[#30d158]/80');
+        slider.classList.add('ring-2', 'ring-[#30d158]/60', 'shadow-[0_0_24px_rgba(48,209,88,0.45)]');
+        label.innerHTML = `<svg class="w-6 h-6 text-white mx-auto drop-shadow" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
         label.style.opacity = 1;
-        setTimeout(() => form.requestSubmit(), 250);
+
+        // Collapse entire form card into a green circle with a centered white check
+        setTimeout(() => {
+          formFields.classList.add('opacity-0', 'scale-75', 'pointer-events-none');
+          form.classList.remove('max-w-[380px]', 'bg-[#1c1c1e]', 'rounded-[28px]', 'p-6', 'border-white/10', 'space-y-4');
+          form.classList.add('max-w-[88px]', 'h-[88px]', 'bg-[#30d158]', 'rounded-full', 'p-0', 'border-[#30d158]/60', 'shadow-[0_0_32px_rgba(48,209,88,0.5)]');
+          successCheck.classList.remove('opacity-0', 'scale-50');
+          successCheck.classList.add('opacity-100', 'scale-100');
+          successPing.classList.add('animate-[ping_0.6s_ease-out_1_forwards]');
+        }, 250);
       } else {
         thumb.dataset.x = 0;
         thumb.style.transform = 'translateX(0px)';
@@ -121,10 +174,10 @@
           bottomIcon = document.getElementById('bottomIcon');
     let isResetting = false;
     let pullStartY = 0;
-
-    const triggerReset = (direction = 'both') => {
+    const triggerReset = (direction = 'both', onComplete = null) => {
       if (isResetting) return;
       isResetting = true;
+      clearErrors();
 
       const strips = direction === 'top' ? [topStrip] : direction === 'bottom' ? [bottomStrip] : [topStrip, bottomStrip];
       const indicators = direction === 'top' ? [topIndicator] : direction === 'bottom' ? [bottomIndicator] : [topIndicator, bottomIndicator];
@@ -152,12 +205,25 @@
       setTimeout(() => {
         form.reset();
 
+        // Restore form card from collapsed circle
+        form.classList.remove('max-w-[88px]', 'h-[88px]', 'bg-[#30d158]', 'rounded-full', 'p-0', 'border-[#30d158]/60', 'shadow-[0_0_32px_rgba(48,209,88,0.5)]');
+        form.classList.add('max-w-[380px]', 'bg-[#1c1c1e]', 'rounded-[28px]', 'p-6', 'border-white/10', 'space-y-4');
+        formFields.classList.remove('opacity-0', 'scale-75', 'pointer-events-none');
+        successCheck.classList.remove('opacity-100', 'scale-100');
+        successCheck.classList.add('opacity-0', 'scale-50');
+        successPing.classList.remove('animate-[ping_0.6s_ease-out_1_forwards]');
+
         done = false;
         dragging = false;
         thumb.dataset.x = 0;
         thumb.style.transition = fill.style.transition = 'none';
         thumb.style.transform = 'translateX(0px)';
+        thumb.style.opacity = '1';
+        thumb.style.pointerEvents = '';
         fill.style.width = '0px';
+        fill.classList.remove('bg-[#30d158]/80');
+        fill.classList.add('bg-[#0071e3]/75');
+        slider.classList.remove('ring-2', 'ring-[#30d158]/60', 'shadow-[0_0_24px_rgba(48,209,88,0.45)]');
         label.textContent = 'Slide to Continue';
         label.style.opacity = 1;
 
@@ -167,6 +233,10 @@
         bottomStrip.classList.add('opacity-0', 'translate-y-full');
         topIndicator.classList.add('opacity-0', '-translate-y-2');
         bottomIndicator.classList.add('opacity-0', 'translate-y-2');
+
+        if (typeof onComplete === 'function') {
+          onComplete();
+        }
 
         setTimeout(() => {
           icons.forEach(icon => {
