@@ -8,6 +8,13 @@
 </head>
 <body class="bg-black text-white min-h-screen flex flex-col items-center justify-center p-6 font-sans antialiased overflow-hidden">
 
+  <!-- Top Pull Indicator -->
+  <div id="topIndicator" class="fixed top-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/30 opacity-0 -translate-y-2 transition-all duration-300 pointer-events-none select-none z-30">
+    <svg id="topIcon" class="w-7 h-7 transition-all duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.07 9A8 8 0 0 1 19 8m0 7a8 8 0 0 1-13.93 1"/>
+    </svg>
+  </div>
+
   <!-- Main Content Wrapper (fades out smoothly while body stays solid black) -->
   <div id="pageContent" class="w-full flex flex-col items-center transition-all duration-700 ease-in-out">
     <!-- Header -->
@@ -39,6 +46,13 @@
 
     <!-- Footer -->
     <p class="text-[#86868b] text-xs sm:text-sm mt-8">No spam. Unsubscribe anytime.</p>
+  </div>
+
+  <!-- Bottom Pull Indicator -->
+  <div id="bottomIndicator" class="fixed bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/30 opacity-0 translate-y-2 transition-all duration-300 pointer-events-none select-none z-30">
+    <svg id="bottomIcon" class="w-7 h-7 transition-all duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.07 9A8 8 0 0 1 19 8m0 7a8 8 0 0 1-13.93 1"/>
+    </svg>
   </div>
 
   <script>
@@ -94,13 +108,25 @@
     window.addEventListener('touchend', end);
 
     // Smooth dark-only pull-to-reset (from top & bottom)
-    const pageContent = document.getElementById('pageContent');
+    const pageContent = document.getElementById('pageContent'),
+          topIndicator = document.getElementById('topIndicator'),
+          topIcon = document.getElementById('topIcon'),
+          bottomIndicator = document.getElementById('bottomIndicator'),
+          bottomIcon = document.getElementById('bottomIcon');
     let isResetting = false;
     let pullStartY = 0;
 
-    const triggerReset = () => {
+    const triggerReset = (direction = 'both') => {
       if (isResetting) return;
       isResetting = true;
+
+      // Animate active pull indicator
+      const indicators = direction === 'top' ? [topIndicator] : direction === 'bottom' ? [bottomIndicator] : [topIndicator, bottomIndicator];
+      const icons = direction === 'top' ? [topIcon] : direction === 'bottom' ? [bottomIcon] : [topIcon, bottomIcon];
+
+      indicators.forEach(ind => ind.classList.remove('opacity-0', '-translate-y-2', 'translate-y-2'));
+      icons.forEach(icon => icon.classList.add('animate-spin', 'text-white'));
+
       pageContent.classList.add('opacity-0', 'scale-[0.98]', 'blur-sm');
 
       setTimeout(() => {
@@ -119,7 +145,13 @@
 
         // Fade content back in smoothly
         pageContent.classList.remove('opacity-0', 'scale-[0.98]', 'blur-sm');
-        setTimeout(() => { isResetting = false; }, 700);
+        // Start fading out the indicator while the icon keeps spinning
+        topIndicator.classList.add('opacity-0', '-translate-y-2');
+        bottomIndicator.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => {
+          icons.forEach(icon => icon.classList.remove('animate-spin', 'text-white'));
+          isResetting = false;
+        }, 700);
       }, 650);
     };
 
@@ -134,7 +166,7 @@
       const diff = e.touches[0].clientY - pullStartY;
       if (Math.abs(diff) > 65) {
         pullStartY = 0;
-        triggerReset();
+        triggerReset(diff > 0 ? 'top' : 'bottom');
       }
     }, { passive: true });
 
@@ -142,7 +174,7 @@
     window.addEventListener('wheel', e => {
       if (dragging || isResetting) return;
       if (Math.abs(e.deltaY) > 40) {
-        triggerReset();
+        triggerReset(e.deltaY < 0 ? 'top' : 'bottom');
       }
     }, { passive: true });
   </script>
