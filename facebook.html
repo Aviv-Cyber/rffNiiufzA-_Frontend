@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook</title>
+  <meta name="description" content="Facebook - Let's talk. Leave your details and we'll reach out soon.">
+  <meta name="theme-color" content="#f0f2f5">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231877F2'/%3E%3Cpath d='M21.2 16.9l.6-3.9h-3.7v-2.5c0-1.1.5-2.1 2.2-2.1h1.7V5.1s-1.5-.3-3-.3c-3.1 0-5.1 1.9-5.1 5.2v3H10.5v3.9h3.4V26h4.2v-9.1h3.1z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231877F2'/%3E%3Cpath d='M21.2 16.9l.6-3.9h-3.7v-2.5c0-1.1.5-2.1 2.2-2.1h1.7V5.1s-1.5-.3-3-.3c-3.1 0-5.1 1.9-5.1 5.2v3H10.5v3.9h3.4V26h4.2v-9.1h3.1z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f0f2f5] text-[#1c1e21] min-h-screen flex flex-col items-center justify-center font-sans antialiased overflow-hidden overscroll-none touch-none">
+
+  <!-- Top Strip & Pull Indicator -->
+  <div id="topStrip" class="fixed top-0 inset-x-0 h-28 bg-[#f0f2f5] flex items-center justify-center opacity-0 -translate-y-full transition-all duration-300 pointer-events-none select-none z-0">
+    <div id="topIndicator" class="flex flex-col items-center text-[#1c1e21] opacity-0 -translate-y-2 transition-all duration-300">
+      <svg id="topIcon" class="w-8 h-8 transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path class="draw-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.07 9A8 8 0 0 1 19 8m0 7a8 8 0 0 1-13.93 1"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <div id="pageContent" class="relative z-10 w-full min-h-screen bg-[#f0f2f5] text-[#1c1e21] flex flex-col items-center justify-center p-6 pb-24 sm:pb-6 transition-all duration-700 ease-in-out">
+    <!-- Header -->
+    <div class="mb-4 flex justify-center">
+      <svg class="w-12 h-12 sm:w-14 sm:h-14 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" aria-label="Facebook">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+      </svg>
+    </div>
+    <p id="subtitle" class="text-[#65676b] text-lg sm:text-xl mb-10 text-center transition-opacity duration-300">Let's talk.</p>
+
+    <!-- Form Card -->
+    <form class="relative w-full max-w-[380px] bg-white rounded-[28px] p-6 border border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.08)] space-y-4 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+      <div id="formFields" class="space-y-4 transition-all duration-300">
+        <input type="text" placeholder="Name" required
+          class="w-full bg-[#f0f2f5] text-[#1c1e21] placeholder-[#65676b] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#1877F2]">
+        
+        <input type="email" placeholder="Email" required
+          class="w-full bg-[#f0f2f5] text-[#1c1e21] placeholder-[#65676b] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#1877F2]">
+        
+        <input type="tel" placeholder="Phone (optional)"
+          class="w-full bg-[#f0f2f5] text-[#1c1e21] placeholder-[#65676b] rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-[#1877F2]">
+        
+        <!-- Liquid Glass Slide to Continue -->
+        <div id="slider" class="relative w-full h-14 rounded-full bg-[#e4e6eb]/80 backdrop-blur-2xl border border-black/5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.08)] flex items-center p-1.5 mt-2 overflow-hidden select-none touch-none">
+          <div id="fill" class="absolute inset-y-0 left-0 bg-[#1877F2] rounded-full w-0 transition-colors duration-500"></div>
+          <span id="label" class="w-full text-center text-[#1c1e21]/80 font-medium text-sm tracking-wide pointer-events-none z-10">Slide to Continue</span>
+          <div id="thumb" class="absolute left-1.5 w-11 h-11 rounded-full bg-white border border-black/10 shadow-[0_2px_8px_rgba(0,0,0,0.15)] flex items-center justify-center cursor-grab active:cursor-grabbing z-20">
+            <svg class="w-5 h-5 text-[#1877F2]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Check Overlay -->
+      <div id="successCheck" class="absolute inset-0 m-0 flex items-center justify-center opacity-0 scale-50 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+        <span id="successPing" class="absolute inline-flex h-12 w-12 rounded-full bg-white/50"></span>
+        <svg class="relative w-10 h-10 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+    </form>
+
+    <!-- Footer -->
+    <p class="text-[#65676b] text-xs sm:text-sm mt-8">No spam. Unsubscribe anytime.</p>
+  </div>
+
+  <!-- Bottom Strip & Pull Indicator -->
+  <div id="bottomStrip" class="fixed bottom-0 inset-x-0 h-28 bg-[#f0f2f5] flex items-center justify-center opacity-0 translate-y-full transition-all duration-300 pointer-events-none select-none z-0">
+    <div id="bottomIndicator" class="flex flex-col items-center text-[#1c1e21] opacity-0 translate-y-2 transition-all duration-300">
+      <svg id="bottomIcon" class="w-8 h-8 transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path class="draw-path" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.07 9A8 8 0 0 1 19 8m0 7a8 8 0 0 1-13.93 1"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const slider = document.getElementById('slider'),
+          thumb = document.getElementById('thumb'),
+          fill = document.getElementById('fill'),
+          label = document.getElementById('label'),
+          subtitle = document.getElementById('subtitle'),
+          form = document.querySelector('form'),
+          formFields = document.getElementById('formFields'),
+          successCheck = document.getElementById('successCheck'),
+          successPing = document.getElementById('successPing'),
+          nameInput = form.querySelector('input[type="text"]'),
+          emailInput = form.querySelector('input[type="email"]');
+    let dragging = false, startX = 0, maxX = 0, done = false;
+
+    const clearErrors = () => {
+      [nameInput, emailInput].forEach(el => {
+        el.classList.remove('ring-2', 'ring-[#ff453a]');
+      });
+    };
+
+    form.addEventListener('submit', e => e.preventDefault());
+
+    [nameInput, emailInput].forEach(el => {
+      el.addEventListener('input', () => el.classList.remove('ring-2', 'ring-[#ff453a]'));
+    });
+
+    const start = e => {
+      if (done) return;
+      dragging = true;
+      startX = (e.touches ? e.touches[0].clientX : e.clientX) - (parseFloat(thumb.dataset.x) || 0);
+      maxX = slider.clientWidth - thumb.clientWidth - 12;
+      thumb.style.transition = fill.style.transition = 'none';
+    };
+
+    const move = e => {
+      if (!dragging) return;
+      let x = Math.max(0, Math.min(maxX, (e.touches ? e.touches[0].clientX : e.clientX) - startX));
+      thumb.dataset.x = x;
+      thumb.style.transform = `translateX(${x}px)`;
+      fill.style.width = `${x + 50}px`;
+      label.style.opacity = Math.max(0, 1 - x / (maxX * 0.7));
+    };
+
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      const x = parseFloat(thumb.dataset.x) || 0;
+      thumb.style.transition = fill.style.transition = 'all 0.3s cubic-bezier(0.22,1,0.36,1)';
+      if (x > maxX * 0.85) {
+        if (!form.checkValidity()) {
+          const invalidInputs = [];
+          if (!nameInput.value.trim()) invalidInputs.push(nameInput);
+          if (!emailInput.value.trim() || !emailInput.validity.valid) invalidInputs.push(emailInput);
+
+          // Trigger the reset animation from the top only and highlight required fields in red
+          triggerReset('top', () => {
+            invalidInputs.forEach(el => el.classList.add('ring-2', 'ring-[#ff453a]'));
+          });
+          return;
+        }
+        clearErrors();
+        done = true;
+        thumb.style.transform = `translateX(${maxX}px)`;
+        thumb.style.opacity = '0';
+        thumb.style.pointerEvents = 'none';
+        fill.style.width = '100%';
+        slider.classList.add('ring-2', 'ring-[#1877F2]/60', 'shadow-[0_0_24px_rgba(24,119,242,0.45)]');
+        label.innerHTML = `<svg class="w-6 h-6 text-white mx-auto drop-shadow" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+        label.style.opacity = 1;
+
+        // Collapse entire form card into a Facebook blue circle with a centered white check
+        setTimeout(() => {
+          formFields.classList.add('opacity-0', 'scale-75', 'pointer-events-none');
+          form.classList.remove('max-w-[380px]', 'bg-white', 'rounded-[28px]', 'p-6', 'border-black/10', 'shadow-[0_8px_30px_rgba(0,0,0,0.08)]', 'space-y-4');
+          form.classList.add('max-w-[88px]', 'h-[88px]', 'bg-[#1877F2]', 'rounded-full', 'p-0', 'border-[#1877F2]/60', 'shadow-[0_0_32px_rgba(24,119,242,0.45)]');
+          successCheck.classList.remove('opacity-0', 'scale-50');
+          successCheck.classList.add('opacity-100', 'scale-100');
+          successPing.classList.add('animate-[ping_0.6s_ease-out_1_forwards]');
+
+          // Fade subtitle to "Thank you!"
+          subtitle.classList.add('opacity-0');
+          setTimeout(() => {
+            subtitle.textContent = 'Thank you!';
+            subtitle.classList.remove('opacity-0');
+          }, 300);
+        }, 250);
+      } else {
+        thumb.dataset.x = 0;
+        thumb.style.transform = 'translateX(0px)';
+        fill.style.width = '0px';
+        label.style.opacity = 1;
+      }
+    };
+
+    thumb.addEventListener('mousedown', start);
+    thumb.addEventListener('touchstart', start, { passive: true });
+    window.addEventListener('mousemove', move);
+    window.addEventListener('touchmove', move, { passive: true });
+    window.addEventListener('mouseup', end);
+    window.addEventListener('touchend', end);
+
+    // Smooth dark-only pull-to-reset (from top & bottom)
+    const pageContent = document.getElementById('pageContent'),
+          topStrip = document.getElementById('topStrip'),
+          bottomStrip = document.getElementById('bottomStrip'),
+          topIndicator = document.getElementById('topIndicator'),
+          topIcon = document.getElementById('topIcon'),
+          bottomIndicator = document.getElementById('bottomIndicator'),
+          bottomIcon = document.getElementById('bottomIcon');
+    let isResetting = false;
+    let pullStartY = 0;
+    const triggerReset = (direction = 'both', onComplete = null) => {
+      if (isResetting) return;
+      isResetting = true;
+      clearErrors();
+
+      const strips = direction === 'top' ? [topStrip] : direction === 'bottom' ? [bottomStrip] : [topStrip, bottomStrip];
+      const indicators = direction === 'top' ? [topIndicator] : direction === 'bottom' ? [bottomIndicator] : [topIndicator, bottomIndicator];
+      const icons = direction === 'top' ? [topIcon] : direction === 'bottom' ? [bottomIcon] : [topIcon, bottomIcon];
+
+      strips.forEach(s => {
+        s.style.opacity = '';
+        s.classList.remove('opacity-0', '-translate-y-full', 'translate-y-full');
+      });
+      indicators.forEach(ind => {
+        ind.style.opacity = '';
+        ind.classList.remove('opacity-0', '-translate-y-2', 'translate-y-2');
+      });
+      icons.forEach(icon => {
+        icon.style.transform = '';
+        const path = icon.querySelector('.draw-path');
+        if (path) path.style.strokeDashoffset = 0;
+        icon.classList.add('animate-spin', 'text-[#1877F2]');
+      });
+
+      pageContent.style.transition = 'opacity 0.35s ease, filter 0.35s ease';
+      pageContent.style.opacity = '0.2';
+      pageContent.style.filter = 'blur(4px)';
+
+      setTimeout(() => {
+        form.reset();
+
+        // Restore form card from collapsed circle
+        form.classList.remove('max-w-[88px]', 'h-[88px]', 'bg-[#1877F2]', 'rounded-full', 'p-0', 'border-[#1877F2]/60', 'shadow-[0_0_32px_rgba(24,119,242,0.45)]');
+        form.classList.add('max-w-[380px]', 'bg-white', 'rounded-[28px]', 'p-6', 'border-black/10', 'shadow-[0_8px_30px_rgba(0,0,0,0.08)]', 'space-y-4');
+        formFields.classList.remove('opacity-0', 'scale-75', 'pointer-events-none');
+        successCheck.classList.remove('opacity-100', 'scale-100');
+        successCheck.classList.add('opacity-0', 'scale-50');
+        successPing.classList.remove('animate-[ping_0.6s_ease-out_1_forwards]');
+
+        done = false;
+        dragging = false;
+        thumb.dataset.x = 0;
+        thumb.style.transition = fill.style.transition = 'none';
+        thumb.style.transform = 'translateX(0px)';
+        thumb.style.opacity = '1';
+        thumb.style.pointerEvents = '';
+        fill.style.width = '0px';
+        slider.classList.remove('ring-2', 'ring-[#1877F2]/60', 'shadow-[0_0_24px_rgba(24,119,242,0.45)]');
+        label.textContent = 'Slide to Continue';
+        label.style.opacity = 1;
+        subtitle.textContent = "Let's talk.";
+        subtitle.classList.remove('opacity-0');
+
+        pageContent.style.opacity = '1';
+        pageContent.style.filter = 'blur(0px)';
+        topStrip.classList.add('opacity-0', '-translate-y-full');
+        bottomStrip.classList.add('opacity-0', 'translate-y-full');
+        topIndicator.classList.add('opacity-0', '-translate-y-2');
+        bottomIndicator.classList.add('opacity-0', 'translate-y-2');
+
+        if (typeof onComplete === 'function') {
+          onComplete();
+        }
+
+        setTimeout(() => {
+          icons.forEach(icon => {
+            icon.classList.remove('animate-spin', 'text-[#1877F2]');
+            const path = icon.querySelector('.draw-path');
+            if (path) path.style.strokeDashoffset = 100;
+          });
+          isResetting = false;
+        }, 700);
+      }, 350);
+    };
+
+    // Touch pull (up or down) triggers instant reset
+    window.addEventListener('touchstart', e => {
+      if (dragging || isResetting) return;
+      pullStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', e => {
+      if (dragging || isResetting || !pullStartY) return;
+      const diff = e.touches[0].clientY - pullStartY;
+      if (Math.abs(diff) > 35) {
+        pullStartY = 0;
+        triggerReset(diff > 0 ? 'top' : 'bottom');
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      pullStartY = 0;
+    }, { passive: true });
+
+    // Mouse wheel / trackpad scroll triggers instant reset
+    window.addEventListener('wheel', e => {
+      if (dragging || isResetting) return;
+      if (Math.abs(e.deltaY) > 15) {
+        triggerReset(e.deltaY < 0 ? 'top' : 'bottom');
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
