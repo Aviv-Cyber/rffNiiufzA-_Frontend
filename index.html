@@ -100,7 +100,7 @@
     .animate-marquee {
       display: flex;
       width: max-content;
-      animation: marquee 28s linear infinite;
+      animation: marquee 180s linear infinite;
     }
     .animate-marquee:hover {
       animation-play-state: paused;
@@ -127,27 +127,128 @@
   </header>
 
   <!-- Running Favicon / Logo Strip (Large & Centered) -->
-  <div class="w-full max-w-5xl overflow-hidden marquee-mask select-none">
-    <div id="marquee-track" class="animate-marquee items-center">
-      <!-- Dynamic sets will be injected here by JavaScript -->
+  <div class="w-full max-w-5xl overflow-hidden select-none pointer-events-none space-y-6">
+    <div class="w-full overflow-hidden marquee-mask">
+      <div id="marquee-track" class="animate-marquee items-center">
+        <!-- Dynamic sets will be injected here by JavaScript -->
+      </div>
     </div>
   </div>
 
   <script>
     // 1. מערך פשוט של דומיינים (אפשר להוסיף/להסיר בקלות בשורה אחת)
-    const logos = [
-      'apple.com',
-      'nvidia.com',
-      'google.com',
-      'microsoft.com',
-      'openai.com',
-      'tesla.com',
-      'meta.com',
-      'instagram.com',
-      'netflix.com',
-      'base44.com',
-      'pornhub.com'
-    ];
+const logos = [
+  'apple.com',
+  'nvidia.com',
+  'google.com',
+  'microsoft.com',
+  'openai.com',
+  'tesla.com',
+  'meta.com',
+  'instagram.com',
+  'netflix.com',
+  'facebook.com',
+  'amazon.com',
+  'youtube.com',
+  'x.com',
+  'tiktok.com',
+  'linkedin.com',
+  'reddit.com',
+  'whatsapp.com',
+  'telegram.org',
+  'discord.com',
+  'spotify.com',
+  'github.com',
+  'gitlab.com',
+  'stackoverflow.com',
+  'cloudflare.com',
+  'stripe.com',
+  'paypal.com',
+  'shopify.com',
+  'airbnb.com',
+  'uber.com',
+  'booking.com',
+  'expedia.com',
+  'ebay.com',
+  'aliexpress.com',
+  'walmart.com',
+  'target.com',
+  'nike.com',
+  'adidas.com',
+  'zara.com',
+  'ikea.com',
+  'adobe.com',
+  'figma.com',
+  'canva.com',
+  'notion.so',
+  'slack.com',
+  'zoom.us',
+  'dropbox.com',
+  'atlassian.com',
+  'salesforce.com',
+  'oracle.com',
+  'ibm.com',
+  'intel.com',
+  'amd.com',
+  'qualcomm.com',
+  'samsung.com',
+  'sony.com',
+  'nintendo.com',
+  'playstation.com',
+  'xbox.com',
+  'steampowered.com',
+  'twitch.tv',
+  'pinterest.com',
+  'snapchat.com',
+  'wikipedia.org',
+  'medium.com',
+  'substack.com',
+  'wordpress.com',
+  'wix.com',
+  'squarespace.com',
+  'webflow.com',
+  'vercel.com',
+  'netlify.com',
+  'heroku.com',
+  'digitalocean.com',
+  'aws.amazon.com',
+  'coinbase.com',
+  'binance.com',
+  'robinhood.com',
+  'revolut.com',
+  'wise.com',
+  'mastercard.com',
+  'visa.com',
+  'nytimes.com',
+  'bbc.com',
+  'cnn.com',
+  'theguardian.com',
+  'reuters.com',
+  'bloomberg.com',
+  'forbes.com',
+  'techcrunch.com',
+  'theverge.com',
+  'wired.com',
+  'imdb.com',
+  'rottentomatoes.com',
+  'disneyplus.com',
+  'hulu.com',
+  'hbomax.com',
+  'primevideo.com',
+  'soundcloud.com',
+  'shazam.com',
+  'duolingo.com',
+  'coursera.org',
+  'udemy.com',
+  'khanacademy.org',
+  'nasa.gov',
+  'spacex.com',
+  'anthropic.com',
+  'perplexity.ai',
+  'huggingface.co',
+  'midjourney.com',
+  'base44.com'
+];
 
     const track = document.getElementById('marquee-track');
 
@@ -167,12 +268,12 @@
 
       const itemsHTML = randomLogos.map((domain) => `
         <div
-          title="${domain}"
-          class="logo-item flex items-center justify-center opacity-70 hover:opacity-100 hover:scale-110 transition-all duration-200 shrink-0"
+          class="logo-item flex items-center justify-center opacity-70 shrink-0 pointer-events-none"
         >
           <img
             src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128"
             alt="${domain}"
+            draggable="false"
             class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl"
           />
         </div>
