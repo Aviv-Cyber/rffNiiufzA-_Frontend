@@ -8,8 +8,8 @@
   <meta name="keywords" content="Vayehee, promotion, marketing, sign up, services, digital presence, websites, landing pages, automation, SEO, branding">
   <meta name="author" content="Vayehee">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#000000">
-  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="theme-color" content="#0F0F0F">
+  <meta name="msapplication-TileColor" content="#0F0F0F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Vayehee">
@@ -54,8 +54,45 @@
   }
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Playfair+Display:ital,wght@1,500;1,700&family=Pacifico&family=Space+Mono:ital,wght@1,700&family=Syne:wght@700;800&family=Press+Start+2P&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-serif-italic {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+    }
+    .word-roller {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      height: 1.5em;
+      line-height: 1.5em;
+      vertical-align: bottom;
+      position: relative;
+      text-align: center;
+    }
+    #everything-word {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transform: translateY(0);
+      opacity: 1;
+      will-change: transform, opacity;
+    }
+    #everything-word.roll-out {
+      transform: translateY(-110%);
+      opacity: 0;
+    }
+    #everything-word.roll-in-start {
+      transform: translateY(110%);
+      opacity: 0;
+      transition: none;
+    }
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -74,7 +111,20 @@
     }
   </style>
 </head>
-<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center gap-12 overflow-hidden px-4">
+<body class="bg-[#0F0F0F] text-[#F5F5F7] min-h-screen flex flex-col items-center justify-center gap-12 overflow-hidden px-4">
+
+  <!-- Header & Tagline -->
+  <header class="w-full flex flex-col items-center justify-center text-center space-y-3 select-none">
+    <h1 class="text-5xl sm:text-7xl font-black tracking-[0.22em] pl-[0.22em] text-[#F5F5F7] uppercase text-center">
+      VAYEHEE
+    </h1>
+    <p class="w-full text-xl sm:text-2xl text-[#F5F5F7]/70 font-light tracking-wide flex flex-wrap items-center justify-center gap-2 text-center">
+      <span>We promote</span>
+      <span class="word-roller text-[#F5F5F7] text-2xl sm:text-3xl font-medium">
+        <span id="everything-word" class="font-serif-italic">everything</span>
+      </span>
+    </p>
+  </header>
 
   <!-- Running Favicon / Logo Strip (Large & Centered) -->
   <div class="w-full max-w-5xl overflow-hidden marquee-mask select-none">
@@ -141,6 +191,44 @@
 
     // רינדור ראשוני בטעינת הדף
     renderMarquee();
+
+    // 3. החלפת מילה ופונט באנימציית גלילה אנכית
+    const everythingEl = document.getElementById('everything-word');
+    const rollingItems = [
+      { word: "everything", family: "'Playfair Display', Georgia, serif", style: "italic", size: "1em" },
+      { word: "startups", family: "'Pacifico', cursive", style: "normal", size: "0.92em" },
+      { word: "brands", family: "'Space Mono', monospace", style: "italic", size: "0.88em" },
+      { word: "creators", family: "'Syne', sans-serif", style: "normal", size: "0.92em" },
+      { word: "ideas", family: "'Press Start 2P', monospace", style: "normal", size: "0.62em" },
+      { word: "apps", family: "'UnifrakturMaguntia', serif", style: "normal", size: "1.08em" }
+    ];
+
+    let rollIndex = 0;
+    setInterval(() => {
+      rollIndex = (rollIndex + 1) % rollingItems.length;
+      const nextItem = rollingItems[rollIndex];
+
+      // גלילה החוצה כלפי מעלה
+      everythingEl.classList.add('roll-out');
+
+      setTimeout(() => {
+        // החלפת המילה והפונט והצבה מתחת למסגרת
+        everythingEl.textContent = nextItem.word;
+        everythingEl.style.fontFamily = nextItem.family;
+        everythingEl.style.fontStyle = nextItem.style;
+        everythingEl.style.fontSize = nextItem.size;
+
+        everythingEl.classList.remove('roll-out');
+        everythingEl.classList.add('roll-in-start');
+
+        // הפעלת גלילה פנימה מלמטה למרכז
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            everythingEl.classList.remove('roll-in-start');
+          });
+        });
+      }, 300);
+    }, 1800);
   </script>
 
 </body>
